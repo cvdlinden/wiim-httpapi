@@ -5738,6 +5738,62 @@
         }
       }
     },
+    "/getAudioOutputModeSupportList": {
+      "get": {
+        "tags": [
+          "Other"
+        ],
+        "summary": "Get audio output mode support list",
+        "description": "Lists the hardware output modes this firmware can switch among.\nThe official WiiM HTTP API PDF (v1.2, section 2.10) does not document\nthis command. That section only covers getNewAudioOutputHardwareMode\nand setAudioOutputHardwareMode.\n\nThe body is a JSON array. Each object has an integer `index` and a\n`mode` string, and no `soundCard` object. `getSoundCardModeSupportList`\nis the companion call: where both commands are supported, it repeats\nthese modes and adds the sound-card details. On a WiiM Pro running\nLinkplay.4.8.833748 the two lists use the same `index` and `mode`.\n\n`index` is a row number, not the integer `setAudioOutputHardwareMode`\naccepts. On that Pro the numbers happen to match (1 optical, 2 line,\n3 coax). On a WiiM Amp (`WiiM_Amp_4layer`, Linkplay.5.2.834734) and an\nAudio Pro A10 MkII W (Linkplay.5.2.818333) the only row is `index` 1,\n`AUDIO_OUTPUT_SPEAKER_MODE`, while `getNewAudioOutputHardwareMode`\nreports hardware 7.\n\nBluetooth Out and DLNA Out are not rows here. The current selection\nstill comes from `getNewAudioOutputHardwareMode` (`source` and\n`audiocast`).\n\nMode strings seen on this command: `AUDIO_OUTPUT_SPDIF_MODE`,\n`AUDIO_OUTPUT_AUX_MODE`, `AUDIO_OUTPUT_COAX_MODE`,\n`AUDIO_OUTPUT_SPEAKER_MODE`.\n\nDevices:\n- WiiM Pro, Linkplay.4.8.833748: the three jack rows in the example. Several units, same firmware, same body.\n- WiiM Amp and Audio Pro A10 MkII W, Linkplay.5.2: one `AUDIO_OUTPUT_SPEAKER_MODE` row.\n- Arylic H50, Linkplay.4.6.529755: plain text `unknown command`. `getNewAudioOutputHardwareMode` still answers on that H50.\n- Arylic UP2STREAM Amp V4, firmware 4.6.415145: plain text `unknown command`.",
+        "externalDocs": {
+          "description": "Amp and Audio Pro A10 payloads",
+          "url": "https://github.com/mjcumming/wiim/issues/270"
+        },
+        "operationId": "getAudioOutputModeSupportList",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "mode"
+                    ],
+                    "properties": {
+                      "index": {
+                        "type": "integer",
+                        "description": "Row number. Not the setAudioOutputHardwareMode integer."
+                      },
+                      "mode": {
+                        "type": "string",
+                        "description": "Hardware output mode name."
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "index": 1,
+                    "mode": "AUDIO_OUTPUT_SPDIF_MODE"
+                  },
+                  {
+                    "index": 2,
+                    "mode": "AUDIO_OUTPUT_AUX_MODE"
+                  },
+                  {
+                    "index": 3,
+                    "mode": "AUDIO_OUTPUT_COAX_MODE"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "/getSoundCardModeSupportList": {
       "get": {
         "tags": [
