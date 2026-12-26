@@ -4675,14 +4675,114 @@ paths:
         - Other
       summary: Get sound card mode support list
       description: |-
-        ...
+        Lists the hardware outputs the firmware currently knows about. Each
+        row is an output mode plus the sound card behind it.
+
+        The official WiiM HTTP API PDF (v1.2, section 2.10) does not document
+        this command. That section only covers getNewAudioOutputHardwareMode
+        and setAudioOutputHardwareMode.
+
+        The body is a JSON array. `mode` identifies the output. `index` is a
+        row number, not the integer `setAudioOutputHardwareMode` accepts. On
+        a WiiM Pro running Linkplay.4.8.833748 the numbers happen to match
+        (1 optical, 2 line, 3 coax). On a WiiM Ultra, Line Out was `index` 1
+        while the hardware mode is 2, and a USB DAC was `index` 5 while USB
+        Out is hardware 8.         On a WiiM Amp (`WiiM_Amp_4layer`,
+        Linkplay.5.2.834734) and an Audio Pro A10 MkII W
+        (`AudioPro_A10MkII_W`, Linkplay.5.2.818333) the only row is `index`
+        1, `AUDIO_OUTPUT_SPEAKER_MODE`, while the hardware mode is 7. An
+        earlier Amp (`WiiM_AMP`, Linkplay.5.0.814734) also labels that row
+        "Speaker Out", but the mode string is `AUDIO_OUTPUT_AUX_MODE` and
+        the hardware mode is 2. Amp Ultra (`WiiM_Amp_Ultra`,
+        Linkplay.5.2.820839) matches the newer Amp: one speaker row,
+        hardware 7, and no line, USB, or HDMI row in that capture.
+
+        `soundCard.devName` is a label. On the Pro it is "Optical Out",
+        "Line Out", or "COAX Out". On an Ultra the coax label was "COAX Out"
+        and the USB label was the DAC's product string. `cardName` and
+        `cardId` name the ALSA card. A Pro row has those three fields. A USB
+        DAC row can also include channel, bit-depth, and sample-rate fields.
+
+        An empty array does not mean the device has no outputs. A WiiM Pro
+        on Linkplay.4.8.814756 returned `[]` while the jacks were present.
+        The same model on Linkplay.4.8.833748 returns the three jacks.
+
+        Bluetooth Out and DLNA Out are not rows, and the list does not
+        change when Bluetooth Out is selected. The current selection still
+        comes from `getNewAudioOutputHardwareMode` (`hardware`, `source`,
+        `audiocast`).
+
+        `getAudioOutputModeSupportList` returns the same `index` and `mode`
+        rows without `soundCard`, on firmware that answers it. Where both
+        were tried they succeeded or failed together.
+
+        Mode strings seen: `AUDIO_OUTPUT_SPDIF_MODE`,
+        `AUDIO_OUTPUT_AUX_MODE`, `AUDIO_OUTPUT_COAX_MODE`,
+        `AUDIO_OUTPUT_PHONE_JACK_MODE`, `AUDIO_OUTPUT_UAC_CARD_MODE`,
+        `AUDIO_OUTPUT_SPEAKER_MODE`. `AUDIO_OUTPUT_HDMI_MODE` has not been
+        captured in this list.
+
+        Devices:
+        - WiiM Pro, Linkplay.4.8.833748: the three jack rows in the example. Several units, same firmware, same body.
+        - WiiM Pro, Linkplay.4.8.814756: empty array.
+        - WiiM Ultra: line, optical, coax, headphone, and a USB DAC row.
+        - WiiM Amp, project `WiiM_AMP`, Linkplay.5.0.814734: one `AUDIO_OUTPUT_AUX_MODE` row, `devName` "Speaker Out", hardware mode 2.
+        - WiiM Amp Ultra, project `WiiM_Amp_Ultra`, Linkplay.5.2.820839: one `AUDIO_OUTPUT_SPEAKER_MODE` row, `devName` "Speaker Out", hardware mode 7.
+        - WiiM Sound Lite, WiiM Amp (`WiiM_Amp_4layer`), and Audio Pro A10 MkII W, Linkplay.5.2: one `AUDIO_OUTPUT_SPEAKER_MODE` row, `devName` "Speaker Out".
+        - Arylic H50, Linkplay.4.6.529755, and Arylic UP2STREAM Amp V4, firmware 4.6.415145: plain text `unknown command`.
       externalDocs:
-        description: WiiM Extended HTTP API by DanBrezeanu
-        url: "https://github.com/DanBrezeanu/wiim-extended-http-api"
+        description: Amp and Audio Pro A10 payloads
+        url: "https://github.com/mjcumming/wiim/issues/270"
       operationId: getSoundCardModeSupportList
       responses:
         "200":
           description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - mode
+                  properties:
+                    index:
+                      type: integer
+                      description: Row number. Not the setAudioOutputHardwareMode integer.
+                    mode:
+                      type: string
+                      description: Hardware output mode name.
+                    soundCard:
+                      type: object
+                      properties:
+                        cardName:
+                          type: string
+                          description: ALSA card name.
+                        devName:
+                          type: string
+                          description: Label for this output. Not a stable identifier.
+                        cardId:
+                          type: string
+                          description: ALSA card id, such as hw:0,1.
+              example:
+                - index: 1
+                  mode: AUDIO_OUTPUT_SPDIF_MODE
+                  soundCard:
+                    cardName: AMLAUGESOUND
+                    devName: Optical Out
+                    cardId: "hw:0,4"
+                - index: 2
+                  mode: AUDIO_OUTPUT_AUX_MODE
+                  soundCard:
+                    cardName: AMLAUGESOUND
+                    devName: Line Out
+                    cardId: "hw:0,1"
+                - index: 3
+                  mode: AUDIO_OUTPUT_COAX_MODE
+                  soundCard:
+                    cardName: AMLAUGESOUND
+                    devName: COAX Out
+                    cardId: "hw:0,4"
   /getActiveSoundCardOutputMode:
     get:
       tags:
