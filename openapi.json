@@ -222,11 +222,14 @@
           "Playback control"
         ],
         "summary": "Get the playback status",
-        "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=getPlayerStatus",
+        "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=getPlayerStatus\n\nNote: The extended variant `getPlayerStatusEx` returns the same fields\n(see there for its own quirks - not always supported, but preferred\nwhen it is) - this is the base/canonical command both share the\n`PlayerStatus` schema with. See that schema for the full per-field\ndocumentation.\n\nNOTE - Seems to be superseded by UPnP in practice for playback status\nfor most device types and families. It provides more data in any case.\nAt least the WiiM app uses UPnP as far as we can tell, and some\ndevices seem to *only* work properly with UPnP (using AVTransport\n`GetInfoEx`).",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
         },
+        "x-sources": [
+          "rustywiim (src/device/capabilities.rs - every FamilyProfile defaults playback_access to AccessMethod::UpnpPolled; src/device/upnp.rs's GetInfoEx client)"
+        ],
         "responses": {
           "200": {
             "description": "Successful response",
@@ -550,7 +553,7 @@
     "/setPlayerCmd:loopmode:{n}": {
       "get": {
         "summary": "Loop mode set",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:loopmode:n\n\nn = \n- -1: ...\n- 0: Shuffle disabled, Repeat enabled - loop\n- 1: Shuffle disabled, Repeat enabled - loop once\n- 2: Shuffle enabled, Repeat enabled - loop\n- 3: Shuffle enabled, Repeat disabled\n- 4: Shuffle disabled, Repeat disabled\n- 5: Shuffle enabled, Repeat enabled - loop once\n",
+        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:loopmode:n\n\nn = same numbering as the `loop` field in getPlayerStatus's response:\n- 0: Shuffle disabled, Repeat enabled - loop\n- 1: Shuffle disabled, Repeat enabled - loop once\n- 2: Shuffle enabled, Repeat enabled - loop\n- 3: Shuffle enabled, Repeat disabled\n- 4: Shuffle disabled, Repeat disabled\n- 5: Shuffle enabled, Repeat enabled - loop once\n\nMatches the LinkPlay-maintained `wiim` SDK's single `LoopMode` enum\n(values 0-5, used identically for read and write, no vendor\ndistinction) and is confirmed against real recent-firmware\nhardware (WiiM devices, iEAST AudioCast).\n\nQUIRK - the official WiiM PDF documents a DIFFERENT table for this\ncommand specifically (0=off, 1=repeat one, 2=shuffle+repeat,\n-1=repeat all), which doesn't even match the PDF's own read-side\ntable for `loop` (0=repeat all, 1=repeat one, 2=shuffle loop,\n3=shuffle no loop, 4=off). It could be a documentation error or\nit could reflect real past firmware behavior. It does not match\ncurrent firmware though - best-supported theory (pywiim issue #17:\nWiiM Ultra fw 5.2.813259 shown reporting all 6 distinct states,\ncontradicting the older 5-state WiiM-only table) is that WiiM\nfirmware used to have a genuinely asymmetric read/write protocol\nand has since converged onto the single scheme above. Not proven\nfor every model/firmware still in the field - treat the table\nabove as what to implement against, not as something that was\nalways true.\n",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -573,7 +576,7 @@
               ],
               "default": 4
             },
-            "description": "- -1: ...\n- 0: Shuffle disabled, Repeat enabled - loop\n- 1: Shuffle disabled, Repeat enabled - loop once\n- 2: Shuffle enabled, Repeat enabled - loop\n- 3: Shuffle enabled, Repeat disabled\n- 4: Shuffle disabled, Repeat disabled\n- 5: Shuffle enabled, Repeat enabled - loop once"
+            "description": "- 0: Repeat all\n- 1: Repeat one\n- 2: Shuffle + repeat all\n- 3: Shuffle only\n- 4: Off\n- 5: Shuffle + repeat one\n- -1: Legacy/older-firmware value for repeat all (see the\n  QUIRK above) - send 0 on current firmware instead"
           }
         ],
         "responses": {
@@ -10387,6 +10390,38 @@
           }
         }
       }
+    },
+    "/getPlayerStatusEx": {
+      "get": {
+        "tags": [
+          "Playback control"
+        ],
+        "summary": "Get the extended playback status",
+        "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=getPlayerStatusEx\n\nAppears equivalent to `getPlayerStatus` when supported (it isn't\nalways, especially by 3rd party non-WiiM devices) and seems to be\npreferred to `getPlayerStatus` by most clients that don't use UPnP\nwhen it is.",
+        "externalDocs": {
+          "description": "pywiim / linkplay-cli (real-device usage)",
+          "url": "https://github.com/mjcumming/pywiim"
+        },
+        "x-sources": [
+          "pywiim (pywiim/api/parser.py, models.py)",
+          "linkplay-cli (linkplay_cli/cli.py:137)",
+          "rustywiim captures/test-devices/*.json + captures/test-sources/*.json (30 real-device captures cross-diffed field-by-field between getPlayerStatus and getPlayerStatusEx)"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerStatus"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getPlayerStatusEx"
+      }
     }
   },
   "externalDocs": {
@@ -11306,12 +11341,12 @@
           },
           "mode": {
             "type": "string",
-            "description": "0: None \n1: AirPlay or AirPlay 2 \n2: DLNA streaming \n10: Playing network content, e.g. vTuner, Home Media Share, Amazon Music, Deezer, etc \n11: playing UDISK (Local USB disk on device) 16: TF card playlist 20: playback start by HTTPAPI \n31: Spotify Connect \n32: TIDAL Connect \n40: AUX-In/Line-In input mode \n41: Bluetooth input mode \n42: External storage \n43: Optical-In input mode \n47: Line-In #2 input mode \n50: Mirror \n51: USBDAC input mode \n60: Voice mail\n99: The Device is a Guest in a Multiroom Zone",
+            "description": "Source / play mode.\n51/60/99 are from the official WiiM HTTP API PDF (see\nexternalDocs); the rest were added from other sources, each\nwith its own provenance note since confidence varies - some\ncorroborated by two or three independent projects, one (58) by\nnone at all:\n  0:  None\n  1:  AirPlay or AirPlay 2\n  2:  DLNA streaming\n  3:  QPlay - Wiim-Dashboard constants.ts only. pywiim's MODE_MAP\n      labels this generically \"wifi\".\n  10: Playing network content, e.g. vTuner, Home Media Share,\n      Amazon Music, Deezer, etc\n  11: playing UDISK (Local USB disk on device). See QUIRK\n  16: TF card playlist\n  20: playback start by HTTPAPI\n  31: Spotify Connect\n  32: TIDAL Connect\n  34: Lyrion / Squeezelite (LMS) (from pywiim MODE_MAP)\n  36: Qobuz Connect - (from pywiim MODE_MAP and\n      Wiim-Dashboard constants.ts)\n  40: AUX-In/Line-In input mode\n  41: Bluetooth input mode\n  42: External storage\n  43: Optical-In input mode\n  44: RCA (Audio Pro line-in) (from pywiim MODE_MAP, confirmed\n      via tcpdump on [Audio Pro] Link 2).\n  47: Line-In #2 input mode\n  49: HDMI ARC input\n  50: Mirror\n  51: USBDAC input mode\n  54: Phono\n  60: Voice mail\n  99: The Device is a Guest in a Multiroom Zone\n\nQUIRK - mode 11 (UDISK/USB) is not always reported directly.\nSome devices/firmware report mode 10 (network) while actually\nplaying from locally-attached USB storage, and the only way to\ntell is a companion field: `vendor` is set to the literal string\n\"UDiskLocal\" in that case.",
             "example": "10"
           },
           "loop": {
             "type": "string",
-            "description": "Is a Combination of SHUFFLE and REPEAT modes 0: SHUFFLE:\ndisabled REPEAT: enabled - loop 1: SHUFFLE: disabled\nREPEAT: enabled - loop once 2: SHUFFLE: enabled REPEAT:\nenabled - loop 3: SHUFFLE: enabled REPEAT: disabled 4:\nSHUFFLE: disabled REPEAT: disabled 5: SHUFFLE: enabled\nREPEAT: enabled - loop once",
+            "description": "Combination of SHUFFLE and REPEAT modes. Uses the same\nnumbering as `setPlayerCmd:loopmode` on current firmware - see\nthat command for the full table and the real-device evidence\nbehind it (the official WiiM PDF documents an older,\nmismatching write-side table that doesn't reflect current\nfirmware behavior).",
             "example": "-1"
           },
           "eq": {
@@ -11337,32 +11372,32 @@
           },
           "curpos": {
             "type": "string",
-            "description": "Current position, in ms",
+            "description": "Current position, normally in milliseconds.\nQUIRK: streaming services (Spotify, Tidal, Qobuz) report position\nin MICROSECONDS instead of ms on some firmware. Heuristic used by\npywiim: if the value exceeds 36000000 (10h in ms) treat it as us.\nKnown-ms sources include airplay, dlna, network, udisk, usb, wifi.\nIndependently reimplemented in rustywiim with the exact same\n36000000 threshold, confirming pywiim's heuristic, but as an\nalways-ms allowlist keyed on the numeric `mode` value rather than\nsource name: modes 1 (AirPlay), 2 (DLNA), 10/20 (network/local\nURL/WiFi), 11/42/51 (USB variants) are always treated as ms\nregardless of magnitude; any other mode falls back to the\n36000000 threshold check.\nQUIRK: Bluetooth (mode 41) commonly reports curpos=0/totlen=0\nwhile playing; and some firmware returns a constant garbage curpos\ngreater than totlen - treat curpos > totlen as invalid (confirmed\nindependently in rustywiim, which skips the position update\nentirely rather than displaying it when curpos > totlen).",
             "example": "63634"
           },
           "offset_pts": {
             "type": "string",
-            "description": "Offset position, in ms",
+            "description": "Alternate/offset position; same unit and caveats as curpos",
             "example": "63634"
           },
           "totlen": {
             "type": "string",
-            "description": "Track duration in ms. Zero when playing a live stream.",
+            "description": "Track duration, same unit as curpos (ms, or us for some streaming\nsources). Zero when playing a live stream.",
             "example": "0"
           },
           "Title": {
             "type": "string",
-            "description": "hexed string of the track title",
+            "description": "Track title, hex-encoded UTF-8. Decode with\nbytes.fromhex(s).decode(\"utf-8\"), then HTML-unescape (the decoded\nstring may contain HTML entities such as &amp;).",
             "example": "4D6F726E696E67204C69676874"
           },
           "Artist": {
             "type": "string",
-            "description": "hexed string of the artist",
+            "description": "Artist, hex-encoded UTF-8 (decode as for Title)",
             "example": "4F77656E20526965676C696E67"
           },
           "Album": {
             "type": "string",
-            "description": "hexed string of the album",
+            "description": "Album, hex-encoded UTF-8 (decode as for Title)",
             "example": "4D6F726E696E67204C69676874"
           },
           "alarmflag": {
