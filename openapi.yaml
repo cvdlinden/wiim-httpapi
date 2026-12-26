@@ -498,12 +498,12 @@ paths:
         https://10.10.10.254/httpapi.asp?command=setPlayerCmd:loopmode:n
 
         n = same numbering as the `loop` field in getPlayerStatus's response:
-        - 0: Repeat all
-        - 1: Repeat one
-        - 2: Shuffle + repeat all
-        - 3: Shuffle only
-        - 4: Off
-        - 5: Shuffle + repeat one
+        - 0: Shuffle disabled, Repeat enabled - loop
+        - 1: Shuffle disabled, Repeat enabled - loop once
+        - 2: Shuffle enabled, Repeat enabled - loop
+        - 3: Shuffle enabled, Repeat disabled
+        - 4: Shuffle disabled, Repeat disabled
+        - 5: Shuffle enabled, Repeat enabled - loop once
 
         Matches the LinkPlay-maintained `wiim` SDK's single `LoopMode` enum
         (values 0-5, used identically for read and write, no vendor
@@ -515,7 +515,7 @@ paths:
         -1=repeat all), which doesn't even match the PDF's own read-side
         table for `loop` (0=repeat all, 1=repeat one, 2=shuffle loop,
         3=shuffle no loop, 4=off). It could be a documentation error or
-	it could reflect real past firmware behavior. It does not match
+        it could reflect real past firmware behavior. It does not match
         current firmware though - best-supported theory (pywiim issue #17:
         WiiM Ultra fw 5.2.813259 shown reporting all 6 distinct states,
         contradicting the older 5-state WiiM-only table) is that WiiM
@@ -9063,6 +9063,7 @@ components:
                   Amazon Music, Deezer, etc
               11: playing UDISK (Local USB disk on device). See QUIRK
               16: TF card playlist
+              20: playback start by HTTPAPI
               31: Spotify Connect
               32: TIDAL Connect
               34: Lyrion / Squeezelite (LMS) (from pywiim MODE_MAP)
