@@ -35,8 +35,15 @@
     "vitepress-openapi": "^0.1.20"
   },
   "overrides": {
+    "vite": "^6.4.3",
     "esbuild": "^0.25.0",
-    "vite": "^6.4.2",
     "nanoid": "^5.0.9"
+  },
+  "_comments": {
+    "overrides": {
+      "vite": "Security fix for VitePress",
+      "esbuild": "Security fix (GHSA-67mh-4wv8-2f99) for VitePress",
+      "nanoid": "Security fix (CVE-2024-55565) for VitePress/PostCSS"
+    }
   }
 }
