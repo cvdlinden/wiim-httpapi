@@ -30,8 +30,7 @@ for (const file of await readdir(outputDir)) {
 // The PDF will include examples from the OpenAPI spec.
 const pdf = await generatePdf("openapi.yaml", {
   coverTitle: `Linkplay/WiiM HTTP API`,
-  coverSubTitle: `Reference Documentation — v${version}`,
-  footerText: `Linkplay/WiiM HTTP API — v${version}`,
+  FooterText: `Linkplay/WiiM HTTP API — v${version}`,
   includeExamples: true,
 });
 

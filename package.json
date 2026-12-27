@@ -4,6 +4,8 @@
   "description": "Exploring the HTTP API for WiiM products. Work in progress...",
   "main": "index.js",
   "scripts": {
+    "bump:patch": "npm version patch --no-git-tag-version && node scripts/sync-version.mjs",
+    "bump:minor": "npm version minor --no-git-tag-version && node scripts/sync-version.mjs",
     "openapi2json": "js-yaml openapi.yaml > openapi.json",
     "rapipdf": "node scripts/build-pdf.mjs",
     "generate": "npm run openapi2json && npm run rapipdf",

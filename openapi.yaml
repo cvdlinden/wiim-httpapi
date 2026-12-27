@@ -24,7 +24,7 @@ info:
     If a command doesn't work with your device, it may be that the command is not supported by the device or that the device is not a WiiM device. The command may also be specific to a certain version of the firmware. 
 
     If you have a different brand, you may want to check the documentation for that brand. You'll find commands here that are deprecated: these are commands that are no longer supported by the device or may be brand specific. You can still use them, but they may not work as expected.
-  version: 1.2.0
+  version: 1.2.18
   contact: {}
 
 servers:
