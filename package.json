@@ -7,9 +7,9 @@
     "openapi2json": "js-yaml openapi.yaml > openapi.json",
     "rapipdf": "node scripts/build-pdf.mjs",
     "generate": "npm run openapi2json && npm run rapipdf",
-    "predocs:dev": "npm run rapipdf",
+    "predocs:dev": "npm run generate",
     "docs:dev": "vitepress dev docs",
-    "predocs:build": "npm run rapipdf",
+    "predocs:build": "npm run generate",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs"
   },
@@ -33,6 +33,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "js-yaml": "^5.6.1",
     "rapipdf": "^4.0.1",
     "typescript": "^5.9.3",
     "vitepress": "^1.6.4",
