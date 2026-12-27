@@ -49,8 +49,9 @@ Requirements:
 
 ## "I don't want to install anything!"
 
-Sure! We've got you!  
-The entire API documentation is also available on GitHub Pages: [WiiM HTTP API Documentation](https://cvdlinden.github.io/wiim-httpapi/)
+Sure! We've got you!
+
+The entire API documentation is also available on GitHub Pages: [WiiM HTTP API Documentation](https://cvdlinden.github.io/wiim-httpapi/) - including a downloadable, all-in-one offline PDF reference.
 
 Note that you won't have the interactive part to talk to your WiiM device and see what the response actually is.
 
@@ -117,40 +118,17 @@ If you're actively changing the openapi.yaml file locally it is best to use ```n
 nodemon
 ```
 
-Note: You'll find an openapi.json file as well in this source. It isn't used and only here for reference purposes.
+Note: You'll find an `openapi.json` file as well in this source. This is derived from the `openapi.yaml` file. And as such can be used in your own projects. It is used to create the VitePress documentation.
 
-### Generate OpenAPI JSON and MD
+### Generate OpenAPI JSON and PDF
 
-Run the following command to generate the JSON and MD file in one go:
+Run the following command to generate the JSON and PDF file in one go from the `openapi.yaml`:
 
 ```shell
 npm run generate
 ```
 
-Note: You will need the following npm modules in order to run the ```generate``` script.
-
-#### OpenAPI.yaml to OpenAPI.json
-
-Use ```npm run openapi2json``` to create the JSON version of the OpenAPI documentation. It will create/overwrite the [openapi.json](openapi.json) file!
-
-Uses a global [js-yaml](https://www.npmjs.com/package/js-yaml) install:
-
-```shell
-npm install -g js-yaml
-```
-
-<!-- #### OpenAPI.yaml to OpenAPI.md (Markdown)
-
-Use ```npm run openapi2md``` to create an Markdown version of the YAML file. It will create/overwrite the [openapi.md](openapi.md) file!
-
-Uses a global [Widdershins](https://www.npmjs.com/package/widdershins) install:
-
-```shell
-npm install -g widdershins
-```
-
-* <https://github.com/Mermade/widdershins>
-* <https://techdocs.studio/blog/openapi-to-markdown> -->
+Note: The `openapi.json` and accompanying PDF will also be auto-created through `npm run docs:dev` and `npm run docs:build`.
 
 ### Reverse proxy
 
