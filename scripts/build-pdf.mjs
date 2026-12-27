@@ -29,9 +29,12 @@ for (const file of await readdir(outputDir)) {
 // Generate the PDF from the OpenAPI specification with the version number prominently displayed on the cover page and footer. 
 // The PDF will include examples from the OpenAPI spec.
 const pdf = await generatePdf("openapi.yaml", {
-  coverTitle: `Linkplay/WiiM HTTP API`,
-  FooterText: `Linkplay/WiiM HTTP API — v${version}`,
-  includeExamples: true,
+  coverTitle: `HTTP API Documentation`,
+  footer: `Linkplay/WiiM HTTP API Documentation — v${version}`,
+  schemaStyle: "tree",
+  tocStyle: "path",
+  sortTags: true,
+  includeExamples: true
 });
 
 await writeFile(`${outputDir}/${fileName}`, pdf);
