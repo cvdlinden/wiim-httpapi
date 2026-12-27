@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "openapi2json": "js-yaml openapi.yaml > openapi.json",
-    "generate": "npm run openapi2json",
+    "rapipdf": "node _test-pdf.mjs",
+    "generate": "npm run openapi2json && npm run rapipdf",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs"
