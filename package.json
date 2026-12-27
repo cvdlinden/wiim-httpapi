@@ -30,6 +30,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "rapipdf": "^4.0.1",
     "typescript": "^5.9.3",
     "vitepress": "^1.6.4",
     "vitepress-openapi": "^0.1.20"
