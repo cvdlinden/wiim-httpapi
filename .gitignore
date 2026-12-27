@@ -2,6 +2,8 @@
 
 # config files
 config.yaml
+docs/public/*.pdf
+docs/.vitepress/pdf-meta.json
 
 # Logs
 logs
