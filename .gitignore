@@ -6,6 +6,9 @@ config.yaml
 # Ignore the generated PDF files in the docs/public folder
 /docs/public/wiim-httpapi-v*.pdf
 
+# Ignore the generated CSV files in the scripts folder
+/scripts/*.csv
+
 # Logs
 logs
 *.log
