@@ -1,0 +1,5 @@
+/* Extra css for the badge images */
+.vp-doc img[src*="img.shields.io"] {
+  display: inline-block;
+  margin-right: 4px;
+}
