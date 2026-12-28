@@ -5,93 +5,68 @@
 ![Version](https://img.shields.io/github/package-json/v/cvdlinden/wiim-httpapi)
 ![License](https://img.shields.io/github/license/cvdlinden/wiim-httpapi)
 
-> You can find all of the documentation and API references at: <https://cvdlinden.github.io/wiim-httpapi/>  
-> Status: Work in progress!
+> **Status:** Work in progress — community-maintained documentation for the local HTTP API on Linkplay/WiiM devices.
 
-Exploring the HTTP API for WiiM products by documenting the known endpoints.
+This project documents known and community-discovered endpoints for the local HTTP API (`https://{ip-address}/httpapi.asp?command={command}`).
 
-The HTTP API can be found on your WiiM device like so:  
-```https://{ip-address}/httpapi.asp?command={command}```
+> **Disclaimer:** This is an **unofficial** project and is not affiliated with or endorsed by WiiM (Linkplay Technology Inc.) or any other manufacturer. Many commands are undocumented or reverse-engineered—**use them at your own risk**, as certain calls (such as resets, updates, or network changes) may cause unintended or irreversible changes.
 
-First I'll gather all endpoints, then test and elaborate the documentation.
+## Quick Start (Online & Offline PDF)
 
-## Swagger/OpenAPI
+Don't want to install anything?
 
-Idea: Use [Swagger UI](https://swagger.io/tools/swagger-ui/) to document the Linkplay HTTP API, that is used by WiiM.
-Swagger/OpenAPI has a nice documentation format, with a 'try it out' option so you can test to see what the responses are.
+Browse the [WiiM API Docs](https://cvdlinden.github.io/wiim-httpapi/) online, which also includes a downloadable **all-in-one offline PDF** reference.
+
+## Interactive Testing (Local Swagger UI + Proxy)
+
+WiiM devices use a self-signed HTTPS certificate that modern browsers block by default. This repository includes a local Swagger UI paired with a Node.js reverse proxy (`http://localhost:3000/proxy/{command}`) that bypasses certificate warnings so you can test endpoints live.
 
 ![Swagger UI](./assets/Screenshot%202025-02-16%20022820.png)
-
 ![getStatusEx example](./assets/Screenshot%202025-02-16%20023118.png)
 
-Note: The WiiM device has a self-signed certificate, which is deemed unsafe by any modern browser. Therefore this solution uses a reverse proxy that ignores the certificate.
+### Prerequisites
 
-## How to use
+- [Git](https://git-scm.com)
+- [Node.js](https://nodejs.org)
 
-1. Clone this repo
+### How to use
+
+1. Clone this repo:
 
    ```shell
    git clone https://github.com/cvdlinden/wiim-httpapi.git
-   ```  
+   ```
 
-   or download the ZIP file and unpack to a folder
-2. Do an ```npm install``` to install the required packages
-3. Copy the ```config-sample.yaml``` file to ```config.yaml```
-4. Edit ```config.yaml``` in your favorite text editor and replace the IP-address(es) with the actual ip address(es) of your WiiM device(s).  
-   > You can find your IP-address in the WiiM Home app > Devices > Settings > Network Status
-5. Run ```node .\index.js```
-6. You will find the interactive documentation at <http://localhost:3000/>
+   (or just download the ZIP file and unpack to a folder)
+2. Install dependencies
 
-Requirements:
+   ```shell
+   npm install
+   ```
 
-* [Git](https://git-scm.com/): in order to clone this repo. Although you can just download the ZIP file as well.
-* [Nodejs](https://nodejs.org/): in order to run this documentation.
+3. Copy `config-sample.yaml` to `config.yaml` and replace the placeholder IP(s) with your WiiM device IP address (found in the WiiM Home app under Devices > Settings > Network Status).
+4. Start the server:
 
-## "I don't want to install anything!"
+   ```shell
+   node index.js
+   ```
 
-Sure! We've got you!
+5. Open <http://localhost:3000/> in your browser.
 
-The entire API documentation is also available on GitHub Pages: [WiiM HTTP API Documentation](https://cvdlinden.github.io/wiim-httpapi/) - including a downloadable, all-in-one offline PDF reference.
+## Contributing New Commands
 
-Note that you won't have the interactive part to talk to your WiiM device and see what the response actually is.
+Yes, please!
 
-## "I found another command that isn't in the list!"
+Linkplay and WiiM frequently introduce new or undocumented endpoints across firmware updates. If you discover a missing command:
 
-Great!  
-Linkplay/WiiM haven't documented all commands. And with each new product new commands seem to pop up.  
-*Please be patient, this is still a work in progress. Feel free to test it out yourself first of all.*
+1. Test it locally by adding it to `openapi.yaml` (see the OpenAPI Specification or Swagger Editor).
+2. Submit a [Pull request](https://github.com/cvdlinden/wiim-httpapi/pulls) — fork the repo, commit your changes to `openapi.yaml`, and describe what the command does and where you found it.
+3. Or open an [Issue](https://github.com/cvdlinden/wiim-httpapi/issues) — share the command name, expected parameters/output, and source in a new GitHub Issue.
 
-Add the command you've found to your copy of openapi.yaml, restart node.js and test it out.  
-If you need help on how to change the openapi.yaml file please see: [What Is OpenAPI?](https://swagger.io/docs/specification/v3_0/about/)
+## Development & Build Workflow
 
-If you want to share your new discovery and add to this documentation **and** are not afraid to flex some programming skills, you can:
-
-* Fork this repo: [Create a new fork](https://github.com/cvdlinden/wiim-httpapi/fork)
-* Make the desired changes to your repo
-* If you're happy with the results create a [Pull request](https://github.com/cvdlinden/wiim-httpapi/pulls)
-* Please state in the PR what the command does AND where you found it
-* I will then evaluate, in my own time, and add the changes to the main repo if they make sense
-
-Having none of that? You can also create an new [Issue](https://github.com/cvdlinden/wiim-httpapi/issues).  
-Please tell us what the command does AND where you found it.  
-
-## Development (sources)
-
-### Linkplay/WiiM/Arylic HTTP API sources
-
-In no particular order:
-
-* [x] <https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf>
-* [x] <https://github.com/DanBrezeanu/wiim-extended-http-api>
-* [ ] <https://github.com/n4archive/LinkPlayAPI/blob/master/api.md>
-* [ ] <https://developer.arylic.com/httpapi/#http-api>
-* [ ] <https://forum.arylic.com/t/api-files-for-developers/1379>
-* [ ] <https://github.com/shumatech/wiimplay/blob/main/wiimdev/wiim.go>
-* [ ] <https://github.com/AndersFluur/LinkPlayApi/blob/master/api.md>
-* [ ] <https://github.com/Velleman/python-linkplay>
-* [ ] <https://github.com/mjcumming/pywiim>
-
-<https://forum.wiimhome.com/threads/api-for-wiim-amp.3306/>
+- Live YAML editing: Run `nodemon` while editing `openapi.yaml` so you only need to refresh your browser instead of restarting Node manually.
+- Generate JSON & PDF: Run `npm run generate` to rebuild `openapi.json` and the offline PDF from `openapi.yaml` (this also runs automatically during npm run docs:dev and npm run docs:build).
 
 ### OpenAPI/Swagger sources
 
@@ -99,7 +74,7 @@ In no particular order:
 
 Swagger Editor, an online editor for OpenAPI:
 
-* <https://editor-next.swagger.io/>
+- <https://editor-next.swagger.io/>
 
 File > Import File > edit to your liking  
 Then Save as YAML and JSON  
@@ -107,12 +82,12 @@ Or Generate Server/Client (if you want to use the API in your own project)
 
 OpenAPI GUI, an online editor for OpenAPI:
 
-* <https://github.com/Mermade/openapi-gui>
-* <https://mermade.github.io/openapi-gui/>
+- <https://github.com/Mermade/openapi-gui>
+- <https://mermade.github.io/openapi-gui/>
 
 ### Reviewing changes to the YAML doc
 
-If you're actively changing the openapi.yaml file locally it is best to use ```nodemon```. If you've changed the documentation you will only need to refresh the browser, instead of restarting nodejs again. Run:
+If you're actively changing the openapi.yaml file locally it is best to use `nodemon`. If you've changed the documentation you will only need to refresh the browser, instead of restarting nodejs again. Run:
 
 ```shell
 nodemon
@@ -134,5 +109,20 @@ Note: The `openapi.json` and accompanying PDF will also be auto-created through 
 
 This solution contains a reverse proxy in order to circumvent the self-signed certificate the WiiM device uses.  
 The proxy can be found at <http://localhost:3000/proxy/{command}>.  
-For the internals, see the index.js file.  
+For the internals, see the `index.js` file.  
 The reverse proxy will translate the command requested to the proper url that the WiiM device understands and return any output it receives.
+
+## Reference Sources
+
+Community repositories and official documentation consulted for this project:
+
+- [x] <https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf>
+- [x] <https://github.com/DanBrezeanu/wiim-extended-http-api>
+- [ ] <https://github.com/n4archive/LinkPlayAPI/blob/master/api.md>
+- [ ] <https://developer.arylic.com/httpapi/#http-api>
+- [ ] <https://forum.arylic.com/t/api-files-for-developers/1379>
+- [ ] <https://github.com/shumatech/wiimplay/blob/main/wiimdev/wiim.go>
+- [ ] <https://github.com/AndersFluur/LinkPlayApi/blob/master/api.md>
+- [ ] <https://github.com/Velleman/python-linkplay>
+- [ ] <https://github.com/mjcumming/pywiim>
+- [ ] <https://forum.wiimhome.com/threads/api-for-wiim-amp.3306/>
