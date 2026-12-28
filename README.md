@@ -5,7 +5,7 @@
 ![Version](https://img.shields.io/github/package-json/v/cvdlinden/wiim-httpapi)
 ![License](https://img.shields.io/github/license/cvdlinden/wiim-httpapi)
 
-> **Status:** Work in progress — community-maintained documentation for the local HTTP API on Linkplay/WiiM devices.
+> **Status:** Work in progress - a community-maintained documentation for the local HTTP API on Linkplay/WiiM devices.
 
 This project documents known and community-discovered endpoints for the local HTTP API (`https://{ip-address}/httpapi.asp?command={command}`).
 
