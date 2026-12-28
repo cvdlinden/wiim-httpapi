@@ -7,8 +7,11 @@ on:
       - main
     paths:
       - 'docs/**'
+      - 'scripts/**'
       - 'README.md'
+      - 'openapi.yaml'
       - 'openapi.json'
+      - 'package.json'
       - '.github/workflows/deploy-docs.yml'
 
   # Allows you to run this workflow manually from the Actions tab

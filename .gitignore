@@ -2,6 +2,7 @@
 
 # config files
 config.yaml
+/docs/public/wiim-httpapi-v*.pdf
 
 # Logs
 logs

@@ -1,5 +1,8 @@
 import { defineConfig } from 'vitepress'
 import { pagefindPlugin } from 'vitepress-plugin-pagefind'
+import pdfMeta from './pdf-meta.json' with { type: 'json' };
+import { execSync } from 'node:child_process'
+import { resolve } from 'node:path'
 
 export default defineConfig({
   title: "WiiM HTTP API Docs",
@@ -33,7 +36,23 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: [pagefindPlugin()],
+    plugins: [
+      pagefindPlugin(),
+      {
+        name: 'watch-openapi-yaml',
+        configureServer(server) {
+          const yamlPath = resolve('openapi.yaml')
+          server.watcher.add(yamlPath)
+
+          server.watcher.on('change', (file) => {
+            if (file === yamlPath) {
+              console.log('\n[openapi.yaml changed] Regenerating JSON & PDF...')
+              execSync('npm run generate', { stdio: 'inherit' })
+            }
+          })
+        }
+      }
+    ],
   },
 
   themeConfig: {
@@ -44,7 +63,12 @@ export default defineConfig({
 
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'API Reference', link: '/api-reference' }
+      { text: 'API Reference', link: '/api-reference' },
+      {
+        text: `Download PDF (v${pdfMeta.version})`,
+        link: `/wiim-httpapi/${pdfMeta.fileName}`,
+        target: '_blank'
+      }
     ],
 
     footer: {
