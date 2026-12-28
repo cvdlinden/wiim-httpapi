@@ -19,6 +19,7 @@
       "description": "Reverse proxy to access the device. The actual devices are set using config.yaml. Please see the README for more information."
     }
   ],
+  "security": [],
   "tags": [
     {
       "name": "Generic",
@@ -117,6 +118,9 @@
       "description": "Existing commands, purpose unknown. To research further..."
     }
   ],
+  "externalDocs": {
+    "url": "https://github.com/cvdlinden/wiim-httpapi"
+  },
   "paths": {
     "/{command}": {
       "get": {
@@ -10459,10 +10463,6 @@
       }
     }
   },
-  "externalDocs": {
-    "url": "https://github.com/cvdlinden/wiim-httpapi"
-  },
-  "security": [],
   "components": {
     "links": {},
     "callbacks": {},

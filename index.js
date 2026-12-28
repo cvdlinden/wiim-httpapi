@@ -6,14 +6,18 @@ const express = require("express");
 const swaggerUi = require("swagger-ui-express");
 const fs = require('fs');
 const YAML = require("yaml");
-const http = require("http");
 const https = require("https");
+const { execSync } = require("child_process");
 
 // Load config and swagger document
 const configFile = fs.readFileSync("config.yaml", "utf8");
 const config = YAML.parse(configFile);
-const swaggerFile = fs.readFileSync("openapi.yaml", "utf8");
-const swaggerDocument = YAML.parse(swaggerFile);
+// Switched to using redocly bundle instead of direclty parsing the openapi.yaml file to ensure that all $ref references are resolved and bundled into a single JSON document.
+const bundledJson = execSync("npx --no-install redocly bundle openapi.yaml --ext json", {
+  encoding: "utf8",
+  stdio: ["ignore", "pipe", "ignore"] // suppress the Redocly logging output, only capture stdout
+});
+const swaggerDocument = JSON.parse(bundledJson);
 
 // Normalize device list from config and log configured device hosts
 const devices = config.deviceHosts || [];

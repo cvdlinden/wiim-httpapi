@@ -1,0 +1,21 @@
+/tidallogin:oauthcode={str}:
+  get:
+    tags:
+      - Tidal
+    summary: Tidal login using OAuth code
+    description: |-
+      ...
+    externalDocs:
+      description: "More (undocumented) API calls"
+      url: "https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3"
+    operationId: tidalLogin
+    parameters:
+      - name: "str"
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The OAuth code obtained from Tidal authentication flow
+    responses:
+      "200":
+        description: Successful response
