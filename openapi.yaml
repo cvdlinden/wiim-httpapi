@@ -31,7 +31,7 @@ info:
     - **Device & Firmware Differences**: A command may not work on every model or firmware build. Unsupported commands typically return `unknown command`.
     - **Other Linkplay Brands**: While many commands work across different Linkplay-based devices, some are specific to WiiM or another vendor.
     - **Deprecated Commands**: Endpoints marked as *Deprecated* are legacy or brand-specific commands that may no longer be supported or behave unpredictably.
-  version: 1.2.18
+  version: 1.3.0
   contact:
     name: cvdlinden/wiim-httpapi (GitHub)
     url: https://github.com/cvdlinden/wiim-httpapi
