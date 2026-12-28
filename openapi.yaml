@@ -47,43 +47,57 @@ tags:
   - name: Generic
     description: |-
       Generic command for testing  
-      This not an actual endpoint, but a means to test for commands not explicitly defined in the HTTP API.
+      This is not an actual endpoint, but a means to test for commands not explicitly defined in the HTTP API.
   - name: Device information
     description: Get the device information
   - name: Track metadata
     description: Get Current Track metadata
   - name: Playback control
     description: Get and set playback controls
-  - name: Multiroom
-    description: Get and set multirroom settings
-  - name: Network
-    description: Get the network status
-  - name: Equalizer
-    description: Get and set equalizer settings
-  - name: Device control
-    description: Control the device
   - name: Alarm clock
     description: Get and set alarm clock
-  - name: Source input switch
-    description: Switch between inputs
+  - name: Alexa
+    description: Get and set Alexa settings
+  - name: Amazon Music
+    description: Get and set Amazon Music settings
+  - name: Audio output control
+    description: Get and set audio output mode
+  - name: Bluetooth
+    description: Get and set Bluetooth settings
+  - name: Device control
+    description: Control the device
+  - name: Equalizer
+    description: Get and set equalizer settings
+  - name: Firmware & OTA
+    description: Check, configure, and manage firmware and OTA updates
+  - name: Google Cast
+    description: Enable, disable, and configure Google Cast settings
+  - name: Linkplay & TVS
+    description: Manage Linkplay authentication, Tencent Voice Service (TVS), and streaming service capabilities
+  - name: Media server & USB
+    description: Manage local media server scanning and connected USB storage
+  - name: Multiroom
+    description: Get and set multiroom settings
+  - name: Network
+    description: Get and set network settings
   - name: Presets
     description: |-
       Manage presets
 
       The WiiM Home App allows users to configure 12 presets for quick access to
       preferred radio stations, playlists, mixes, albums, or artists. Each preset is accessible through its assigned number.
-  - name: Audio output control
-    description: Get and set audio output mode
-  - name: Bluetooth
-    description: Get and set Bluetooth settings
   - name: Room correction
     description: Get and set room correction settings
-  - name: Alexa
-    description: Get and set Alexa settings
-  - name: Amazon music
-    description: Get and set Amazon Music settings
-  - name: Other
-    description: Existing commands, purpose unkown. To research further...
+  - name: Source input control
+    description: Control the source inputs
+  - name: Squeezelite
+    description: Configure and control Squeezelite (LMS) client settings
+  - name: Tidal
+    description: Manage Tidal authentication and settings
+  - name: TuneIn
+    description: Get and set TuneIn radio settings and authentication
+  - name: Unknown or Other
+    description: Existing commands, purpose unknown. To research further...
 
 paths:
   # ====================================================================
@@ -147,7 +161,7 @@ paths:
         - Device information
       summary: Get device information
       description: |-
-        Makes a call to https://10.10.10.254/httpapi.asp?command=getStatusEx
+        Makes a call to `https://10.10.10.254/httpapi.asp?command=getStatusEx`
 
         Retrieves detailed informations about a connected device.
 
@@ -170,7 +184,7 @@ paths:
         - Device information
       summary: Get device debug information
       description: |-
-        Makes a call to https://10.10.10.254/httpapi.asp?command=getDebugInfo
+        Makes a call to `https://10.10.10.254/httpapi.asp?command=getDebugInfo`
 
         Retrieves debug information about a connected device.
 
@@ -195,20 +209,8 @@ paths:
     get:
       summary: Get Current Track Metadata
       description: |-
-        JSON Response
-        {
-         "metaData": {
-          "album": "Country Heat",
-          "title": "Old Dirt Roads",
-          "subtitle": "",
-          "artist": "Owen Riegling",
-          "albumArtURI ": "https://m.media-amazon.com/images/I/51iU0odzJwL.jpg",
-          "sampleRate ": "44100",
-          "bitDepth": "16",
-          "bitRate": "63",
-          "trackId": "s6707",
-         }
-        }
+        Gets the current track metadata from the device. 
+        This includes information such as the track title, artist, album, and other relevant details.
       externalDocs:
         description: HTTP API for WiiM PRODUCTS Version 1.2
         url: "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -233,19 +235,18 @@ paths:
         - Playback control
       summary: Get the playback status
       description: |-
-        Makes a call to https://10.10.10.254/httpapi.asp?command=getPlayerStatus
+        Makes a call to `https://10.10.10.254/httpapi.asp?command=getPlayerStatus`
 
         Note: The extended variant `getPlayerStatusEx` returns the same fields
-        (see there for its own quirks - not always supported, but preferred
-        when it is) - this is the base/canonical command both share the
-        `PlayerStatus` schema with. See that schema for the full per-field
-        documentation.
+        (see there for its own quirks - not always supported, but preferred when it is)
 
-        NOTE - Seems to be superseded by UPnP in practice for playback status
+        - this is the base/canonical command both share the `PlayerStatus` schema with. 
+        See that schema for the full per-field documentation.
+
+        Note: Seems to be superseded by UPnP in practice for playback status
         for most device types and families. It provides more data in any case.
         At least the WiiM app uses UPnP as far as we can tell, and some
-        devices seem to *only* work properly with UPnP (using AVTransport
-        `GetInfoEx`).
+        devices seem to *only* work properly with UPnP (using AVTransport `GetInfoEx`).
       externalDocs:
         description: HTTP API for WiiM PRODUCTS Version 1.2
         url: "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -266,7 +267,7 @@ paths:
     get:
       summary: "Play a specific track from a playlist by URL and index"
       description: |
-        http://10.10.10.254/httpapi.asp?command=setPlayerCmd:hex_playlist:url:<index>
+        `http://10.10.10.254/httpapi.asp?command=setPlayerCmd:hex_playlist:url:<index>`
 
         Play the URl (URI is the m3u or ASX playlist link, index is the start
         index), here, url should be hexed (please refer to 1.3)
@@ -303,7 +304,7 @@ paths:
   "/setPlayerCmd:resume":
     get:
       summary: Resume
-      description: "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:resume"
+      description: "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:resume`"
       externalDocs:
         description: HTTP API for WiiM PRODUCTS Version 1.2
         url: "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -318,7 +319,7 @@ paths:
     get:
       summary: Toggle pause/play
       description: |-
-        https://10.10.10.254/httpapi.asp?command=setPlayerCmd:onepause
+        `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:onepause`
 
         If the state is paused, resume it; otherwise, pause it.
       externalDocs:
@@ -335,9 +336,10 @@ paths:
     get:
       summary: Play audio URL
       description: |-
-        https://10.10.10.254/httpapi.asp?command=setPlayerCmd:play:url
+        `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:play:url`
+
         Play the URL. URL points to an audio stream address.
-        Response is always 'OK' now
+        Response is always `OK` now
       externalDocs:
         description: HTTP API for WiiM PRODUCTS Version 1.2
         url: "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -360,12 +362,12 @@ paths:
     get:
       summary: Play audio playlist
       description: |-
-        https://10.10.10.254/httpapi.asp?command=setPlayerCmd:playlist:url:<index>
+        `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:playlist:url:<index>`
 
         Play the playlist with the URL (URL points to the m3u or ASX playlist
         link, index is the start index).
 
-        Response is always 'OK' now.
+        Response is always `OK` now.
       externalDocs:
         description: HTTP API for WiiM PRODUCTS Version 1.2
         url: "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -391,7 +393,7 @@ paths:
   "/setPlayerCmd:prev":
     get:
       summary: Previous
-      description: "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:prev"
+      description: "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:prev`"
       externalDocs:
         description: HTTP API for WiiM PRODUCTS Version 1.2
         url: "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -405,7 +407,7 @@ paths:
   "/setPlayerCmd:next":
     get:
       summary: Next
-      description: "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:next"
+      description: "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:next`"
       externalDocs:
         description: HTTP API for WiiM PRODUCTS Version 1.2
         url: "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -420,7 +422,8 @@ paths:
     get:
       summary: Seek
       description: |-
-        https://10.10.10.254/httpapi.asp?command=setPlayerCmd:seek:position
+        `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:seek:position`
+
         Position is from 0 to duration in second.
       externalDocs:
         description: HTTP API for WiiM PRODUCTS Version 1.2
@@ -435,7 +438,7 @@ paths:
   "/setPlayerCmd:stop":
     get:
       summary: Stop
-      description: "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:stop"
+      description: "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:stop`"
       externalDocs:
         description: HTTP API for WiiM PRODUCTS Version 1.2
         url: "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -450,7 +453,8 @@ paths:
     get:
       summary: Set volume
       description: |-
-        https://10.10.10.254/httpapi.asp?command=setPlayerCmd:vol:value
+        `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:vol:value`
+
         Value can be 0 to 100.
       externalDocs:
         description: HTTP API for WiiM PRODUCTS Version 1.2
@@ -472,7 +476,7 @@ paths:
     get:
       summary: Mute
       description: |-
-        https://10.10.10.254/httpapi.asp?command=setPlayerCmd:mute:n
+        `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:mute:n`
 
         Mute: n=1
 
@@ -506,9 +510,10 @@ paths:
     get:
       summary: Loop mode set
       description: |
-        https://10.10.10.254/httpapi.asp?command=setPlayerCmd:loopmode:n
+        `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:loopmode:n`
 
         n = same numbering as the `loop` field in getPlayerStatus's response:
+
         - 0: Shuffle disabled, Repeat enabled - loop
         - 1: Shuffle disabled, Repeat enabled - loop once
         - 2: Shuffle enabled, Repeat enabled - loop
@@ -568,6 +573,37 @@ paths:
       tags:
         - Playback control
       operationId: setPlayerCmdLoopmode
+  /getPlayerStatusEx:
+    get:
+      tags:
+        - Playback control
+      summary: Get the extended playback status
+      description: |-
+        Makes a call to `https://10.10.10.254/httpapi.asp?command=getPlayerStatusEx`
+
+        Appears equivalent to `getPlayerStatus` when supported (it isn't
+        always, especially by 3rd party non-WiiM devices) and seems to be
+        preferred to `getPlayerStatus` by most clients that don't use UPnP
+        when it is.
+
+      externalDocs:
+        description: "pywiim / linkplay-cli (real-device usage)"
+        url: "https://github.com/mjcumming/pywiim"
+      x-sources:
+        - "pywiim (pywiim/api/parser.py, models.py)"
+        - "linkplay-cli (linkplay_cli/cli.py:137)"
+        - "rustywiim captures/test-devices/*.json + captures/test-sources/*.json
+          (30 real-device captures cross-diffed field-by-field between
+          getPlayerStatus and getPlayerStatusEx)"
+      parameters: []
+      responses:
+        "200":
+          description: Successful response
+          content:
+            text/html:
+              schema:
+                $ref: "#/components/schemas/PlayerStatus"
+      operationId: getPlayerStatusEx
 
   # ====================================================================
   # Network
@@ -2662,7 +2698,7 @@ paths:
         - Alarm clock
 
   # ====================================================================
-  # Source input switch
+  # Source input control
   # --------------------------------------------------------------------
   "/setPlayerCmd:switchmode:{mode}":
     get:
@@ -2701,7 +2737,7 @@ paths:
             text/html:
               schema: {}
       tags:
-        - Source input switch
+        - Source input control
 
   # ====================================================================
   # Presets
@@ -3815,7 +3851,7 @@ paths:
   /setAmazonAccessToken:{str}:{str2}:
     get:
       tags:
-        - Amazon music
+        - Amazon Music
       summary: Set Amazon access token
       description: |-
         Makes a call to https://10.10.10.254/httpapi.asp?command=setAmazonAccessToken:{str}:{str2}
@@ -3839,7 +3875,7 @@ paths:
   /EnableAmazonAtmos:{n}:
     get:
       tags:
-        - Amazon music
+        - Amazon Music
       summary: Enable Amazon Atmos
       description: |-
         Makes a call to https://10.10.10.254/httpapi.asp?command=EnableAmazonAtmos:%d
@@ -3860,7 +3896,7 @@ paths:
   /EnableAmazonHD:{n}:
     get:
       tags:
-        - Amazon music
+        - Amazon Music
       summary: Enable Amazon HD
       description: |-
         Makes a call to https://10.10.10.254/httpapi.asp?command=EnableAmazonHD:%d
@@ -3881,7 +3917,7 @@ paths:
   /GetAmazonHD:
     get:
       tags:
-        - Amazon music
+        - Amazon Music
       summary: Get Amazon HD status
       description: |-
         Makes a call to https://10.10.10.254/httpapi.asp?command=GetAmazonHD
@@ -3895,7 +3931,7 @@ paths:
   /getAmazonConfig:
     get:
       tags:
-        - Amazon music
+        - Amazon Music
       summary: Get Amazon Music configuration
       description: |-
         Makes a call to https://10.10.10.254/httpapi.asp?command=getAmazonConfig
@@ -3909,7 +3945,7 @@ paths:
   /setAmazonMusicParams:code={str1}:redirect_uri={str2}:client_id={str3}:code_verifier={str4}:
     get:
       tags:
-        - Amazon music
+        - Amazon Music
       summary: Set Amazon Music parameters
       description: |-
         Makes a call to https://10.10.10.254/httpapi.asp?command=setAmazonMusicParams:code=%@:redirect_uri=%@:client_id=%@:code_verifier=%@
@@ -3949,7 +3985,7 @@ paths:
   /setPrimeToken:username={str1}:token={str2}:refreshToken={str3}:expires_in={n}:
     get:
       tags:
-        - Amazon music
+        - Amazon Music
       summary: Set Amazon Prime token
       description: |-
         Makes a call to https://10.10.10.254/httpapi.asp?command=setPrimeToken:username=%@:token=%@:refreshToken=%@:expires_in=%ld
@@ -4569,7 +4605,7 @@ paths:
   /get_remote_volume_step:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get the remote volume step
       description: |-
         Makes a call to https://10.10.10.254/httpapi.asp?command=get_remote_volume_step
@@ -4597,7 +4633,7 @@ paths:
   /set_remote_volume_step:{n}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set the remote volume step
       description: |-
         Makes a call to https://10.10.10.254/httpapi.asp?command=set_remote_volume_step:{n}
@@ -4617,7 +4653,7 @@ paths:
   /getMvRemoteSilenceUpdateTime:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Get the MV remote silence update time
       description: |-
         ...
@@ -4645,7 +4681,7 @@ paths:
   /getSpdifOutMaxCap:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get SPDIF output maximum capabilities
       description: |-
         ...
@@ -4659,7 +4695,7 @@ paths:
   /getCoaxOutMaxCap:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get the maximum capabilities of the coaxial output
       description: |-
         ...
@@ -4680,7 +4716,7 @@ paths:
   /getAuxVoltageSupportList:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get auxiliary voltage support list
       description: |-
         ...
@@ -4695,7 +4731,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Multiroom
       summary: Audio Cast get speaker list
       description: |-
         ...
@@ -4710,7 +4746,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Multiroom
       summary: Audio Cast scan speaker
       description: |-
         ...
@@ -4725,7 +4761,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Multiroom
       summary: Audio Cast get speaker transcode buffer time
       description: |-
         ...
@@ -4740,7 +4776,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Multiroom
       summary: Audio Cast get speaker transcode profile
       description: |-
         ...
@@ -4755,7 +4791,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Multiroom
       summary: Audio Cast set speaker password
       description: |-
         ...
@@ -4783,7 +4819,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Multiroom
       summary: Audio Cast set speaker volume
       description: |-
         ...
@@ -4812,7 +4848,7 @@ paths:
   /getAudioOutputModeSupportList:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get audio output mode support list
       description: |-
         Lists the hardware output modes this firmware can switch among.
@@ -4878,7 +4914,7 @@ paths:
   /getSoundCardModeSupportList:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get sound card mode support list
       description: |-
         Lists the hardware outputs the firmware currently knows about. Each
@@ -4992,7 +5028,7 @@ paths:
   /getActiveSoundCardOutputMode:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get the active sound card output mode
       description: |-
         ...
@@ -5040,7 +5076,7 @@ paths:
   "/setLightOperationBrightConfig:%7B%22auto_sense_enable%22:{s},%22default_bright%22:{b},%22disable%22:{d}%7D":
     get:
       tags:
-        - Other
+        - Device control
       summary: WiiM Ultra enable/disable LCD
       description: |-
         Example: https://10.10.10.254/httpapi.asp?command=setLightOperationBrightConfig:{%22auto_sense_enable%22:0,%22default_bright%22:1,%22disable%22:1}
@@ -5081,7 +5117,7 @@ paths:
   /getMvRemoteUpdateStartCheck:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Search for firmware updates available (check for updates)
       description: |-
         Example: http://10.10.10.254/httpapi.asp?command=getMvRemoteUpdateStartCheck
@@ -5104,7 +5140,7 @@ paths:
   /getMvRemoteUpdateStart:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Start firmware update
       description: |-
         Example: http://10.10.10.254/httpapi.asp?command=getMvRemoteUpdateStart
@@ -5129,7 +5165,7 @@ paths:
   /getMvRemoteUpdateStatus:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Status of the update process
       description: |-
         Example: http://10.10.10.254/httpapi.asp?command=getMvRemoteUpdateStatus
@@ -5170,7 +5206,7 @@ paths:
   /getMvRomBurnPrecent:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Status of the update process
       description: |-
         Example: http://10.10.10.254/httpapi.asp?command=getMvRomBurnPrecent
@@ -5206,7 +5242,7 @@ paths:
   /EasyLinkResponseStop:
     get:
       tags:
-        - Other
+        - Network
       summary: EasyLink response stop
       description: |-
         ...
@@ -5217,7 +5253,7 @@ paths:
   "/NotifyUpgradeType:firmware":
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Notify upgrade type firmware
       description: |-
         ...
@@ -5228,7 +5264,7 @@ paths:
   /getLMPFilterCapability:
     get:
       tags:
-        - Other
+        - Device control
       summary: Get LMP filter capability
       description: |-
         ...
@@ -5250,7 +5286,7 @@ paths:
   /getStreamServiceConfig:{source}:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: Get stream service config for a specific source
       description: |-
         ...
@@ -5268,7 +5304,7 @@ paths:
   /setHandshakeCode:{str}:
     get:
       tags:
-        - Other
+        - Network
       summary: Set handshake code
       description: |-
         ...
@@ -5286,7 +5322,7 @@ paths:
   /getsyslog:ip:{str}:
     get:
       tags:
-        - Other
+        - Device control
       summary: Get system log for a specific IP address
       description: |-
         ...
@@ -5304,7 +5340,7 @@ paths:
   /getStatus:ip:{str}:
     get:
       tags:
-        - Other
+        - Device control
       summary: Get the device status
       description: |-
         ...
@@ -5322,7 +5358,7 @@ paths:
   /GetUpdateServer:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Get update server
       description: |-
         ...
@@ -5333,7 +5369,7 @@ paths:
   /getWeatherInfo:
     get:
       tags:
-        - Other
+        - Device control
       summary: Get weather info
       description: |-
         ...
@@ -5344,7 +5380,7 @@ paths:
   /setAccessPIN:%7B%22PIN%22:%22{str}%22%7D:
     get:
       tags:
-        - Other
+        - Device control
       summary: Set access PIN
       description: |-
         ...
@@ -5362,7 +5398,7 @@ paths:
   /setLanguage:{str}:
     get:
       tags:
-        - Other
+        - Device control
       summary: Set language
       description: |-
         ...
@@ -5381,7 +5417,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Unknown or Other
       summary: Auto play setting
       description: |-
         ...
@@ -5392,7 +5428,7 @@ paths:
   /getMvRomDownloadStatus:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Get MV ROM download status
       description: |-
         ...
@@ -5469,7 +5505,7 @@ paths:
   /getMvRomDownloadV2Status:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Get MV ROM download status V2
       description: |-
         ...
@@ -5510,7 +5546,7 @@ paths:
   /setHexGroupName:{str}:
     get:
       tags:
-        - Other
+        - Network
       summary: Set hex group name
       description: |-
         ...
@@ -5531,7 +5567,7 @@ paths:
   /setMvRemoteSilenceOTATime:{str}:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Set MV remote silence OTA time
       description: |-
         ...
@@ -5549,7 +5585,7 @@ paths:
   /setMvRemoteSilenceUpdateTime:{str}:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Set MV remote silence update time
       description: |-
         ...
@@ -5567,7 +5603,7 @@ paths:
   /setTimezone:{str}:
     get:
       tags:
-        - Other
+        - Device control
       summary: Set timezone
       description: |-
         ...
@@ -5586,7 +5622,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Device control
       summary: Check access PIN
       description: |-
         ...
@@ -5597,7 +5633,7 @@ paths:
   /SetUpdateServer:{str}:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Set update server
       description: |-
         ...
@@ -5615,7 +5651,7 @@ paths:
   /setWeatherLocation:{str}:
     get:
       tags:
-        - Other
+        - Device control
       summary: Set weather location
       description: |-
         ...
@@ -5633,7 +5669,7 @@ paths:
   /StartCheck:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Start check
       description: |-
         ...
@@ -5645,7 +5681,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Device control
       summary: Get battery value
       description: |-
         ...
@@ -5656,7 +5692,7 @@ paths:
   /getAsrStatus:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: Get Automatic Speech Recognition Status
       description: |-
         ...
@@ -5765,7 +5801,7 @@ paths:
   /getLPAuthCode:hostId={str}:clientId={str2}:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: Get LP Auth Code
       description: |-
         ...
@@ -5789,7 +5825,7 @@ paths:
   /setTokenParams:code={str}:redirect_uri={str2}:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: Set token parameters
       description: |-
         ...
@@ -5813,7 +5849,7 @@ paths:
   /talksetPrompt:{n}:
     get:
       tags:
-        - Other
+        - Alarm clock
       summary: Set talk prompt
       description: |-
         ...
@@ -5831,7 +5867,7 @@ paths:
   /talksetAlarmPreWake:{str}:
     get:
       tags:
-        - Other
+        - Alarm clock
       summary: Set talk alarm pre-wake
       description: |-
         ...
@@ -5852,7 +5888,7 @@ paths:
   /talksetAlarmTone:{n}:
     get:
       tags:
-        - Other
+        - Alarm clock
       summary: Set talk alarm tone
       description: |-
         ...
@@ -5873,7 +5909,7 @@ paths:
   /talksetAlarmTonePreview:{n}:
     get:
       tags:
-        - Other
+        - Alarm clock
       summary: Set talk alarm tone preview
       description: |-
         ...
@@ -5894,7 +5930,7 @@ paths:
   /talksetAlarmVolume:{n}:
     get:
       tags:
-        - Other
+        - Alarm clock
       summary: Set talk alarm volume
       description: |-
         ...
@@ -5915,7 +5951,7 @@ paths:
   /talksetAlarmcommon:prewake:{str}:vol:{n1}:tone:{n2}:
     get:
       tags:
-        - Other
+        - Alarm clock
       summary: Set talk alarm common settings
       description: |-
         ...
@@ -5948,7 +5984,7 @@ paths:
   /SetSyncPlayExtraDelay:{n}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set sync play extra delay
       description: |-
         ...
@@ -5966,7 +6002,7 @@ paths:
   /setInitialConfiguration:{n}:
     get:
       tags:
-        - Other
+        - Unknown or Other
       summary: Set initial configuration
       description: |-
         ...
@@ -5985,7 +6021,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Device control
       summary: Get UI config
       description: |-
         ...
@@ -5996,7 +6032,7 @@ paths:
   /getSpdifAutoSenseEnable:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get SPDIF auto-sense enable status
       description: |-
         ...
@@ -6007,7 +6043,7 @@ paths:
   /setMRMSubLPF:{str}:
     get:
       tags:
-        - Multiroom
+        - Audio output control
       summary: Set multiroom subwoofer LPF
       description: |-
         ...
@@ -6025,7 +6061,7 @@ paths:
   /getSpdifInNoiseRemove:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get SPDIF input noise removal status
       description: |-
         ...
@@ -6036,7 +6072,7 @@ paths:
   /PHONO_MODE_SWITCH_SET:{str}:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Phono mode switch set
       description: |-
         ...
@@ -6054,7 +6090,7 @@ paths:
   /getSubLPF:
     get:
       tags:
-        - Multiroom
+        - Audio output control
       summary: Get subwoofer LPF
       description: |-
         ...
@@ -6065,7 +6101,7 @@ paths:
   /setPlayModeVolumeEnable:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set play mode volume enable
       description: |-
         ...
@@ -6084,7 +6120,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Device control
       summary: Get UI wallpaper list
       description: |-
         ...
@@ -6095,7 +6131,7 @@ paths:
   /setPlayModeVolumeValue:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set play mode volume value
       description: |-
         ...
@@ -6113,7 +6149,7 @@ paths:
   /setPowerModeTime:%7B%22idleInterval%22:%22{str}%22%7D:
     get:
       tags:
-        - Other
+        - Device control
       summary: Set power mode time
       description: |-
         ...
@@ -6131,7 +6167,7 @@ paths:
   /get_button_volume_step:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get the volume step of the buttons
       description: |-
         Makes a call to https://10.10.10.254/httpapi.asp?command=get_button_volume_step
@@ -6155,7 +6191,7 @@ paths:
   /set_button_volume_step:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set the volume step of the buttons
       description: |-
         Makes a call to https://10.10.10.254/httpapi.asp?command=set_button_volume_step:{str}
@@ -6173,7 +6209,7 @@ paths:
   /getAuxAutoSenseEnable:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get AUX auto-sense enable status
       description: |-
         ...
@@ -6194,7 +6230,7 @@ paths:
   /set_ui_config:{str}:
     get:
       tags:
-        - Other
+        - Device control
       summary: Set UI config
       description: |-
         ...
@@ -6212,7 +6248,7 @@ paths:
   /setSpdifAutoSenseEnable:{n}:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Set SPDIF auto-sense enable
       description: |-
         ...
@@ -6230,7 +6266,7 @@ paths:
   /setSpdifInNoiseRemove:{str}:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Set SPDIF input noise removal
       description: |-
         ...
@@ -6248,7 +6284,7 @@ paths:
   /getChannelMode:
     get:
       tags:
-        - Other
+        - Unknown or Other
       summary: Get channel mode
       description: |-
         ...
@@ -6266,7 +6302,7 @@ paths:
   /setSubLPF:{str}:
     get:
       tags:
-        - Multiroom
+        - Audio output control
       summary: Set subwoofer LPF
       description: |-
         ...
@@ -6284,7 +6320,7 @@ paths:
   /getAutoSenseEnable:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get auto-sense enable status
       description: |-
         ...
@@ -6305,7 +6341,7 @@ paths:
   /StartRebootTime:1:
     get:
       tags:
-        - Other
+        - Device control
       summary: Start reboot time
       description: |-
         ...
@@ -6316,7 +6352,7 @@ paths:
   /LED_SWITCH_GET:
     get:
       tags:
-        - Other
+        - Device control
       summary: Get LED switch status
       description: |-
         ...
@@ -6327,7 +6363,7 @@ paths:
   /getMQAReceiverCap:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get MQA receiver capacity
       description: |-
         ...
@@ -6348,7 +6384,7 @@ paths:
   /Reload_Button_GET:
     get:
       tags:
-        - Other
+        - Device control
       summary: Reload button status
       description: |-
         ...
@@ -6359,7 +6395,7 @@ paths:
   /setAuxAutoSenseEnable:{n}:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Set AUX auto-sense enable
       description: |-
         ...
@@ -6377,7 +6413,7 @@ paths:
   /getLowPriorityPromptDisable:
     get:
       tags:
-        - Other
+        - Unknown or Other
       summary: Get low priority prompt disable status
       description: |-
         ...
@@ -6398,7 +6434,7 @@ paths:
   /getSoftMute:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get soft mute status
       description: |-
         ...
@@ -6409,7 +6445,7 @@ paths:
   /getLineInMaxCap:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get LINE IN maximum capacity
       description: |-
         ...
@@ -6427,7 +6463,7 @@ paths:
   /getAuxInMaxCap:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get AUX input maximum capacity
       description: |-
         ...
@@ -6445,7 +6481,7 @@ paths:
   /getUacOutMaxCap:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get UAC output maximum capacity
       description: |-
         ...
@@ -6456,7 +6492,7 @@ paths:
   /getHDMIAutoSenseEnable:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get HDMI auto-sense enable
       description: |-
         ...
@@ -6477,7 +6513,7 @@ paths:
   /setChannelMode:{n}:
     get:
       tags:
-        - Other
+        - Unknown or Other
       summary: Set channel mode
       description: |-
         ...
@@ -6495,7 +6531,7 @@ paths:
   /GetSyncPlayExtraDelay:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get sync play extra delay
       description: |-
         ...
@@ -6506,7 +6542,7 @@ paths:
   /getLightOperationBrightConfig:
     get:
       tags:
-        - Other
+        - Device control
       summary: Get light operation brightness configuration
       description: |-
         ...
@@ -6517,7 +6553,7 @@ paths:
   /set_ui_wallpaper_list:{str}:
     get:
       tags:
-        - Other
+        - Device control
       summary: Set UI wallpaper list
       description: |-
         ...
@@ -6535,7 +6571,7 @@ paths:
   /getMRMSubLPF:{str}:
     get:
       tags:
-        - Multiroom
+        - Audio output control
       summary: Get multi-room sub LPF
       description: |-
         ...
@@ -6553,7 +6589,7 @@ paths:
   /getMainSubExtraDelay:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get main/sub extra delay
       description: |-
         ...
@@ -6592,7 +6628,7 @@ paths:
   /Cast:Disable:
     get:
       tags:
-        - Other
+        - Google Cast
       summary: Disable Cast
       description: |-
         ...
@@ -6603,7 +6639,7 @@ paths:
   /Cast:DisableUsageReport:
     get:
       tags:
-        - Other
+        - Google Cast
       summary: Disable usage report for Cast
       description: |-
         ...
@@ -6614,7 +6650,7 @@ paths:
   /setAutoSenseEnable:{str}:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Set auto-sense enable
       description: |-
         ...
@@ -6632,7 +6668,7 @@ paths:
   /PHONO_MODE_SWITCH_GET:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get phono mode switch state
       description: |-
         ...
@@ -6643,7 +6679,7 @@ paths:
   /getPlayModeVolumeEnable:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get play mode volume enable
       description: |-
         ...
@@ -6654,7 +6690,7 @@ paths:
   /setVolumeControl:{n}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set volume control
       description: |-
         ...
@@ -6672,7 +6708,7 @@ paths:
   /getPlayModeVolumeValue:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get play mode volume value
       description: |-
         ...
@@ -6683,7 +6719,7 @@ paths:
   /setMQAReceiverCap:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set MQA receiver capacity
       description: |-
         ...
@@ -6701,7 +6737,7 @@ paths:
   /getPowerModeTime:
     get:
       tags:
-        - Other
+        - Device control
       summary: Get power mode time
       description: |-
         ...
@@ -6712,7 +6748,7 @@ paths:
   /setMaxVolume:{n}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set max volume
       description: |-
         ...
@@ -6730,7 +6766,7 @@ paths:
   /Cast:EnableCast:
     get:
       tags:
-        - Other
+        - Google Cast
       summary: Enable Cast
       description: |-
         ...
@@ -6741,7 +6777,7 @@ paths:
   /Reload_Button_UPDATE:{str}:
     get:
       tags:
-        - Other
+        - Device control
       summary: Reload button update
       description: |-
         ...
@@ -6759,7 +6795,7 @@ paths:
   /Cast:EnableUsageReport:
     get:
       tags:
-        - Other
+        - Google Cast
       summary: Enable usage report for Cast
       description: |-
         ...
@@ -6770,7 +6806,7 @@ paths:
   /disableLowPriorityPrompt:{str}:
     get:
       tags:
-        - Other
+        - Unknown or Other
       summary: Disable low priority prompt
       description: |-
         ...
@@ -6788,7 +6824,7 @@ paths:
   /setSoftMute:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set soft mute
       description: |-
         ...
@@ -6806,7 +6842,7 @@ paths:
   /setHDMIAutoSenseEnable:{n}:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Set HDMI auto-sense enable
       description: |-
         ...
@@ -6824,7 +6860,7 @@ paths:
   /setSpdifOutMaxCap:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set SPDIF output max capacity
       description: |-
         ...
@@ -6842,7 +6878,7 @@ paths:
   /setCoaxOutMaxCap:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set coaxial output max capacity
       description: |-
         ...
@@ -6860,7 +6896,7 @@ paths:
   /setLineInMaxCap:{str}:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Set line input max capacity
       description: |-
         ...
@@ -6878,7 +6914,7 @@ paths:
   /setAuxInMaxCap:{str}:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Set auxiliary input max capacity
       description: |-
         ...
@@ -6896,7 +6932,7 @@ paths:
   /setUacOutMaxCap:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set UAC out max cap
       description: |-
         ...
@@ -6914,7 +6950,7 @@ paths:
   /EnableSysInfo:{n}:
     get:
       tags:
-        - Other
+        - Device control
       summary: Enable system information output
       description: |-
         ...
@@ -6935,7 +6971,7 @@ paths:
   /GetAirplayExtraDelay:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get AirPlay extra delay
       description: |-
         Makes a call to https://10.10.10.254/httpapi?command=GetAirplayExtraDelay
@@ -6961,7 +6997,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Network
       summary: Get current wireless connection information
       description: |-
         Makes a call to https://10.10.10.254/httpapi?command=GetCurrentWirelessConnect
@@ -6975,7 +7011,7 @@ paths:
   /SlaveIP:{ip}:alertget:
     get:
       tags:
-        - Other
+        - Multiroom
       summary: Slave alert get
       description: |-
         ...
@@ -6996,7 +7032,7 @@ paths:
   /SlaveIP:{ip}:talksetAlarmVolume:{n}:
     get:
       tags:
-        - Other
+        - Multiroom
       summary: Slave set alarm volume
       description: |-
         ...
@@ -7023,7 +7059,7 @@ paths:
   /Squeezelite:autoConnectEnable:{n}:
     get:
       tags:
-        - Other
+        - Squeezelite
       summary: Squeezelite auto connect enable
       description: |-
         ...
@@ -7044,7 +7080,7 @@ paths:
   /Squeezelite:connectServer:{ip}:
     get:
       tags:
-        - Other
+        - Squeezelite
       summary: Squeezelite connect server
       description: |-
         ...
@@ -7065,7 +7101,7 @@ paths:
   /Squeezelite:discover:
     get:
       tags:
-        - Other
+        - Squeezelite
       summary: Squeezelite discover
       description: |-
         ...
@@ -7079,7 +7115,7 @@ paths:
   /Squeezelite:getState:
     get:
       tags:
-        - Other
+        - Squeezelite
       summary: Squeezelite get state
       description: |-
         ...
@@ -7094,7 +7130,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Network
       summary: Get setup router information
       description: |-
         ...
@@ -7108,7 +7144,7 @@ paths:
   /setSetupRouterInfo:{str}:
     get:
       tags:
-        - Other
+        - Network
       summary: Set setup router information
       description: |-
         ...
@@ -7129,7 +7165,7 @@ paths:
   /alertget:
     get:
       tags:
-        - Other
+        - Alarm clock
       summary: Alert get
       description: |-
         ...
@@ -7143,7 +7179,7 @@ paths:
   /TvsLogout:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: TVS logout
       description: |-
         ...
@@ -7157,7 +7193,7 @@ paths:
   /TvsState:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: Get TVS state
       description: |-
         ...
@@ -7171,7 +7207,7 @@ paths:
   /getTvsDevInfo:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: Get TVS device information
       description: |-
         ...
@@ -7185,7 +7221,7 @@ paths:
   /setTVSAccessToken:{str}:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: Set TVS access token
       description: |-
         ...
@@ -7206,7 +7242,7 @@ paths:
   /setTVSDebugMode:{str}:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: Set TVS debug mode
       description: |-
         ...
@@ -7227,7 +7263,7 @@ paths:
   /setTvsClientID:{str}:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: Set TVS client ID
       description: |-
         ...
@@ -7248,7 +7284,7 @@ paths:
   /createRoutine:{str}:
     get:
       tags:
-        - Other
+        - Alarm clock
       summary: Create routine
       description: |-
         ...
@@ -7269,7 +7305,7 @@ paths:
   /getAllRoutines:
     get:
       tags:
-        - Other
+        - Alarm clock
       summary: Get all routines
       description: |-
         ...
@@ -7331,7 +7367,7 @@ paths:
   /getRoutineCapability:
     get:
       tags:
-        - Other
+        - Alarm clock
       summary: Get routine capability
       description: |-
         ...
@@ -7356,7 +7392,7 @@ paths:
   /getAudioInputCapbility:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get audio input capability
       description: |-
         ...
@@ -7391,7 +7427,7 @@ paths:
   /getAudioOutMax32bit:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get audio output maximum 32-bit support
       description: |-
         ...
@@ -7416,7 +7452,7 @@ paths:
   /setAudioOutMax32bit:{n}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set audio output maximum 32-bit support
       description: |-
         ...
@@ -7439,7 +7475,7 @@ paths:
   /getAudioOutputVrms:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get audio output VRMS for a specific output
       description: |-
         ...
@@ -7460,7 +7496,7 @@ paths:
   /getAudioOutputVrmsSupportList:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get list of audio outputs that support VRMS
       description: |-
         ...
@@ -7474,7 +7510,7 @@ paths:
   /setAudioOutputVrms:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set audio output VRMS for a specific output
       description: |-
         ...
@@ -7496,7 +7532,7 @@ paths:
     get:
       deprecated: true
       tags:
-        - Other
+        - Device control
       summary: Get CBL status
       description: |-
         ...
@@ -7510,7 +7546,7 @@ paths:
   /getCecPowerCtrl:
     get:
       tags:
-        - Other
+        - Device control
       summary: Get CEC power control status
       description: |-
         ...
@@ -7534,7 +7570,7 @@ paths:
   /setCecPowerCtrl:{n}:
     get:
       tags:
-        - Other
+        - Device control
       summary: Set CEC power control status
       description: |-
         ...
@@ -7557,7 +7593,7 @@ paths:
   /getCxdishPrecent:
     get:
       tags:
-        - Other
+        - Device control
       summary: Get CXDISH percentage
       description: |-
         ...
@@ -7586,7 +7622,7 @@ paths:
   /getDigitalFilterTypeSupportList:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get list of supported digital filter types
       description: |-
         ...
@@ -7627,7 +7663,7 @@ paths:
   /getDigitalFilterType:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get current digital filter type
       description: |-
         ...
@@ -7649,7 +7685,7 @@ paths:
   /setDigitalFilterType:{n}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set digital filter type
       description: |-
         ...
@@ -7670,7 +7706,7 @@ paths:
   /getOutputDigitalFilterType:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get current output digital filter type
       description: |-
         ...
@@ -7691,7 +7727,7 @@ paths:
   /getOutputDigitalFilterTypeSupportList:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get list of supported output digital filter types
       description: |-
         ...
@@ -7705,7 +7741,7 @@ paths:
   /setOutputDigitalFilterType:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set output digital filter type
       description: |-
         ...
@@ -7726,7 +7762,7 @@ paths:
   /getDigitalInputAudioTypeSupport:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get supported digital input audio types
       description: |-
         ...
@@ -7748,7 +7784,7 @@ paths:
   /getOutputVoltage:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get output voltage
       description: |-
         ...
@@ -7770,7 +7806,7 @@ paths:
   /setOutputVoltage:{n}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set output voltage
       description: |-
         ...
@@ -7791,7 +7827,7 @@ paths:
   /getFeatureCapbility:
     get:
       tags:
-        - Other
+        - Device control
       summary: Get feature capability
       description: |-
         ...
@@ -7805,7 +7841,7 @@ paths:
   /getPlayModeGainConfig:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Get play mode gain configuration
       description: |-
         ...
@@ -7819,7 +7855,7 @@ paths:
   /setPlayModeGainConfig:{str}:
     get:
       tags:
-        - Other
+        - Audio output control
       summary: Set play mode gain configuration
       description: |-
         ...
@@ -7840,7 +7876,7 @@ paths:
   /mediaserver:scan:
     get:
       tags:
-        - Other
+        - Media server & USB
       summary: Media server scan
       description: |-
         ...
@@ -7854,7 +7890,7 @@ paths:
   /mediaserver:udiskumount:
     get:
       tags:
-        - Other
+        - Media server & USB
       summary: Media server USB disk unmount
       description: |-
         ...
@@ -7868,7 +7904,7 @@ paths:
   /getInputModeSupportList:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get list of supported input modes
       description: |-
         ...
@@ -7882,7 +7918,7 @@ paths:
   /getModeRename:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Get input mode rename information
       description: |-
         ...
@@ -7906,7 +7942,7 @@ paths:
   /setModeRename:{str}:
     get:
       tags:
-        - Other
+        - Source input control
       summary: Set input mode rename information
       description: |-
         ...
@@ -7927,7 +7963,7 @@ paths:
   /setMusicExplicit:{n}:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: Set music explicit content filter
       description: |-
         ...
@@ -7950,7 +7986,7 @@ paths:
   /getMvRemoteUpdateDeviceOtaInfo:
     get:
       tags:
-        - Other
+        - Firmware & OTA
       summary: Get MV remote update device OTA information
       description: |-
         ...
@@ -8013,7 +8049,7 @@ paths:
   /setTuneinFavoriteState:songId={songId}:statu={status}:
     get:
       tags:
-        - Other
+        - TuneIn
       summary: Set TuneIn favorite state for a song
       description: |-
         ...
@@ -8043,7 +8079,7 @@ paths:
   /setTuneinLocation:latitude={latitude}:longitude={longitude}:serial={serial}:
     get:
       tags:
-        - Other
+        - TuneIn
       summary: Set TuneIn location information
       description: |-
         ...
@@ -8080,7 +8116,7 @@ paths:
   /setTuneinToken:username={username}:token={token}:refreshToken={refreshToken}:expires_in={expires_in}:userid={userid}:
     get:
       tags:
-        - Other
+        - TuneIn
       summary: Set TuneIn authentication token information
       description: |-
         ...
@@ -8131,7 +8167,7 @@ paths:
   /streamServicesCapability:
     get:
       tags:
-        - Other
+        - Linkplay & TVS
       summary: Get streaming services capabilities
       description: |-
         ...
@@ -8200,7 +8236,7 @@ paths:
   /tidallogin:oauthcode={str}:
     get:
       tags:
-        - Other
+        - Tidal
       summary: Tidal login using OAuth code
       description: |-
         ...
@@ -8218,37 +8254,6 @@ paths:
       responses:
         "200":
           description: Successful response
-  /getPlayerStatusEx:
-    get:
-      tags:
-        - Playback control
-      summary: Get the extended playback status
-      description: |-
-        Makes a call to https://10.10.10.254/httpapi.asp?command=getPlayerStatusEx
-
-        Appears equivalent to `getPlayerStatus` when supported (it isn't
-        always, especially by 3rd party non-WiiM devices) and seems to be
-        preferred to `getPlayerStatus` by most clients that don't use UPnP
-        when it is.
-
-      externalDocs:
-        description: "pywiim / linkplay-cli (real-device usage)"
-        url: "https://github.com/mjcumming/pywiim"
-      x-sources:
-        - "pywiim (pywiim/api/parser.py, models.py)"
-        - "linkplay-cli (linkplay_cli/cli.py:137)"
-        - "rustywiim captures/test-devices/*.json + captures/test-sources/*.json
-          (30 real-device captures cross-diffed field-by-field between
-          getPlayerStatus and getPlayerStatusEx)"
-      parameters: []
-      responses:
-        "200":
-          description: Successful response
-          content:
-            text/html:
-              schema:
-                $ref: "#/components/schemas/PlayerStatus"
-      operationId: getPlayerStatusEx
 
 externalDocs:
   url: "https://github.com/cvdlinden/wiim-httpapi"

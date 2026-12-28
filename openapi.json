@@ -22,7 +22,7 @@
   "tags": [
     {
       "name": "Generic",
-      "description": "Generic command for testing  \nThis not an actual endpoint, but a means to test for commands not explicitly defined in the HTTP API."
+      "description": "Generic command for testing  \nThis is not an actual endpoint, but a means to test for commands not explicitly defined in the HTTP API."
     },
     {
       "name": "Device information",
@@ -37,32 +37,16 @@
       "description": "Get and set playback controls"
     },
     {
-      "name": "Multiroom",
-      "description": "Get and set multirroom settings"
-    },
-    {
-      "name": "Network",
-      "description": "Get the network status"
-    },
-    {
-      "name": "Equalizer",
-      "description": "Get and set equalizer settings"
-    },
-    {
-      "name": "Device control",
-      "description": "Control the device"
-    },
-    {
       "name": "Alarm clock",
       "description": "Get and set alarm clock"
     },
     {
-      "name": "Source input switch",
-      "description": "Switch between inputs"
+      "name": "Alexa",
+      "description": "Get and set Alexa settings"
     },
     {
-      "name": "Presets",
-      "description": "Manage presets\n\nThe WiiM Home App allows users to configure 12 presets for quick access to\npreferred radio stations, playlists, mixes, albums, or artists. Each preset is accessible through its assigned number."
+      "name": "Amazon Music",
+      "description": "Get and set Amazon Music settings"
     },
     {
       "name": "Audio output control",
@@ -73,20 +57,64 @@
       "description": "Get and set Bluetooth settings"
     },
     {
+      "name": "Device control",
+      "description": "Control the device"
+    },
+    {
+      "name": "Equalizer",
+      "description": "Get and set equalizer settings"
+    },
+    {
+      "name": "Firmware & OTA",
+      "description": "Check, configure, and manage firmware and OTA updates"
+    },
+    {
+      "name": "Google Cast",
+      "description": "Enable, disable, and configure Google Cast settings"
+    },
+    {
+      "name": "Linkplay & TVS",
+      "description": "Manage Linkplay authentication, Tencent Voice Service (TVS), and streaming service capabilities"
+    },
+    {
+      "name": "Media server & USB",
+      "description": "Manage local media server scanning and connected USB storage"
+    },
+    {
+      "name": "Multiroom",
+      "description": "Get and set multiroom settings"
+    },
+    {
+      "name": "Network",
+      "description": "Get and set network settings"
+    },
+    {
+      "name": "Presets",
+      "description": "Manage presets\n\nThe WiiM Home App allows users to configure 12 presets for quick access to\npreferred radio stations, playlists, mixes, albums, or artists. Each preset is accessible through its assigned number."
+    },
+    {
       "name": "Room correction",
       "description": "Get and set room correction settings"
     },
     {
-      "name": "Alexa",
-      "description": "Get and set Alexa settings"
+      "name": "Source input control",
+      "description": "Control the source inputs"
     },
     {
-      "name": "Amazon music",
-      "description": "Get and set Amazon Music settings"
+      "name": "Squeezelite",
+      "description": "Configure and control Squeezelite (LMS) client settings"
     },
     {
-      "name": "Other",
-      "description": "Existing commands, purpose unkown. To research further..."
+      "name": "Tidal",
+      "description": "Manage Tidal authentication and settings"
+    },
+    {
+      "name": "TuneIn",
+      "description": "Get and set TuneIn radio settings and authentication"
+    },
+    {
+      "name": "Unknown or Other",
+      "description": "Existing commands, purpose unknown. To research further..."
     }
   ],
   "paths": {
@@ -148,7 +176,7 @@
           "Device information"
         ],
         "summary": "Get device information",
-        "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=getStatusEx\n\nRetrieves detailed informations about a connected device.\n\nThe documented output may or may not be complete or differ from what the device actually reports.",
+        "description": "Makes a call to `https://10.10.10.254/httpapi.asp?command=getStatusEx`\n\nRetrieves detailed informations about a connected device.\n\nThe documented output may or may not be complete or differ from what the device actually reports.",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -175,7 +203,7 @@
           "Device information"
         ],
         "summary": "Get device debug information",
-        "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=getDebugInfo\n\nRetrieves debug information about a connected device.\n\nThe documented output may or may not be complete or differ from what the device actually reports.",
+        "description": "Makes a call to `https://10.10.10.254/httpapi.asp?command=getDebugInfo`\n\nRetrieves debug information about a connected device.\n\nThe documented output may or may not be complete or differ from what the device actually reports.",
         "externalDocs": {
           "description": "...",
           "url": "..."
@@ -199,7 +227,7 @@
     "/getMetaInfo": {
       "get": {
         "summary": "Get Current Track Metadata",
-        "description": "JSON Response\n{\n \"metaData\": {\n  \"album\": \"Country Heat\",\n  \"title\": \"Old Dirt Roads\",\n  \"subtitle\": \"\",\n  \"artist\": \"Owen Riegling\",\n  \"albumArtURI \": \"https://m.media-amazon.com/images/I/51iU0odzJwL.jpg\",\n  \"sampleRate \": \"44100\",\n  \"bitDepth\": \"16\",\n  \"bitRate\": \"63\",\n  \"trackId\": \"s6707\",\n }\n}",
+        "description": "Gets the current track metadata from the device. \nThis includes information such as the track title, artist, album, and other relevant details.",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -229,7 +257,7 @@
           "Playback control"
         ],
         "summary": "Get the playback status",
-        "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=getPlayerStatus\n\nNote: The extended variant `getPlayerStatusEx` returns the same fields\n(see there for its own quirks - not always supported, but preferred\nwhen it is) - this is the base/canonical command both share the\n`PlayerStatus` schema with. See that schema for the full per-field\ndocumentation.\n\nNOTE - Seems to be superseded by UPnP in practice for playback status\nfor most device types and families. It provides more data in any case.\nAt least the WiiM app uses UPnP as far as we can tell, and some\ndevices seem to *only* work properly with UPnP (using AVTransport\n`GetInfoEx`).",
+        "description": "Makes a call to `https://10.10.10.254/httpapi.asp?command=getPlayerStatus`\n\nNote: The extended variant `getPlayerStatusEx` returns the same fields\n(see there for its own quirks - not always supported, but preferred when it is)\n\n- this is the base/canonical command both share the `PlayerStatus` schema with. \nSee that schema for the full per-field documentation.\n\nNote: Seems to be superseded by UPnP in practice for playback status\nfor most device types and families. It provides more data in any case.\nAt least the WiiM app uses UPnP as far as we can tell, and some\ndevices seem to *only* work properly with UPnP (using AVTransport `GetInfoEx`).",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -256,7 +284,7 @@
     "/setPlayerCmd:hex_playlist:url:{index}": {
       "get": {
         "summary": "Play a specific track from a playlist by URL and index",
-        "description": "http://10.10.10.254/httpapi.asp?command=setPlayerCmd:hex_playlist:url:<index>\n\nPlay the URl (URI is the m3u or ASX playlist link, index is the start\nindex), here, url should be hexed (please refer to 1.3)\n",
+        "description": "`http://10.10.10.254/httpapi.asp?command=setPlayerCmd:hex_playlist:url:<index>`\n\nPlay the URl (URI is the m3u or ASX playlist link, index is the start\nindex), here, url should be hexed (please refer to 1.3)\n",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -306,7 +334,7 @@
     "/setPlayerCmd:resume": {
       "get": {
         "summary": "Resume",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:resume",
+        "description": "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:resume`",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -326,7 +354,7 @@
     "/setPlayerCmd:onepause": {
       "get": {
         "summary": "Toggle pause/play",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:onepause\n\nIf the state is paused, resume it; otherwise, pause it.",
+        "description": "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:onepause`\n\nIf the state is paused, resume it; otherwise, pause it.",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -346,7 +374,7 @@
     "/setPlayerCmd:play:{url}": {
       "get": {
         "summary": "Play audio URL",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:play:url\nPlay the URL. URL points to an audio stream address.\nResponse is always 'OK' now",
+        "description": "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:play:url`\n\nPlay the URL. URL points to an audio stream address.\nResponse is always `OK` now",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -377,7 +405,7 @@
     "/setPlayerCmd:playlist:{url}:{index}": {
       "get": {
         "summary": "Play audio playlist",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:playlist:url:<index>\n\nPlay the playlist with the URL (URL points to the m3u or ASX playlist\nlink, index is the start index).\n\nResponse is always 'OK' now.",
+        "description": "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:playlist:url:<index>`\n\nPlay the playlist with the URL (URL points to the m3u or ASX playlist\nlink, index is the start index).\n\nResponse is always `OK` now.",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -415,7 +443,7 @@
     "/setPlayerCmd:prev": {
       "get": {
         "summary": "Previous",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:prev",
+        "description": "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:prev`",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -435,7 +463,7 @@
     "/setPlayerCmd:next": {
       "get": {
         "summary": "Next",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:next",
+        "description": "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:next`",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -455,7 +483,7 @@
     "/setPlayerCmd:seek:position": {
       "get": {
         "summary": "Seek",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:seek:position\nPosition is from 0 to duration in second.",
+        "description": "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:seek:position`\n\nPosition is from 0 to duration in second.",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -475,7 +503,7 @@
     "/setPlayerCmd:stop": {
       "get": {
         "summary": "Stop",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:stop",
+        "description": "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:stop`",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -495,7 +523,7 @@
     "/setPlayerCmd:vol:{value}": {
       "get": {
         "summary": "Set volume",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:vol:value\nValue can be 0 to 100.",
+        "description": "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:vol:value`\n\nValue can be 0 to 100.",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -525,7 +553,7 @@
     "/setPlayerCmd:mute:{n}": {
       "get": {
         "summary": "Mute",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:mute:n\n\nMute: n=1\n\nUnmute: n=0\n\nThe slave mute state will be set at the same time when it's in group\nplay.",
+        "description": "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:mute:n`\n\nMute: n=1\n\nUnmute: n=0\n\nThe slave mute state will be set at the same time when it's in group\nplay.",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -560,7 +588,7 @@
     "/setPlayerCmd:loopmode:{n}": {
       "get": {
         "summary": "Loop mode set",
-        "description": "https://10.10.10.254/httpapi.asp?command=setPlayerCmd:loopmode:n\n\nn = same numbering as the `loop` field in getPlayerStatus's response:\n- 0: Shuffle disabled, Repeat enabled - loop\n- 1: Shuffle disabled, Repeat enabled - loop once\n- 2: Shuffle enabled, Repeat enabled - loop\n- 3: Shuffle enabled, Repeat disabled\n- 4: Shuffle disabled, Repeat disabled\n- 5: Shuffle enabled, Repeat enabled - loop once\n\nMatches the LinkPlay-maintained `wiim` SDK's single `LoopMode` enum\n(values 0-5, used identically for read and write, no vendor\ndistinction) and is confirmed against real recent-firmware\nhardware (WiiM devices, iEAST AudioCast).\n\nQUIRK - the official WiiM PDF documents a DIFFERENT table for this\ncommand specifically (0=off, 1=repeat one, 2=shuffle+repeat,\n-1=repeat all), which doesn't even match the PDF's own read-side\ntable for `loop` (0=repeat all, 1=repeat one, 2=shuffle loop,\n3=shuffle no loop, 4=off). It could be a documentation error or\nit could reflect real past firmware behavior. It does not match\ncurrent firmware though - best-supported theory (pywiim issue #17:\nWiiM Ultra fw 5.2.813259 shown reporting all 6 distinct states,\ncontradicting the older 5-state WiiM-only table) is that WiiM\nfirmware used to have a genuinely asymmetric read/write protocol\nand has since converged onto the single scheme above. Not proven\nfor every model/firmware still in the field - treat the table\nabove as what to implement against, not as something that was\nalways true.\n",
+        "description": "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:loopmode:n`\n\nn = same numbering as the `loop` field in getPlayerStatus's response:\n\n- 0: Shuffle disabled, Repeat enabled - loop\n- 1: Shuffle disabled, Repeat enabled - loop once\n- 2: Shuffle enabled, Repeat enabled - loop\n- 3: Shuffle enabled, Repeat disabled\n- 4: Shuffle disabled, Repeat disabled\n- 5: Shuffle enabled, Repeat enabled - loop once\n\nMatches the LinkPlay-maintained `wiim` SDK's single `LoopMode` enum\n(values 0-5, used identically for read and write, no vendor\ndistinction) and is confirmed against real recent-firmware\nhardware (WiiM devices, iEAST AudioCast).\n\nQUIRK - the official WiiM PDF documents a DIFFERENT table for this\ncommand specifically (0=off, 1=repeat one, 2=shuffle+repeat,\n-1=repeat all), which doesn't even match the PDF's own read-side\ntable for `loop` (0=repeat all, 1=repeat one, 2=shuffle loop,\n3=shuffle no loop, 4=off). It could be a documentation error or\nit could reflect real past firmware behavior. It does not match\ncurrent firmware though - best-supported theory (pywiim issue #17:\nWiiM Ultra fw 5.2.813259 shown reporting all 6 distinct states,\ncontradicting the older 5-state WiiM-only table) is that WiiM\nfirmware used to have a genuinely asymmetric read/write protocol\nand has since converged onto the single scheme above. Not proven\nfor every model/firmware still in the field - treat the table\nabove as what to implement against, not as something that was\nalways true.\n",
         "externalDocs": {
           "description": "HTTP API for WiiM PRODUCTS Version 1.2",
           "url": "https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf"
@@ -595,6 +623,38 @@
           "Playback control"
         ],
         "operationId": "setPlayerCmdLoopmode"
+      }
+    },
+    "/getPlayerStatusEx": {
+      "get": {
+        "tags": [
+          "Playback control"
+        ],
+        "summary": "Get the extended playback status",
+        "description": "Makes a call to `https://10.10.10.254/httpapi.asp?command=getPlayerStatusEx`\n\nAppears equivalent to `getPlayerStatus` when supported (it isn't\nalways, especially by 3rd party non-WiiM devices) and seems to be\npreferred to `getPlayerStatus` by most clients that don't use UPnP\nwhen it is.",
+        "externalDocs": {
+          "description": "pywiim / linkplay-cli (real-device usage)",
+          "url": "https://github.com/mjcumming/pywiim"
+        },
+        "x-sources": [
+          "pywiim (pywiim/api/parser.py, models.py)",
+          "linkplay-cli (linkplay_cli/cli.py:137)",
+          "rustywiim captures/test-devices/*.json + captures/test-sources/*.json (30 real-device captures cross-diffed field-by-field between getPlayerStatus and getPlayerStatusEx)"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerStatus"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getPlayerStatusEx"
       }
     },
     "/getStaticIpInfo": {
@@ -3251,7 +3311,7 @@
           }
         },
         "tags": [
-          "Source input switch"
+          "Source input control"
         ]
       }
     },
@@ -4574,7 +4634,7 @@
     "/setAmazonAccessToken:{str}:{str2}": {
       "get": {
         "tags": [
-          "Amazon music"
+          "Amazon Music"
         ],
         "summary": "Set Amazon access token",
         "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=setAmazonAccessToken:{str}:{str2}",
@@ -4609,7 +4669,7 @@
     "/EnableAmazonAtmos:{n}": {
       "get": {
         "tags": [
-          "Amazon music"
+          "Amazon Music"
         ],
         "summary": "Enable Amazon Atmos",
         "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=EnableAmazonAtmos:%d",
@@ -4639,7 +4699,7 @@
     "/EnableAmazonHD:{n}": {
       "get": {
         "tags": [
-          "Amazon music"
+          "Amazon Music"
         ],
         "summary": "Enable Amazon HD",
         "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=EnableAmazonHD:%d",
@@ -4669,7 +4729,7 @@
     "/GetAmazonHD": {
       "get": {
         "tags": [
-          "Amazon music"
+          "Amazon Music"
         ],
         "summary": "Get Amazon HD status",
         "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=GetAmazonHD",
@@ -4688,7 +4748,7 @@
     "/getAmazonConfig": {
       "get": {
         "tags": [
-          "Amazon music"
+          "Amazon Music"
         ],
         "summary": "Get Amazon Music configuration",
         "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=getAmazonConfig",
@@ -4707,7 +4767,7 @@
     "/setAmazonMusicParams:code={str1}:redirect_uri={str2}:client_id={str3}:code_verifier={str4}": {
       "get": {
         "tags": [
-          "Amazon music"
+          "Amazon Music"
         ],
         "summary": "Set Amazon Music parameters",
         "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=setAmazonMusicParams:code=%@:redirect_uri=%@:client_id=%@:code_verifier=%@\nNote: The parameters in the command should be replaced with actual values when making the request.",
@@ -4764,7 +4824,7 @@
     "/setPrimeToken:username={str1}:token={str2}:refreshToken={str3}:expires_in={n}": {
       "get": {
         "tags": [
-          "Amazon music"
+          "Amazon Music"
         ],
         "summary": "Set Amazon Prime token",
         "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=setPrimeToken:username=%@:token=%@:refreshToken=%@:expires_in=%ld",
@@ -5543,7 +5603,7 @@
     "/get_remote_volume_step": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get the remote volume step",
         "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=get_remote_volume_step\n\nReturns: {\"status\":\"OK\",\"remote_volume_step\":1}",
@@ -5583,7 +5643,7 @@
     "/set_remote_volume_step:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set the remote volume step",
         "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=set_remote_volume_step:{n}",
@@ -5611,7 +5671,7 @@
     "/getMvRemoteSilenceUpdateTime": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Get the MV remote silence update time",
         "description": "...\n\nReturns: {\"start\":\"0:1\", \"end\":\"23:59\"}",
@@ -5651,7 +5711,7 @@
     "/getSpdifOutMaxCap": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get SPDIF output maximum capabilities",
         "description": "...",
@@ -5670,7 +5730,7 @@
     "/getCoaxOutMaxCap": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get the maximum capabilities of the coaxial output",
         "description": "...\n\nReturns: 48000:16:0",
@@ -5697,7 +5757,7 @@
     "/getAuxVoltageSupportList": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get auxiliary voltage support list",
         "description": "...",
@@ -5717,7 +5777,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Multiroom"
         ],
         "summary": "Audio Cast get speaker list",
         "description": "...",
@@ -5737,7 +5797,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Multiroom"
         ],
         "summary": "Audio Cast scan speaker",
         "description": "...",
@@ -5757,7 +5817,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Multiroom"
         ],
         "summary": "Audio Cast get speaker transcode buffer time",
         "description": "...",
@@ -5777,7 +5837,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Multiroom"
         ],
         "summary": "Audio Cast get speaker transcode profile",
         "description": "...",
@@ -5797,7 +5857,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Multiroom"
         ],
         "summary": "Audio Cast set speaker password",
         "description": "...",
@@ -5837,7 +5897,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Multiroom"
         ],
         "summary": "Audio Cast set speaker volume",
         "description": "...",
@@ -5878,7 +5938,7 @@
     "/getAudioOutputModeSupportList": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get audio output mode support list",
         "description": "Lists the hardware output modes this firmware can switch among.\nThe official WiiM HTTP API PDF (v1.2, section 2.10) does not document\nthis command. That section only covers getNewAudioOutputHardwareMode\nand setAudioOutputHardwareMode.\n\nThe body is a JSON array. Each object has an integer `index` and a\n`mode` string, and no `soundCard` object. `getSoundCardModeSupportList`\nis the companion call: where both commands are supported, it repeats\nthese modes and adds the sound-card details. On a WiiM Pro running\nLinkplay.4.8.833748 the two lists use the same `index` and `mode`.\n\n`index` is a row number, not the integer `setAudioOutputHardwareMode`\naccepts. On that Pro the numbers happen to match (1 optical, 2 line,\n3 coax). On a WiiM Amp (`WiiM_Amp_4layer`, Linkplay.5.2.834734) and an\nAudio Pro A10 MkII W (Linkplay.5.2.818333) the only row is `index` 1,\n`AUDIO_OUTPUT_SPEAKER_MODE`, while `getNewAudioOutputHardwareMode`\nreports hardware 7.\n\nBluetooth Out and DLNA Out are not rows here. The current selection\nstill comes from `getNewAudioOutputHardwareMode` (`source` and\n`audiocast`).\n\nMode strings seen on this command: `AUDIO_OUTPUT_SPDIF_MODE`,\n`AUDIO_OUTPUT_AUX_MODE`, `AUDIO_OUTPUT_COAX_MODE`,\n`AUDIO_OUTPUT_SPEAKER_MODE`.\n\nDevices:\n- WiiM Pro, Linkplay.4.8.833748: the three jack rows in the example. Several units, same firmware, same body.\n- WiiM Amp and Audio Pro A10 MkII W, Linkplay.5.2: one `AUDIO_OUTPUT_SPEAKER_MODE` row.\n- Arylic H50, Linkplay.4.6.529755: plain text `unknown command`. `getNewAudioOutputHardwareMode` still answers on that H50.\n- Arylic UP2STREAM Amp V4, firmware 4.6.415145: plain text `unknown command`.",
@@ -5934,7 +5994,7 @@
     "/getSoundCardModeSupportList": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get sound card mode support list",
         "description": "Lists the hardware outputs the firmware currently knows about. Each\nrow is an output mode plus the sound card behind it.\n\nThe official WiiM HTTP API PDF (v1.2, section 2.10) does not document\nthis command. That section only covers getNewAudioOutputHardwareMode\nand setAudioOutputHardwareMode.\n\nThe body is a JSON array. `mode` identifies the output. `index` is a\nrow number, not the integer `setAudioOutputHardwareMode` accepts. On\na WiiM Pro running Linkplay.4.8.833748 the numbers happen to match\n(1 optical, 2 line, 3 coax). On a WiiM Ultra, Line Out was `index` 1\nwhile the hardware mode is 2, and a USB DAC was `index` 5 while USB\nOut is hardware 8.         On a WiiM Amp (`WiiM_Amp_4layer`,\nLinkplay.5.2.834734) and an Audio Pro A10 MkII W\n(`AudioPro_A10MkII_W`, Linkplay.5.2.818333) the only row is `index`\n1, `AUDIO_OUTPUT_SPEAKER_MODE`, while the hardware mode is 7. An\nearlier Amp (`WiiM_AMP`, Linkplay.5.0.814734) also labels that row\n\"Speaker Out\", but the mode string is `AUDIO_OUTPUT_AUX_MODE` and\nthe hardware mode is 2. Amp Ultra (`WiiM_Amp_Ultra`,\nLinkplay.5.2.820839) matches the newer Amp: one speaker row,\nhardware 7, and no line, USB, or HDMI row in that capture.\n\n`soundCard.devName` is a label. On the Pro it is \"Optical Out\",\n\"Line Out\", or \"COAX Out\". On an Ultra the coax label was \"COAX Out\"\nand the USB label was the DAC's product string. `cardName` and\n`cardId` name the ALSA card. A Pro row has those three fields. A USB\nDAC row can also include channel, bit-depth, and sample-rate fields.\n\nAn empty array does not mean the device has no outputs. A WiiM Pro\non Linkplay.4.8.814756 returned `[]` while the jacks were present.\nThe same model on Linkplay.4.8.833748 returns the three jacks.\n\nBluetooth Out and DLNA Out are not rows, and the list does not\nchange when Bluetooth Out is selected. The current selection still\ncomes from `getNewAudioOutputHardwareMode` (`hardware`, `source`,\n`audiocast`).\n\n`getAudioOutputModeSupportList` returns the same `index` and `mode`\nrows without `soundCard`, on firmware that answers it. Where both\nwere tried they succeeded or failed together.\n\nMode strings seen: `AUDIO_OUTPUT_SPDIF_MODE`,\n`AUDIO_OUTPUT_AUX_MODE`, `AUDIO_OUTPUT_COAX_MODE`,\n`AUDIO_OUTPUT_PHONE_JACK_MODE`, `AUDIO_OUTPUT_UAC_CARD_MODE`,\n`AUDIO_OUTPUT_SPEAKER_MODE`. `AUDIO_OUTPUT_HDMI_MODE` has not been\ncaptured in this list.\n\nDevices:\n- WiiM Pro, Linkplay.4.8.833748: the three jack rows in the example. Several units, same firmware, same body.\n- WiiM Pro, Linkplay.4.8.814756: empty array.\n- WiiM Ultra: line, optical, coax, headphone, and a USB DAC row.\n- WiiM Amp, project `WiiM_AMP`, Linkplay.5.0.814734: one `AUDIO_OUTPUT_AUX_MODE` row, `devName` \"Speaker Out\", hardware mode 2.\n- WiiM Amp Ultra, project `WiiM_Amp_Ultra`, Linkplay.5.2.820839: one `AUDIO_OUTPUT_SPEAKER_MODE` row, `devName` \"Speaker Out\", hardware mode 7.\n- WiiM Sound Lite, WiiM Amp (`WiiM_Amp_4layer`), and Audio Pro A10 MkII W, Linkplay.5.2: one `AUDIO_OUTPUT_SPEAKER_MODE` row, `devName` \"Speaker Out\".\n- Arylic H50, Linkplay.4.6.529755, and Arylic UP2STREAM Amp V4, firmware 4.6.415145: plain text `unknown command`.",
@@ -6022,7 +6082,7 @@
     "/getActiveSoundCardOutputMode": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get the active sound card output mode",
         "description": "...\n\nReturns: {\"index\":\"1\",\"mode\":\"AUDIO_OUTPUT_AUX_MODE\",\"cardId\":\"hw:0,1\",\"devName\":\"Speaker Out\",\"btSource\":\"0\",\"audioCast\":\"0\"}",
@@ -6082,7 +6142,7 @@
     "/setLightOperationBrightConfig:%7B%22auto_sense_enable%22:{s},%22default_bright%22:{b},%22disable%22:{d}%7D": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "WiiM Ultra enable/disable LCD",
         "description": "Example: https://10.10.10.254/httpapi.asp?command=setLightOperationBrightConfig:{%22auto_sense_enable%22:0,%22default_bright%22:1,%22disable%22:1}\n\nTurns the screen of the WiiM Ultra on or off",
@@ -6137,7 +6197,7 @@
     "/getMvRemoteUpdateStartCheck": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Search for firmware updates available (check for updates)",
         "description": "Example: http://10.10.10.254/httpapi.asp?command=getMvRemoteUpdateStartCheck\n\nSearch for the firmware updates available\n\nReturns: OK",
@@ -6164,7 +6224,7 @@
     "/getMvRemoteUpdateStart": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Start firmware update",
         "description": "Example: http://10.10.10.254/httpapi.asp?command=getMvRemoteUpdateStart\n\nAfter calling the interface, if a new version is available, the device starts to download updates. At the end of the download, the update process starts.\n\nWARNING: DO NOT POWER OFF DURING THIS PROCESS!!\n\nReturns: OK",
@@ -6191,7 +6251,7 @@
     "/getMvRemoteUpdateStatus": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Status of the update process",
         "description": "Example: http://10.10.10.254/httpapi.asp?command=getMvRemoteUpdateStatus\n\nGet the download progress.\n\nValue\tMeaning\n- 10\tUnder review\n- 20  OK\n- 21\tThe verification of the downloaded update file failed\n- 22\tDownloading the update file failed\n- 23\tThe verification of the downloaded update file failed\n- 25\tStart downloading\n- 27\tDownload complete\n- 30\tDownloading and verification completed",
@@ -6228,7 +6288,7 @@
     "/getMvRomBurnPrecent": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Status of the update process",
         "description": "Example: http://10.10.10.254/httpapi.asp?command=getMvRomBurnPrecent\n\nStatus of updating\n\nReturns: { \"status\" : \"0\", \"progress\" : \"50\"}\n\n| Fields\t | Meaning |\n| ---------|---------|\n| status\t | State   |\n| progress | Progress between 0 to 100% |",
@@ -6268,7 +6328,7 @@
     "/EasyLinkResponseStop": {
       "get": {
         "tags": [
-          "Other"
+          "Network"
         ],
         "summary": "EasyLink response stop",
         "description": "...",
@@ -6283,7 +6343,7 @@
     "/NotifyUpgradeType:firmware": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Notify upgrade type firmware",
         "description": "...",
@@ -6298,7 +6358,7 @@
     "/getLMPFilterCapability": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get LMP filter capability",
         "description": "...\n\nReturns: { \"version\": \"1.1\" }",
@@ -6329,7 +6389,7 @@
     "/getStreamServiceConfig:{source}": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "Get stream service config for a specific source",
         "description": "...",
@@ -6355,7 +6415,7 @@
     "/setHandshakeCode:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Network"
         ],
         "summary": "Set handshake code",
         "description": "...",
@@ -6381,7 +6441,7 @@
     "/getsyslog:ip:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get system log for a specific IP address",
         "description": "...",
@@ -6407,7 +6467,7 @@
     "/getStatus:ip:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get the device status",
         "description": "...",
@@ -6433,7 +6493,7 @@
     "/GetUpdateServer": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Get update server",
         "description": "...",
@@ -6448,7 +6508,7 @@
     "/getWeatherInfo": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get weather info",
         "description": "...",
@@ -6463,7 +6523,7 @@
     "/setAccessPIN:%7B%22PIN%22:%22{str}%22%7D": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Set access PIN",
         "description": "...",
@@ -6489,7 +6549,7 @@
     "/setLanguage:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Set language",
         "description": "...",
@@ -6516,7 +6576,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Unknown or Other"
         ],
         "summary": "Auto play setting",
         "description": "...",
@@ -6531,7 +6591,7 @@
     "/getMvRomDownloadStatus": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Get MV ROM download status",
         "description": "...\n\nReturns: {\"status\":\"0\",\"count\":\"0\",\"dcount\":\"0\",\"wcount\":\"0\",\"tsize\":\"0\",\"dsize\":\"0\",\"wsize\":\"0\",\"csize\":\"0\", \"cdsize\":\"0\", \"cwsize\":\"0\", \"progress\":\"0\",\"name\":\"\",\"ver\":\"0\",\"new_ver\":\"0\"}",
@@ -6627,7 +6687,7 @@
     "/getMvRomDownloadV2Status": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Get MV ROM download status V2",
         "description": "...\n\nReturns: {\"status\":\"0\",\"progress\":\"0\",\"name\":\"\",\"ver\":\"0\",\"new_ver\":\"0\"}",
@@ -6678,7 +6738,7 @@
     "/setHexGroupName:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Network"
         ],
         "summary": "Set hex group name",
         "description": "...",
@@ -6708,7 +6768,7 @@
     "/setMvRemoteSilenceOTATime:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Set MV remote silence OTA time",
         "description": "...",
@@ -6734,7 +6794,7 @@
     "/setMvRemoteSilenceUpdateTime:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Set MV remote silence update time",
         "description": "...",
@@ -6760,7 +6820,7 @@
     "/setTimezone:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Set timezone",
         "description": "...",
@@ -6787,7 +6847,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Check access PIN",
         "description": "...",
@@ -6802,7 +6862,7 @@
     "/SetUpdateServer:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Set update server",
         "description": "...",
@@ -6828,7 +6888,7 @@
     "/setWeatherLocation:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Set weather location",
         "description": "...",
@@ -6854,7 +6914,7 @@
     "/StartCheck": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Start check",
         "description": "...",
@@ -6870,7 +6930,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get battery value",
         "description": "...",
@@ -6885,7 +6945,7 @@
     "/getAsrStatus": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "Get Automatic Speech Recognition Status",
         "description": "...\n\nReturns: { \"times_talk_on\": \"0\", \"times_request_succeed\": \"0\", \"times_request_failed\": \"0\", \"times_vad_time_out\": \"0\", \"times_play_failed\": \"0\", \"open_failed\": \"0\", \"capture_failed\": \"0\", \"mode\": \"normal\", \"score\": \"0\", \"volume\": \"18\", \"play_status\": \"0\", \"config_score\": \"0\", \"config_interval\": \"0\", \"trigger_test_mode\": \"0\", \"trigger_mis_test_mode\": \"0\", \"trigger_recording\": \"0\", \"have_prompt\": \"0\", \"fallback_enable\": \"0\", \"profile\": \"near\", \"hands_free\": \"0\", \"status\": \"ok\", \"id\": \"0\" }",
@@ -7021,7 +7081,7 @@
     "/getLPAuthCode:hostId={str}:clientId={str2}": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "Get LP Auth Code",
         "description": "...",
@@ -7056,7 +7116,7 @@
     "/setTokenParams:code={str}:redirect_uri={str2}": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "Set token parameters",
         "description": "...",
@@ -7091,7 +7151,7 @@
     "/talksetPrompt:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Alarm clock"
         ],
         "summary": "Set talk prompt",
         "description": "...",
@@ -7117,7 +7177,7 @@
     "/talksetAlarmPreWake:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Alarm clock"
         ],
         "summary": "Set talk alarm pre-wake",
         "description": "...",
@@ -7147,7 +7207,7 @@
     "/talksetAlarmTone:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Alarm clock"
         ],
         "summary": "Set talk alarm tone",
         "description": "...",
@@ -7177,7 +7237,7 @@
     "/talksetAlarmTonePreview:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Alarm clock"
         ],
         "summary": "Set talk alarm tone preview",
         "description": "...",
@@ -7207,7 +7267,7 @@
     "/talksetAlarmVolume:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Alarm clock"
         ],
         "summary": "Set talk alarm volume",
         "description": "...",
@@ -7237,7 +7297,7 @@
     "/talksetAlarmcommon:prewake:{str}:vol:{n1}:tone:{n2}": {
       "get": {
         "tags": [
-          "Other"
+          "Alarm clock"
         ],
         "summary": "Set talk alarm common settings",
         "description": "...",
@@ -7285,7 +7345,7 @@
     "/SetSyncPlayExtraDelay:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set sync play extra delay",
         "description": "...",
@@ -7311,7 +7371,7 @@
     "/setInitialConfiguration:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Unknown or Other"
         ],
         "summary": "Set initial configuration",
         "description": "...",
@@ -7338,7 +7398,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get UI config",
         "description": "...",
@@ -7353,7 +7413,7 @@
     "/getSpdifAutoSenseEnable": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get SPDIF auto-sense enable status",
         "description": "...",
@@ -7368,7 +7428,7 @@
     "/setMRMSubLPF:{str}": {
       "get": {
         "tags": [
-          "Multiroom"
+          "Audio output control"
         ],
         "summary": "Set multiroom subwoofer LPF",
         "description": "...",
@@ -7394,7 +7454,7 @@
     "/getSpdifInNoiseRemove": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get SPDIF input noise removal status",
         "description": "...",
@@ -7409,7 +7469,7 @@
     "/PHONO_MODE_SWITCH_SET:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Phono mode switch set",
         "description": "...",
@@ -7435,7 +7495,7 @@
     "/getSubLPF": {
       "get": {
         "tags": [
-          "Multiroom"
+          "Audio output control"
         ],
         "summary": "Get subwoofer LPF",
         "description": "...",
@@ -7450,7 +7510,7 @@
     "/setPlayModeVolumeEnable:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set play mode volume enable",
         "description": "...",
@@ -7477,7 +7537,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get UI wallpaper list",
         "description": "...",
@@ -7492,7 +7552,7 @@
     "/setPlayModeVolumeValue:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set play mode volume value",
         "description": "...",
@@ -7518,7 +7578,7 @@
     "/setPowerModeTime:%7B%22idleInterval%22:%22{str}%22%7D": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Set power mode time",
         "description": "...",
@@ -7544,7 +7604,7 @@
     "/get_button_volume_step": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get the volume step of the buttons",
         "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=get_button_volume_step\n\nReturns: {\"status\":\"OK\",\"button_volume_step\":2}",
@@ -7576,7 +7636,7 @@
     "/set_button_volume_step:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set the volume step of the buttons",
         "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=set_button_volume_step:{str}",
@@ -7602,7 +7662,7 @@
     "/getAuxAutoSenseEnable": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get AUX auto-sense enable status",
         "description": "...\n\nReturns: 0 or 1, where 0 means AUX auto-sense is disabled and 1 means AUX auto-sense is enabled",
@@ -7629,7 +7689,7 @@
     "/set_ui_config:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Set UI config",
         "description": "...",
@@ -7655,7 +7715,7 @@
     "/setSpdifAutoSenseEnable:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Set SPDIF auto-sense enable",
         "description": "...",
@@ -7681,7 +7741,7 @@
     "/setSpdifInNoiseRemove:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Set SPDIF input noise removal",
         "description": "...",
@@ -7707,7 +7767,7 @@
     "/getChannelMode": {
       "get": {
         "tags": [
-          "Other"
+          "Unknown or Other"
         ],
         "summary": "Get channel mode",
         "description": "...\n\nReturns an integer representing the current channel mode. The meaning of the values is currently unknown.",
@@ -7730,7 +7790,7 @@
     "/setSubLPF:{str}": {
       "get": {
         "tags": [
-          "Multiroom"
+          "Audio output control"
         ],
         "summary": "Set subwoofer LPF",
         "description": "...",
@@ -7756,7 +7816,7 @@
     "/getAutoSenseEnable": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get auto-sense enable status",
         "description": "...\n\nReturns: 0 or 1, where 0 means auto-sense is disabled and 1 means auto-sense is enabled",
@@ -7783,7 +7843,7 @@
     "/StartRebootTime:1": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Start reboot time",
         "description": "...",
@@ -7798,7 +7858,7 @@
     "/LED_SWITCH_GET": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get LED switch status",
         "description": "...",
@@ -7813,7 +7873,7 @@
     "/getMQAReceiverCap": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get MQA receiver capacity",
         "description": "...\n\nReturns: 0 or 1, where 0 means MQA is not supported and 1 means MQA is supported",
@@ -7840,7 +7900,7 @@
     "/Reload_Button_GET": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Reload button status",
         "description": "...",
@@ -7855,7 +7915,7 @@
     "/setAuxAutoSenseEnable:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Set AUX auto-sense enable",
         "description": "...",
@@ -7881,7 +7941,7 @@
     "/getLowPriorityPromptDisable": {
       "get": {
         "tags": [
-          "Other"
+          "Unknown or Other"
         ],
         "summary": "Get low priority prompt disable status",
         "description": "...\n\nReturns: 0 or 1, where 0 means low priority prompts are enabled and 1 means low priority prompts are disabled",
@@ -7908,7 +7968,7 @@
     "/getSoftMute": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get soft mute status",
         "description": "...",
@@ -7923,7 +7983,7 @@
     "/getLineInMaxCap": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get LINE IN maximum capacity",
         "description": "...\n\nReturns: 48000:16:0, which means a maximum sampling rate of 48000 Hz, a maximum bit depth of 16 bits, and a maximum channel count of 0 (unknown)",
@@ -7946,7 +8006,7 @@
     "/getAuxInMaxCap": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get AUX input maximum capacity",
         "description": "...\n\nReturns: 48000:16:0, which means a maximum sampling rate of 48000 Hz, a maximum bit depth of 16 bits, and a maximum channel count of 0 (unknown)",
@@ -7969,7 +8029,7 @@
     "/getUacOutMaxCap": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get UAC output maximum capacity",
         "description": "...",
@@ -7984,7 +8044,7 @@
     "/getHDMIAutoSenseEnable": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get HDMI auto-sense enable",
         "description": "...\n\nReturns: 0 or 1, where 0 means HDMI auto-sense is disabled and 1 means HDMI auto-sense is enabled",
@@ -8011,7 +8071,7 @@
     "/setChannelMode:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Unknown or Other"
         ],
         "summary": "Set channel mode",
         "description": "...",
@@ -8037,7 +8097,7 @@
     "/GetSyncPlayExtraDelay": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get sync play extra delay",
         "description": "...",
@@ -8052,7 +8112,7 @@
     "/getLightOperationBrightConfig": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get light operation brightness configuration",
         "description": "...",
@@ -8067,7 +8127,7 @@
     "/set_ui_wallpaper_list:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Set UI wallpaper list",
         "description": "...",
@@ -8093,7 +8153,7 @@
     "/getMRMSubLPF:{str}": {
       "get": {
         "tags": [
-          "Multiroom"
+          "Audio output control"
         ],
         "summary": "Get multi-room sub LPF",
         "description": "...",
@@ -8119,7 +8179,7 @@
     "/getMainSubExtraDelay": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get main/sub extra delay",
         "description": "...\n\nReturns, without Subwoofer attached: {\"category\": \"mainsubdelay\", \"body\": {\"errorType\": \"-1000\", \"mainSubExtraDelay\": \"-1000.000\", \"mainDelay\": \"-1000.000\", \"subDelay\": \"-1000.000\", \"errorDescribe\": \"unknow error\"}}",
@@ -8172,7 +8232,7 @@
     "/Cast:Disable": {
       "get": {
         "tags": [
-          "Other"
+          "Google Cast"
         ],
         "summary": "Disable Cast",
         "description": "...",
@@ -8187,7 +8247,7 @@
     "/Cast:DisableUsageReport": {
       "get": {
         "tags": [
-          "Other"
+          "Google Cast"
         ],
         "summary": "Disable usage report for Cast",
         "description": "...",
@@ -8202,7 +8262,7 @@
     "/setAutoSenseEnable:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Set auto-sense enable",
         "description": "...",
@@ -8228,7 +8288,7 @@
     "/PHONO_MODE_SWITCH_GET": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get phono mode switch state",
         "description": "...",
@@ -8243,7 +8303,7 @@
     "/getPlayModeVolumeEnable": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get play mode volume enable",
         "description": "...",
@@ -8258,7 +8318,7 @@
     "/setVolumeControl:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set volume control",
         "description": "...",
@@ -8284,7 +8344,7 @@
     "/getPlayModeVolumeValue": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get play mode volume value",
         "description": "...",
@@ -8299,7 +8359,7 @@
     "/setMQAReceiverCap:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set MQA receiver capacity",
         "description": "...",
@@ -8325,7 +8385,7 @@
     "/getPowerModeTime": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get power mode time",
         "description": "...",
@@ -8340,7 +8400,7 @@
     "/setMaxVolume:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set max volume",
         "description": "...",
@@ -8366,7 +8426,7 @@
     "/Cast:EnableCast": {
       "get": {
         "tags": [
-          "Other"
+          "Google Cast"
         ],
         "summary": "Enable Cast",
         "description": "...",
@@ -8381,7 +8441,7 @@
     "/Reload_Button_UPDATE:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Reload button update",
         "description": "...",
@@ -8407,7 +8467,7 @@
     "/Cast:EnableUsageReport": {
       "get": {
         "tags": [
-          "Other"
+          "Google Cast"
         ],
         "summary": "Enable usage report for Cast",
         "description": "...",
@@ -8422,7 +8482,7 @@
     "/disableLowPriorityPrompt:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Unknown or Other"
         ],
         "summary": "Disable low priority prompt",
         "description": "...",
@@ -8448,7 +8508,7 @@
     "/setSoftMute:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set soft mute",
         "description": "...",
@@ -8474,7 +8534,7 @@
     "/setHDMIAutoSenseEnable:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Set HDMI auto-sense enable",
         "description": "...",
@@ -8500,7 +8560,7 @@
     "/setSpdifOutMaxCap:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set SPDIF output max capacity",
         "description": "...",
@@ -8526,7 +8586,7 @@
     "/setCoaxOutMaxCap:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set coaxial output max capacity",
         "description": "...",
@@ -8552,7 +8612,7 @@
     "/setLineInMaxCap:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Set line input max capacity",
         "description": "...",
@@ -8578,7 +8638,7 @@
     "/setAuxInMaxCap:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Set auxiliary input max capacity",
         "description": "...",
@@ -8604,7 +8664,7 @@
     "/setUacOutMaxCap:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set UAC out max cap",
         "description": "...",
@@ -8630,7 +8690,7 @@
     "/EnableSysInfo:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Enable system information output",
         "description": "...",
@@ -8660,7 +8720,7 @@
     "/GetAirplayExtraDelay": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get AirPlay extra delay",
         "description": "Makes a call to https://10.10.10.254/httpapi?command=GetAirplayExtraDelay\n\nReturns: {\"AirplayExtraDelay\":-10}",
@@ -8694,7 +8754,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Network"
         ],
         "summary": "Get current wireless connection information",
         "description": "Makes a call to https://10.10.10.254/httpapi?command=GetCurrentWirelessConnect",
@@ -8713,7 +8773,7 @@
     "/SlaveIP:{ip}:alertget": {
       "get": {
         "tags": [
-          "Other"
+          "Multiroom"
         ],
         "summary": "Slave alert get",
         "description": "...",
@@ -8743,7 +8803,7 @@
     "/SlaveIP:{ip}:talksetAlarmVolume:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Multiroom"
         ],
         "summary": "Slave set alarm volume",
         "description": "...",
@@ -8782,7 +8842,7 @@
     "/Squeezelite:autoConnectEnable:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Squeezelite"
         ],
         "summary": "Squeezelite auto connect enable",
         "description": "...",
@@ -8812,7 +8872,7 @@
     "/Squeezelite:connectServer:{ip}": {
       "get": {
         "tags": [
-          "Other"
+          "Squeezelite"
         ],
         "summary": "Squeezelite connect server",
         "description": "...",
@@ -8842,7 +8902,7 @@
     "/Squeezelite:discover": {
       "get": {
         "tags": [
-          "Other"
+          "Squeezelite"
         ],
         "summary": "Squeezelite discover",
         "description": "...",
@@ -8861,7 +8921,7 @@
     "/Squeezelite:getState": {
       "get": {
         "tags": [
-          "Other"
+          "Squeezelite"
         ],
         "summary": "Squeezelite get state",
         "description": "...",
@@ -8881,7 +8941,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Network"
         ],
         "summary": "Get setup router information",
         "description": "...",
@@ -8900,7 +8960,7 @@
     "/setSetupRouterInfo:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Network"
         ],
         "summary": "Set setup router information",
         "description": "...",
@@ -8930,7 +8990,7 @@
     "/alertget": {
       "get": {
         "tags": [
-          "Other"
+          "Alarm clock"
         ],
         "summary": "Alert get",
         "description": "...",
@@ -8949,7 +9009,7 @@
     "/TvsLogout": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "TVS logout",
         "description": "...",
@@ -8968,7 +9028,7 @@
     "/TvsState": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "Get TVS state",
         "description": "...",
@@ -8987,7 +9047,7 @@
     "/getTvsDevInfo": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "Get TVS device information",
         "description": "...",
@@ -9006,7 +9066,7 @@
     "/setTVSAccessToken:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "Set TVS access token",
         "description": "...",
@@ -9036,7 +9096,7 @@
     "/setTVSDebugMode:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "Set TVS debug mode",
         "description": "...",
@@ -9066,7 +9126,7 @@
     "/setTvsClientID:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "Set TVS client ID",
         "description": "...",
@@ -9096,7 +9156,7 @@
     "/createRoutine:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Alarm clock"
         ],
         "summary": "Create routine",
         "description": "...",
@@ -9126,7 +9186,7 @@
     "/getAllRoutines": {
       "get": {
         "tags": [
-          "Other"
+          "Alarm clock"
         ],
         "summary": "Get all routines",
         "description": "...\n\nReturns: { \"routines\": [ { \"updateDate\": \"2025-10-12T12:03:48Z\", \"steps\": [ { \"type\": \"subwoofer\", \"payload\": { \"subOutput\": 0 } }, { \"type\": \"loopMode\", \"payload\": { \"mode\": 3 } } ], \"createDate\": \"2025-10-12T12:03:48Z\", \"id\": \"E59E781B-CE00-4347-9E5B-A82F47C675AC\", \"name\": \"Spotify Liked\", \"index\": 1 } ] }",
@@ -9208,7 +9268,7 @@
     "/getRoutineCapability": {
       "get": {
         "tags": [
-          "Other"
+          "Alarm clock"
         ],
         "summary": "Get routine capability",
         "description": "...\n\nReturns: { \"version\": \"1.1\" }",
@@ -9241,7 +9301,7 @@
     "/getAudioInputCapbility": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get audio input capability",
         "description": "...\n\nReturns: { \"ver\": \"1.0\", \"audioInput\": [ { \"mode\": \"wifi\" }, { \"mode\": \"line-in\" }, { \"mode\": \"bluetooth\" }, { \"mode\": \"optical\" }, { \"mode\": \"HDMI\" } ] }",
@@ -9288,7 +9348,7 @@
     "/getAudioOutMax32bit": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get audio output maximum 32-bit support",
         "description": "...\n\nReturns: 0 or 1",
@@ -9321,7 +9381,7 @@
     "/setAudioOutMax32bit:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set audio output maximum 32-bit support",
         "description": "...\n\nn: 0 or 1",
@@ -9351,7 +9411,7 @@
     "/getAudioOutputVrms:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get audio output VRMS for a specific output",
         "description": "...",
@@ -9381,7 +9441,7 @@
     "/getAudioOutputVrmsSupportList": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get list of audio outputs that support VRMS",
         "description": "...",
@@ -9400,7 +9460,7 @@
     "/setAudioOutputVrms:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set audio output VRMS for a specific output",
         "description": "...",
@@ -9431,7 +9491,7 @@
       "get": {
         "deprecated": true,
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get CBL status",
         "description": "...",
@@ -9450,7 +9510,7 @@
     "/getCecPowerCtrl": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get CEC power control status",
         "description": "...\n\nReturns: 0 or 1",
@@ -9481,7 +9541,7 @@
     "/setCecPowerCtrl:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Set CEC power control status",
         "description": "...\n\nn: 0 or 1",
@@ -9511,7 +9571,7 @@
     "/getCxdishPrecent": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get CXDISH percentage",
         "description": "...\n\nReturns: {\"status\":\"0\",\"progress\":\"0\"}",
@@ -9549,7 +9609,7 @@
     "/getDigitalFilterTypeSupportList": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get list of supported digital filter types",
         "description": "...\n\nReturns: [ { \"index\": 1, \"args\": [ \"amixer cset name='ES9018 DigiFilt' 0\" ], \"value\": \"Fast Roll-Off\" }, { \"index\": 2, \"args\": [ \"amixer cset name='ES9018 DigiFilt' 1\" ], \"value\": \"Slow Roll-Off\" }, { \"index\": 3, \"args\": [ \"amixer cset name='ES9018 DigiFilt' 2\" ], \"value\": \"Minimum Phase\" } ]",
@@ -9604,7 +9664,7 @@
     "/getDigitalFilterType": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get current digital filter type",
         "description": "...\n\nReturns: 1, 2, or 3 corresponding to the supported digital filter types",
@@ -9632,7 +9692,7 @@
     "/setDigitalFilterType:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set digital filter type",
         "description": "...",
@@ -9662,7 +9722,7 @@
     "/getOutputDigitalFilterType:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get current output digital filter type",
         "description": "...",
@@ -9692,7 +9752,7 @@
     "/getOutputDigitalFilterTypeSupportList": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get list of supported output digital filter types",
         "description": "...",
@@ -9711,7 +9771,7 @@
     "/setOutputDigitalFilterType:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set output digital filter type",
         "description": "...",
@@ -9741,7 +9801,7 @@
     "/getDigitalInputAudioTypeSupport": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get supported digital input audio types",
         "description": "...\n\nReturns: 0x1",
@@ -9769,7 +9829,7 @@
     "/getOutputVoltage": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get output voltage",
         "description": "...\n\nReturns an integer",
@@ -9797,7 +9857,7 @@
     "/setOutputVoltage:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set output voltage",
         "description": "...",
@@ -9827,7 +9887,7 @@
     "/getFeatureCapbility": {
       "get": {
         "tags": [
-          "Other"
+          "Device control"
         ],
         "summary": "Get feature capability",
         "description": "...",
@@ -9846,7 +9906,7 @@
     "/getPlayModeGainConfig": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Get play mode gain configuration",
         "description": "...",
@@ -9865,7 +9925,7 @@
     "/setPlayModeGainConfig:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Audio output control"
         ],
         "summary": "Set play mode gain configuration",
         "description": "...",
@@ -9895,7 +9955,7 @@
     "/mediaserver:scan": {
       "get": {
         "tags": [
-          "Other"
+          "Media server & USB"
         ],
         "summary": "Media server scan",
         "description": "...",
@@ -9914,7 +9974,7 @@
     "/mediaserver:udiskumount": {
       "get": {
         "tags": [
-          "Other"
+          "Media server & USB"
         ],
         "summary": "Media server USB disk unmount",
         "description": "...",
@@ -9933,7 +9993,7 @@
     "/getInputModeSupportList": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get list of supported input modes",
         "description": "...",
@@ -9952,7 +10012,7 @@
     "/getModeRename": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Get input mode rename information",
         "description": "...\n\nReturns: {\"Line-In\" : \"\", \"SPDIF-In\" : \"PC\"}",
@@ -9986,7 +10046,7 @@
     "/setModeRename:{str}": {
       "get": {
         "tags": [
-          "Other"
+          "Source input control"
         ],
         "summary": "Set input mode rename information",
         "description": "...",
@@ -10016,7 +10076,7 @@
     "/setMusicExplicit:{n}": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "Set music explicit content filter",
         "description": "...\n\nn: 0 or 1",
@@ -10046,7 +10106,7 @@
     "/getMvRemoteUpdateDeviceOtaInfo": {
       "get": {
         "tags": [
-          "Other"
+          "Firmware & OTA"
         ],
         "summary": "Get MV remote update device OTA information",
         "description": "...\n\nReturns: {\"language\":\"en_us\",\"projectId\":\"0fb639765679eb9a7cf7d68761e2d71b6a2d62ea47cc049db3c7df61d6816fc9\",\"fwVersion\":\"Linkplay.5.0.739659\",\"version\":\"1.0\",\"macAddr\":\"E8:2D:29:7C:45:40\",\"serialNumber\":\"\",\"deviceUid\":\"FA98F353DDFE707499E52529\",\"imgList\":[{\"imgName\":\"hdmi\",\"imgVersion\":\"71\"},{\"imgName\":\"moduleMulti\",\"imgVersion\":\"Linkplay.5.0.739659\"},{\"imgName\":\"gc4a_zip\",\"imgVersion\":\"Linkplay.5.0.739659\"}]}",
@@ -10128,7 +10188,7 @@
     "/setTuneinFavoriteState:songId={songId}:statu={status}": {
       "get": {
         "tags": [
-          "Other"
+          "TuneIn"
         ],
         "summary": "Set TuneIn favorite state for a song",
         "description": "...\n\nsongId: The ID of the song\nstatus: 0 for not favorite, 1 for favorite",
@@ -10167,7 +10227,7 @@
     "/setTuneinLocation:latitude={latitude}:longitude={longitude}:serial={serial}": {
       "get": {
         "tags": [
-          "Other"
+          "TuneIn"
         ],
         "summary": "Set TuneIn location information",
         "description": "...\n\nlatitude: Latitude of the location\nlongitude: Longitude of the location\nserial: Device serial number",
@@ -10215,7 +10275,7 @@
     "/setTuneinToken:username={username}:token={token}:refreshToken={refreshToken}:expires_in={expires_in}:userid={userid}": {
       "get": {
         "tags": [
-          "Other"
+          "TuneIn"
         ],
         "summary": "Set TuneIn authentication token information",
         "description": "...\n\nusername: TuneIn account username\ntoken: Authentication token\nrefreshToken: Token used to refresh the authentication token\nexpires_in: Time in seconds until the token expires\nuserid: TuneIn user ID",
@@ -10281,7 +10341,7 @@
     "/streamServicesCapability": {
       "get": {
         "tags": [
-          "Other"
+          "Linkplay & TVS"
         ],
         "summary": "Get streaming services capabilities",
         "description": "...\n\nReturns: { \"version\": \"1.6\", \"encrypt\": \"1.0\", \"streamServices\": [ { \"id\": \"Prime\", \"version\": \"1.4\", \"quality\": [ \"SD\", \"HD\", \"UHD\" ] }, { ... } ] }",
@@ -10371,7 +10431,7 @@
     "/tidallogin:oauthcode={str}": {
       "get": {
         "tags": [
-          "Other"
+          "Tidal"
         ],
         "summary": "Tidal login using OAuth code",
         "description": "...",
@@ -10396,38 +10456,6 @@
             "description": "Successful response"
           }
         }
-      }
-    },
-    "/getPlayerStatusEx": {
-      "get": {
-        "tags": [
-          "Playback control"
-        ],
-        "summary": "Get the extended playback status",
-        "description": "Makes a call to https://10.10.10.254/httpapi.asp?command=getPlayerStatusEx\n\nAppears equivalent to `getPlayerStatus` when supported (it isn't\nalways, especially by 3rd party non-WiiM devices) and seems to be\npreferred to `getPlayerStatus` by most clients that don't use UPnP\nwhen it is.",
-        "externalDocs": {
-          "description": "pywiim / linkplay-cli (real-device usage)",
-          "url": "https://github.com/mjcumming/pywiim"
-        },
-        "x-sources": [
-          "pywiim (pywiim/api/parser.py, models.py)",
-          "linkplay-cli (linkplay_cli/cli.py:137)",
-          "rustywiim captures/test-devices/*.json + captures/test-sources/*.json (30 real-device captures cross-diffed field-by-field between getPlayerStatus and getPlayerStatusEx)"
-        ],
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "text/html": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlayerStatus"
-                }
-              }
-            }
-          }
-        },
-        "operationId": "getPlayerStatusEx"
       }
     }
   },
