@@ -93,18 +93,18 @@ paths:
     get:
       summary: Generic command
       description: |-
-        Generic command to the device. All calls will follow the format /httpapi.asp?command={command}.
+        Generic command to the device. All calls will follow the format `/httpapi.asp?command={command}`.
 
 
         The actual command is passed as a path parameter. With this, you can test out any command that is not explicitly defined in this API.
 
-        The response could be a simple 'OK' or an object with data. The actual response will depend on the command sent. If you get an 'unknown command' response, the command is not supported by the device.
+        The response could be a simple `OK` or an object with data. The actual response will depend on the command sent. If you get an `unknown command` response, the command is not supported by the device.
 
 
         Examples:
-        -  'getStatusEx' will do an /httpapi.asp?command=getStatusEx
-        -  'setPlayerCmd:pause' will do an /httpapi.asp?command=setPlayerCmd:pause
-        -  'setPlayerCmd:resume' will do an /httpapi.asp?command=setPlayerCmd:resume
+        -  `getStatusEx` will do an `/httpapi.asp?command=getStatusEx`
+        -  `setPlayerCmd:pause` will do an `/httpapi.asp?command=setPlayerCmd:pause`
+        -  `setPlayerCmd:resume` will do an `/httpapi.asp?command=setPlayerCmd:resume`
 
       externalDocs:
         description: HTTP API for WiiM PRODUCTS Version 1.2
