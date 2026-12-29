@@ -42,11 +42,12 @@ export default defineConfig({
         name: 'watch-openapi-yaml',
         configureServer(server) {
           const yamlPath = resolve('openapi.yaml')
-          server.watcher.add(yamlPath)
+          const specDir = resolve('spec')
+          server.watcher.add([yamlPath, specDir])
 
           server.watcher.on('change', (file) => {
-            if (file === yamlPath) {
-              console.log('\n[openapi.yaml changed] Regenerating JSON & PDF...')
+            if (file === yamlPath || (file.startsWith(specDir) && file.endsWith('.yaml'))) {
+              console.log('\n[OpenAPI YAML changed] Regenerating JSON & PDF...')
               execSync('npm run generate', { stdio: 'inherit' })
             }
           })

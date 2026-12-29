@@ -1,0 +1,107 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Unknown or Other
+# --------------------------------------------------------------------
+
+/AutoPlaySet:
+  get:
+    deprecated: true
+    tags:
+      - Unknown or Other
+    summary: Auto play setting
+    description: ...
+    operationId: autoPlaySet
+    responses:
+      "200":
+        description: Successful response
+/disableLowPriorityPrompt:{str}:
+  get:
+    tags:
+      - Unknown or Other
+    summary: Disable low priority prompt
+    description: ...
+    operationId: disableLowPriorityPrompt
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getChannelMode:
+  get:
+    tags:
+      - Unknown or Other
+    summary: Get channel mode
+    description: |-
+      ...
+
+      Returns an integer representing the current channel mode. The meaning of the values is currently unknown.
+    operationId: getChannelMode
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: integer
+            example: "0"
+/getLowPriorityPromptDisable:
+  get:
+    tags:
+      - Unknown or Other
+    summary: Get low priority prompt disable status
+    description: |-
+      ...
+
+      Returns: 0 or 1, where 0 means low priority prompts are enabled and 1 means low priority prompts are disabled
+    operationId: getLowPriorityPromptDisable
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: integer
+              enum:
+                - 0
+                - 1
+            example: "1"
+/setChannelMode:{n}:
+  get:
+    tags:
+      - Unknown or Other
+    summary: Set channel mode
+    description: ...
+    operationId: setChannelMode
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setInitialConfiguration:{n}:
+  get:
+    tags:
+      - Unknown or Other
+    summary: Set initial configuration
+    description: ...
+    operationId: setInitialConfiguration
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response

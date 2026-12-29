@@ -1,0 +1,367 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Linkplay & TVS
+# --------------------------------------------------------------------
+
+/getStreamServiceConfig:{source}:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: Get stream service config for a specific source
+    description: ...
+    operationId: getStreamServiceConfig
+    parameters:
+      - name: source
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getAsrStatus:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: Get Automatic Speech Recognition Status
+    description: |-
+      ...
+
+      Returns: { "times_talk_on": "0", "times_request_succeed": "0", "times_request_failed": "0", "times_vad_time_out": "0", "times_play_failed": "0", "open_failed": "0", "capture_failed": "0", "mode": "normal", "score": "0", "volume": "18", "play_status": "0", "config_score": "0", "config_interval": "0", "trigger_test_mode": "0", "trigger_mis_test_mode": "0", "trigger_recording": "0", "have_prompt": "0", "fallback_enable": "0", "profile": "near", "hands_free": "0", "status": "ok", "id": "0" }
+    operationId: getAsrStatus
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                times_talk_on:
+                  type: string
+                  description: Unknown
+                times_request_succeed:
+                  type: string
+                  description: Unknown
+                times_request_failed:
+                  type: string
+                  description: Unknown
+                times_vad_time_out:
+                  type: string
+                  description: Unknown
+                times_play_failed:
+                  type: string
+                  description: Unknown
+                open_failed:
+                  type: string
+                  description: Unknown
+                capture_failed:
+                  type: string
+                  description: Unknown
+                mode:
+                  type: string
+                  description: Unknown
+                score:
+                  type: string
+                  description: Unknown
+                volume:
+                  type: string
+                  description: Unknown
+                play_status:
+                  type: string
+                  description: Unknown
+                config_score:
+                  type: string
+                  description: Unknown
+                config_interval:
+                  type: string
+                  description: Unknown
+                trigger_test_mode:
+                  type: string
+                  description: Unknown
+                trigger_mis_test_mode:
+                  type: string
+                  description: Unknown
+                trigger_recording:
+                  type: string
+                  description: Unknown
+                have_prompt:
+                  type: string
+                  description: Unknown
+                fallback_enable:
+                  type: string
+                  description: Unknown
+                profile:
+                  type: string
+                  description: Unknown
+                hands_free:
+                  type: string
+                  description: Unknown
+                status:
+                  type: string
+                  description: The status of the ASR system, typically "ok"
+                id:
+                  type: string
+                  description: Unknown
+            example:
+              times_talk_on: "0"
+              times_request_succeed: "0"
+              times_request_failed: "0"
+              times_vad_time_out: "0"
+              times_play_failed: "0"
+              open_failed: "0"
+              capture_failed: "0"
+              mode: normal
+              score: "0"
+              volume: "18"
+              play_status: "0"
+              config_score: "0"
+              config_interval: "0"
+              trigger_test_mode: "0"
+              trigger_mis_test_mode: "0"
+              trigger_recording: "0"
+              have_prompt: "0"
+              fallback_enable: "0"
+              profile: near
+              hands_free: "0"
+              status: ok
+              id: "0"
+/getLPAuthCode:hostId={str}:clientId={str2}:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: Get LP Auth Code
+    description: ...
+    operationId: getLPAuthCode
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+      - name: str2
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setTokenParams:code={str}:redirect_uri={str2}:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: Set token parameters
+    description: ...
+    operationId: setTokenParams
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+      - name: str2
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/TvsLogout:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: TVS logout
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: tvsLogout
+    responses:
+      "200":
+        description: Successful response
+/TvsState:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: Get TVS state
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getTvsState
+    responses:
+      "200":
+        description: Successful response
+/getTvsDevInfo:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: Get TVS device information
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getTvsDevInfo
+    responses:
+      "200":
+        description: Successful response
+/setTVSAccessToken:{str}:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: Set TVS access token
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setTVSAccessToken
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setTVSDebugMode:{str}:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: Set TVS debug mode
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setTVSDebugMode
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setTvsClientID:{str}:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: Set TVS client ID
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setTvsClientID
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setMusicExplicit:{n}:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: Set music explicit content filter
+    description: |-
+      ...
+
+      n: 0 or 1
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setMusicExplicit
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: The desired music explicit content filter status (0 or 1)
+    responses:
+      "200":
+        description: Successful response
+/streamServicesCapability:
+  get:
+    tags:
+      - Linkplay & TVS
+    summary: Get streaming services capabilities
+    description: |-
+      ...
+
+      Returns: { "version": "1.6", "encrypt": "1.0", "streamServices": [ { "id": "Prime", "version": "1.4", "quality": [ "SD", "HD", "UHD" ] }, { ... } ] }
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: streamServicesCapability
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                version:
+                  type: string
+                  description: API version
+                  example: "1.6"
+                encrypt:
+                  type: string
+                  description: Encryption version
+                  example: "1.0"
+                streamServices:
+                  type: array
+                  description: List of supported streaming services and their capabilities
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        description: Streaming service identifier
+                        example: Prime
+                      version:
+                        type: string
+                        description: Version of the streaming service integration
+                        example: "1.4"
+                      quality:
+                        type: array
+                        description: List of supported audio quality levels for this service
+                        items:
+                          type: string
+                          example: SD
+                      replayGain:
+                        type: boolean
+                        description: Indicates if replay gain is supported for this service (optional)
+                        example: true
+                      configurable:
+                        type: boolean
+                        description: Indicates if the service is configurable (optional)
+                        example: true
+                      active:
+                        type: boolean
+                        description: Indicates if the service is currently active (optional)
+                        example: true
+                      brand:
+                        type: string
+                        description: Brand associated with the service (optional)
+                        example: WiiM
+                      model:
+                        type: string
+                        description: Model associated with the service (optional)
+                        example: Amp

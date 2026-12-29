@@ -1,0 +1,52 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Device information
+# --------------------------------------------------------------------
+
+/getStatusEx:
+  get:
+    tags:
+      - Device information
+    summary: Get device information
+    description: |-
+      Makes a call to `https://10.10.10.254/httpapi.asp?command=getStatusEx`
+
+      Retrieves detailed informations about a connected device.
+
+      The documented output may or may not be complete or differ from what the device actually reports.
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    operationId: getStatusEx
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/DeviceStatus
+    parameters: []
+/getDebugInfo:
+  get:
+    tags:
+      - Device information
+    summary: Get device debug information
+    description: |-
+      Makes a call to `https://10.10.10.254/httpapi.asp?command=getDebugInfo`
+
+      Retrieves debug information about a connected device.
+
+      The documented output may or may not be complete or differ from what the device actually reports.
+    externalDocs:
+      description: ...
+      url: ...
+    operationId: getDebugInfo
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/DeviceDebugInfo
+    parameters: []

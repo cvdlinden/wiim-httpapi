@@ -1,0 +1,144 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Alexa
+# --------------------------------------------------------------------
+
+/alexaEnableBetaId:{n}:
+  get:
+    tags:
+      - Alexa
+    summary: Enable Alexa Beta ID
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=alexaEnableBetaId:{n}
+    operationId: alexaEnableBetaId
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: The beta ID to enable
+    responses:
+      "200":
+        description: Successful response
+/getAlexaProfile:
+  get:
+    tags:
+      - Alexa
+    summary: Get Alexa Profile
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=getAlexaProfile
+    operationId: getAlexaProfile
+    responses:
+      "200":
+        description: Successful response
+/alexaLogOut:
+  get:
+    tags:
+      - Alexa
+    summary: Log out of Alexa
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=alexaLogOut
+    operationId: alexaLogOut
+    responses:
+      "200":
+        description: Successful response
+/getAlexaCountry:
+  get:
+    tags:
+      - Alexa
+    summary: Get Alexa Country
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=getAlexaCountry
+    operationId: getAlexaCountry
+    responses:
+      "200":
+        description: Successful response
+/alexaLanguageListGet:
+  get:
+    tags:
+      - Alexa
+    summary: Get Alexa Language List
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=alexaLanguageListGet
+    operationId: alexaLanguageListGet
+    responses:
+      "200":
+        description: Successful response
+/alexaGetLanguage:
+  get:
+    tags:
+      - Alexa
+    summary: Get Alexa Language
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=alexaGetLanguage
+    operationId: alexaGetLanguage
+    responses:
+      "200":
+        description: Successful response
+/setAlexaCountry:{str}:
+  get:
+    tags:
+      - Alexa
+    summary: Set Alexa Country
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=setAlexaCountry:{str}
+    operationId: setAlexaCountry
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Country code to set for Alexa
+    responses:
+      "200":
+        description: Successful response
+/alexaSetLanguage:{str}:
+  get:
+    tags:
+      - Alexa
+    summary: Set Alexa Language
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=alexaSetLanguage:{str}
+    operationId: alexaSetLanguage
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Language code to set for Alexa
+    responses:
+      "200":
+        description: Successful response
+/getAvsDevInfo:
+  get:
+    tags:
+      - Alexa
+    summary: Get Alexa Voice Service Device Info
+    description: ...
+    operationId: getAvsDevInfo
+    responses:
+      "200":
+        description: Successful response
+/getAvsMusicHDEnable:
+  get:
+    tags:
+      - Alexa
+    summary: Get Alexa Voice Service Music HD enable status
+    description: ...
+    operationId: getAvsMusicHDEnable
+    responses:
+      "200":
+        description: Successful response
+/setAvsMusicHDEnable:{str}:
+  get:
+    tags:
+      - Alexa
+    summary: Set Alexa Voice Service Music HD enable
+    description: ...
+    operationId: setAvsMusicHDEnable
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response

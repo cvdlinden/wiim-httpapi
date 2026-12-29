@@ -1,3 +1,9 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Tidal
+# --------------------------------------------------------------------
+
 /tidallogin:oauthcode={str}:
   get:
     tags:

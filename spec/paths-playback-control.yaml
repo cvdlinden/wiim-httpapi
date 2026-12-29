@@ -1,0 +1,374 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Playback control
+# --------------------------------------------------------------------
+
+/getPlayerStatus:
+  get:
+    tags:
+      - Playback control
+    summary: Get the playback status
+    description: |-
+      Makes a call to `https://10.10.10.254/httpapi.asp?command=getPlayerStatus`
+
+      Note: The extended variant `getPlayerStatusEx` returns the same fields
+      (see there for its own quirks - not always supported, but preferred when it is)
+
+      - this is the base/canonical command both share the `PlayerStatus` schema with. 
+      See that schema for the full per-field documentation.
+
+      Note: Seems to be superseded by UPnP in practice for playback status
+      for most device types and families. It provides more data in any case.
+      At least the WiiM app uses UPnP as far as we can tell, and some
+      devices seem to *only* work properly with UPnP (using AVTransport `GetInfoEx`).
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    x-sources:
+      - rustywiim (src/device/capabilities.rs - every FamilyProfile defaults playback_access to AccessMethod::UpnpPolled; src/device/upnp.rs's GetInfoEx client)
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/PlayerStatus
+    parameters: []
+    operationId: getPlayerStatus
+/setPlayerCmd:hex_playlist:url:{index}:
+  get:
+    summary: Play a specific track from a playlist by URL and index
+    description: |
+      `http://10.10.10.254/httpapi.asp?command=setPlayerCmd:hex_playlist:url:<index>`
+
+      Play the URl (URI is the m3u or ASX playlist link, index is the start
+      index), here, url should be hexed (please refer to 1.3)
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters:
+      - name: index
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        description: Successful response
+    tags:
+      - Playback control
+    deprecated: true
+    operationId: setPlayerCmdHexPlaylistUrl
+/setPlayerCmd:pause:
+  get:
+    summary: Pause
+    description: https://10.10.10.254/httpapi.asp?command=setPlayerCmd:pause
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters: []
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdPause
+/setPlayerCmd:resume:
+  get:
+    summary: Resume
+    description: "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:resume`"
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters: []
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdResume
+/setPlayerCmd:onepause:
+  get:
+    summary: Toggle pause/play
+    description: |-
+      `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:onepause`
+
+      If the state is paused, resume it; otherwise, pause it.
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters: []
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdOnePause
+/setPlayerCmd:play:{url}:
+  get:
+    summary: Play audio URL
+    description: |-
+      `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:play:url`
+
+      Play the URL. URL points to an audio stream address.
+      Response is always `OK` now
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters:
+      - name: url
+        in: path
+        required: true
+        schema:
+          type: string
+          default: http://as-hls-ww-live.akamaized.net/pool_01505109/live/ww/bbc_radio_one/bbc_radio_one.isml/bbc_radio_one-audio%3d96000.norewind.m3u8
+        description: URL points to an audio stream address
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdPlayUrl
+/setPlayerCmd:playlist:{url}:{index}:
+  get:
+    summary: Play audio playlist
+    description: |-
+      `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:playlist:url:<index>`
+
+      Play the playlist with the URL (URL points to the m3u or ASX playlist
+      link, index is the start index).
+
+      Response is always `OK` now.
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters:
+      - name: index
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: url
+        in: path
+        required: true
+        schema:
+          type: string
+          default: https://gist.githubusercontent.com/bpsib/67089b959e4fa898af69fea59ad74bc3/raw/685789e28187c0a15da978b51d436a140d5ea207/BBC-Radio-HLS.m3u
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdPlaylistUrl
+/setPlayerCmd:prev:
+  get:
+    summary: Previous
+    description: "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:prev`"
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters: []
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdPrev
+/setPlayerCmd:next:
+  get:
+    summary: Next
+    description: "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:next`"
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters: []
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdNext
+/setPlayerCmd:seek:position:
+  get:
+    summary: Seek
+    description: |-
+      `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:seek:position`
+
+      Position is from 0 to duration in second.
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters: []
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdSeekPosition
+/setPlayerCmd:stop:
+  get:
+    summary: Stop
+    description: "`https://10.10.10.254/httpapi.asp?command=setPlayerCmd:stop`"
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters: []
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdStop
+/setPlayerCmd:vol:{value}:
+  get:
+    summary: Set volume
+    description: |-
+      `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:vol:value`
+
+      Value can be 0 to 100.
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters:
+      - name: value
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Value can be 0 to 100.
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdVol
+/setPlayerCmd:mute:{n}:
+  get:
+    summary: Mute
+    description: |-
+      `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:mute:n`
+
+      Mute: n=1
+
+      Unmute: n=0
+
+      The slave mute state will be set at the same time when it's in group
+      play.
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+          enum:
+            - 0
+            - 1
+          default: 1
+        description: |-
+          Mute: n=1
+          Unmute: n=0
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdMute
+/setPlayerCmd:loopmode:{n}:
+  get:
+    summary: Loop mode set
+    description: |
+      `https://10.10.10.254/httpapi.asp?command=setPlayerCmd:loopmode:n`
+
+      n = same numbering as the `loop` field in getPlayerStatus's response:
+
+      - 0: Shuffle disabled, Repeat enabled - loop
+      - 1: Shuffle disabled, Repeat enabled - loop once
+      - 2: Shuffle enabled, Repeat enabled - loop
+      - 3: Shuffle enabled, Repeat disabled
+      - 4: Shuffle disabled, Repeat disabled
+      - 5: Shuffle enabled, Repeat enabled - loop once
+
+      Matches the LinkPlay-maintained `wiim` SDK's single `LoopMode` enum
+      (values 0-5, used identically for read and write, no vendor
+      distinction) and is confirmed against real recent-firmware
+      hardware (WiiM devices, iEAST AudioCast).
+
+      QUIRK - the official WiiM PDF documents a DIFFERENT table for this
+      command specifically (0=off, 1=repeat one, 2=shuffle+repeat,
+      -1=repeat all), which doesn't even match the PDF's own read-side
+      table for `loop` (0=repeat all, 1=repeat one, 2=shuffle loop,
+      3=shuffle no loop, 4=off). It could be a documentation error or
+      it could reflect real past firmware behavior. It does not match
+      current firmware though - best-supported theory (pywiim issue #17:
+      WiiM Ultra fw 5.2.813259 shown reporting all 6 distinct states,
+      contradicting the older 5-state WiiM-only table) is that WiiM
+      firmware used to have a genuinely asymmetric read/write protocol
+      and has since converged onto the single scheme above. Not proven
+      for every model/firmware still in the field - treat the table
+      above as what to implement against, not as something that was
+      always true.
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+          enum:
+            - -1
+            - 0
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+          default: 4
+        description: |-
+          - 0: Repeat all
+          - 1: Repeat one
+          - 2: Shuffle + repeat all
+          - 3: Shuffle only
+          - 4: Off
+          - 5: Shuffle + repeat one
+          - -1: Legacy/older-firmware value for repeat all (see the
+            QUIRK above) - send 0 on current firmware instead
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Playback control
+    operationId: setPlayerCmdLoopmode
+/getPlayerStatusEx:
+  get:
+    tags:
+      - Playback control
+    summary: Get the extended playback status
+    description: |-
+      Makes a call to `https://10.10.10.254/httpapi.asp?command=getPlayerStatusEx`
+
+      Appears equivalent to `getPlayerStatus` when supported (it isn't
+      always, especially by 3rd party non-WiiM devices) and seems to be
+      preferred to `getPlayerStatus` by most clients that don't use UPnP
+      when it is.
+    externalDocs:
+      description: pywiim / linkplay-cli (real-device usage)
+      url: https://github.com/mjcumming/pywiim
+    x-sources:
+      - pywiim (pywiim/api/parser.py, models.py)
+      - linkplay-cli (linkplay_cli/cli.py:137)
+      - rustywiim captures/test-devices/*.json + captures/test-sources/*.json (30 real-device captures cross-diffed field-by-field between getPlayerStatus and getPlayerStatusEx)
+    parameters: []
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/PlayerStatus
+    operationId: getPlayerStatusEx

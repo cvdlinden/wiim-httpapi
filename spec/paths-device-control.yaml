@@ -1,0 +1,800 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Device control
+# --------------------------------------------------------------------
+
+/reboot:
+  get:
+    summary: Reboot
+    description: |-
+      http://10.10.10.254/httpapi.asp?command=reboot
+
+      JSON Response:
+      {"status":"OK"}
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters: []
+    operationId: rebootDevice
+    responses:
+      "200":
+        description: Default response
+        content:
+          text/html:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+            examples:
+              OK:
+                summary: Response
+                value:
+                  status: OK
+    tags:
+      - Device control
+/setShutdown:{sec}:
+  get:
+    summary: Shutdown
+    description: |
+      http://10.10.10.254/httpapi.asp?command=setShutdown:sec
+
+      Shutdown device in sec
+
+      sec:
+      0: shutdown immediately
+      -1: cancel the previous shutdown timer
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters:
+      - name: sec
+        in: path
+        required: true
+        schema:
+          type: string
+          default: "0"
+        description: |-
+          Shutdown device in sec
+
+          0: shutdown immediately
+          -1: cancel the previous shutdown timer
+    operationId: setShutdownTimer
+    responses:
+      "200":
+        description: Default response
+        content:
+          text/html:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+            examples:
+              OK:
+                summary: OK
+                value:
+                  status: OK
+              FAILED:
+                summary: Failed
+                value:
+                  status: Failed
+    tags:
+      - Device control
+/getShutdown:
+  get:
+    summary: Get the shutdown timer
+    description: |
+      http://10.10.10.254/httpapi.asp?command=getShutdown
+
+      Return the seconds
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters: []
+    operationId: getShutdownTimer
+    responses:
+      "200":
+        description: Default response
+        content:
+          text/html:
+            schema:
+              type: integer
+            examples:
+              OK:
+                summary: Number of seconds
+                value: 0
+    tags:
+      - Device control
+/LED_SWITCH_SET:{n}:
+  get:
+    summary: Turn on/off status LED ("Status Light" option from app)
+    description: |-
+      Example: https://10.10.10.254/httpapi.asp?command=LED_SWITCH_SET:0
+
+      Observations:
+      - Value is either 1 (on) or 0 (off)
+    tags:
+      - Device control
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: setLedSwitch
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+          enum:
+            - 0
+            - 1
+          default: 1
+        description: 1 (on) or 0 (off)
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+/Button_Enable_SET:{n}:
+  get:
+    summary: Turn on/off touch controls
+    description: |-
+      Example: https://10.10.10.254/httpapi.asp?command=Button_Enable_SET:0
+
+      Observations:
+      - Value is either 1 (on) or 0 (off)
+    tags:
+      - Device control
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: setTouchControls
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+          enum:
+            - 0
+            - 1
+          default: 1
+        description: 1 (on) or 0 (off)
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+/Button_Enable_GET:
+  get:
+    tags:
+      - Device control
+    summary: Get button enable status
+    description: ...
+    operationId: buttonEnableGet
+    responses:
+      "200":
+        description: Successful response
+/getFirmwareVersion:
+  get:
+    tags:
+      - Device control
+    summary: Get firmware version
+    description: ...
+    operationId: getFirmwareVersion
+    responses:
+      "200":
+        description: Successful response
+/getDeviceNameChangeable:
+  get:
+    tags:
+      - Device control
+    summary: Get device name changeable status
+    description: ...
+    operationId: getDeviceNameChangeable
+    responses:
+      "200":
+        description: Successful response
+/restoreToDefault:
+  get:
+    tags:
+      - Device control
+    summary: Restoring the factory setting
+    description: |-
+      Example: http://10.10.10.254/httpapi.asp?command=restoreToDefault
+
+      To restore factory settings, erasing defined configurations. The device restarts.
+    externalDocs:
+      description: LinkPlayAPI by n4archive
+      url: https://github.com/n4archive/LinkPlayAPI/blob/master/api.md
+    operationId: restoreToDefault
+    responses:
+      "200":
+        description: Successful response
+/setDeviceName:{name}:
+  get:
+    tags:
+      - Device control
+    summary: Setting the name of device
+    description: |-
+      Example: http://10.10.10.254/httpapi.asp?command=setDeviceName:%s
+
+      Sets the name UPnP, DLNA and Airplay of the device (Hex)
+    externalDocs:
+      description: LinkPlayAPI by n4archive
+      url: https://github.com/n4archive/LinkPlayAPI/blob/master/api.md
+    operationId: setDeviceName
+    parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The new device name to set for UPnP, DLNA, and Airplay, in hexadecimal format.
+    responses:
+      "200":
+        description: Successful response
+/getsyslog:
+  get:
+    tags:
+      - Device control
+    summary: Get system log
+    description: ...
+    operationId: getsyslog
+    responses:
+      "200":
+        description: Successful response
+/setHexDeviceName:{str}:
+  get:
+    tags:
+      - Device control
+    summary: Set hex device name
+    description: ...
+    operationId: setHexDeviceName
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/noSendMoreDeviceEvent:1:
+  get:
+    tags:
+      - Device control
+    summary: Disable sending more device events
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: noSendMoreDeviceEvent
+    responses:
+      "200":
+        description: Successful response
+/getHwErrorInfo:
+  get:
+    tags:
+      - Device control
+    summary: Get hardware error information
+    description: |-
+      ...
+
+      Returns: { "ethError": 0, "mfiChipError": 0, "flashSpaceError": 0, "badBlockNum": 3, "totalBlockNum": 2000, "hdmiError": 0, "temperatureSensorError": 0, "ledError": 0, "soundCardHwError": { "es9018": 0, "pcm5121": 0 } }
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getHwErrorInfo
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ethError:
+                  type: integer
+                  description: Ethernet error code
+                  example: 0
+                mfiChipError:
+                  type: integer
+                  description: MFi chip error code
+                  example: 0
+                flashSpaceError:
+                  type: integer
+                  description: Flash space error code
+                  example: 0
+                badBlockNum:
+                  type: integer
+                  description: Number of bad blocks in flash memory
+                  example: 3
+                totalBlockNum:
+                  type: integer
+                  description: Total number of blocks in flash memory
+                  example: 2000
+                hdmiError:
+                  type: integer
+                  description: HDMI error code
+                  example: 0
+                temperatureSensorError:
+                  type: integer
+                  description: Temperature sensor error code
+                  example: 0
+                ledError:
+                  type: integer
+                  description: LED error code
+                  example: 0
+                soundCardHwError:
+                  type: object
+                  description: Sound card hardware error codes for different components
+                  properties:
+                    es9018:
+                      type: integer
+                      description: ES9018 DAC error code
+                      example: 0
+                    pcm5121:
+                      type: integer
+                      description: PCM5121 DAC error code
+                      example: 0
+/setLightOperationBrightConfig:%7B%22auto_sense_enable%22:{s},%22default_bright%22:{b},%22disable%22:{d}%7D:
+  get:
+    tags:
+      - Device control
+    summary: WiiM Ultra enable/disable LCD
+    description: |-
+      Example: https://10.10.10.254/httpapi.asp?command=setLightOperationBrightConfig:{%22auto_sense_enable%22:0,%22default_bright%22:1,%22disable%22:1}
+
+      Turns the screen of the WiiM Ultra on or off
+    externalDocs:
+      description: WiiM Forums - API for Wiim Amp?
+      url: https://forum.wiimhome.com/threads/api-for-wiim-amp.3306/#post-108841
+    operationId: setLightOperationBrightConfig
+    parameters:
+      - name: s
+        in: path
+        required: true
+        schema:
+          type: integer
+          default: 0
+        description: autosense?
+      - name: b
+        in: path
+        required: true
+        schema:
+          type: integer
+          default: 1
+        description: brightness?
+      - name: d
+        in: path
+        required: true
+        schema:
+          type: integer
+          enum:
+            - 0
+            - 1
+          default: 1
+        description: "disable: 1 (off) or 0 (on)"
+    responses:
+      "200":
+        description: Successful response
+/getLMPFilterCapability:
+  get:
+    tags:
+      - Device control
+    summary: Get LMP filter capability
+    description: |-
+      ...
+
+      Returns: { "version": "1.1" }
+    operationId: getLMPFilterCapability
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                version:
+                  type: string
+                  description: The version of the LMP filter capability
+            example:
+              version: "1.1"
+/getsyslog:ip:{str}:
+  get:
+    tags:
+      - Device control
+    summary: Get system log for a specific IP address
+    description: ...
+    operationId: getsyslogIp
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getStatus:ip:{str}:
+  get:
+    tags:
+      - Device control
+    summary: Get the device status
+    description: ...
+    operationId: getStatusIp
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getWeatherInfo:
+  get:
+    tags:
+      - Device control
+    summary: Get weather info
+    description: ...
+    operationId: getWeatherInfo
+    responses:
+      "200":
+        description: Successful response
+/setAccessPIN:%7B%22PIN%22:%22{str}%22%7D:
+  get:
+    tags:
+      - Device control
+    summary: Set access PIN
+    description: ...
+    operationId: setAccessPIN
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setLanguage:{str}:
+  get:
+    tags:
+      - Device control
+    summary: Set language
+    description: ...
+    operationId: setLanguage
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setTimezone:{str}:
+  get:
+    tags:
+      - Device control
+    summary: Set timezone
+    description: ...
+    operationId: setTimezone
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/checkAccessPIN:
+  get:
+    deprecated: true
+    tags:
+      - Device control
+    summary: Check access PIN
+    description: ...
+    operationId: checkAccessPIN
+    responses:
+      "200":
+        description: Successful response
+/setWeatherLocation:{str}:
+  get:
+    tags:
+      - Device control
+    summary: Set weather location
+    description: ...
+    operationId: setWeatherLocation
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getbatteryval:
+  get:
+    deprecated: true
+    tags:
+      - Device control
+    summary: Get battery value
+    description: ...
+    operationId: getbatteryval
+    responses:
+      "200":
+        description: Successful response
+/get_ui_config:
+  get:
+    deprecated: true
+    tags:
+      - Device control
+    summary: Get UI config
+    description: ...
+    operationId: getUiConfig
+    responses:
+      "200":
+        description: Successful response
+/get_ui_wallpaper_list:
+  get:
+    deprecated: true
+    tags:
+      - Device control
+    summary: Get UI wallpaper list
+    description: ...
+    operationId: getUiWallpaperList
+    responses:
+      "200":
+        description: Successful response
+/setPowerModeTime:%7B%22idleInterval%22:%22{str}%22%7D:
+  get:
+    tags:
+      - Device control
+    summary: Set power mode time
+    description: ...
+    operationId: setPowerModeTime
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/set_ui_config:{str}:
+  get:
+    tags:
+      - Device control
+    summary: Set UI config
+    description: ...
+    operationId: setUiConfig
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/StartRebootTime:1:
+  get:
+    tags:
+      - Device control
+    summary: Start reboot time
+    description: ...
+    operationId: startRebootTime
+    responses:
+      "200":
+        description: Successful response
+/LED_SWITCH_GET:
+  get:
+    tags:
+      - Device control
+    summary: Get LED switch status
+    description: ...
+    operationId: ledSwitchGet
+    responses:
+      "200":
+        description: Successful response
+/Reload_Button_GET:
+  get:
+    tags:
+      - Device control
+    summary: Reload button status
+    description: ...
+    operationId: reloadButtonGet
+    responses:
+      "200":
+        description: Successful response
+/getLightOperationBrightConfig:
+  get:
+    tags:
+      - Device control
+    summary: Get light operation brightness configuration
+    description: ...
+    operationId: getLightOperationBrightConfig
+    responses:
+      "200":
+        description: Successful response
+/set_ui_wallpaper_list:{str}:
+  get:
+    tags:
+      - Device control
+    summary: Set UI wallpaper list
+    description: ...
+    operationId: setUiWallpaperList
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getPowerModeTime:
+  get:
+    tags:
+      - Device control
+    summary: Get power mode time
+    description: ...
+    operationId: getPowerModeTime
+    responses:
+      "200":
+        description: Successful response
+/Reload_Button_UPDATE:{str}:
+  get:
+    tags:
+      - Device control
+    summary: Reload button update
+    description: ...
+    operationId: reloadButtonUpdate
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/EnableSysInfo:{n}:
+  get:
+    tags:
+      - Device control
+    summary: Enable system information output
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: enableSysInfo
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getCBLStatus:
+  get:
+    deprecated: true
+    tags:
+      - Device control
+    summary: Get CBL status
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getCBLStatus
+    responses:
+      "200":
+        description: Successful response
+/getCecPowerCtrl:
+  get:
+    tags:
+      - Device control
+    summary: Get CEC power control status
+    description: |-
+      ...
+
+      Returns: 0 or 1
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getCecPowerCtrl
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: integer
+              enum:
+                - 0
+                - 1
+            example: 1
+/setCecPowerCtrl:{n}:
+  get:
+    tags:
+      - Device control
+    summary: Set CEC power control status
+    description: |-
+      ...
+
+      n: 0 or 1
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setCecPowerCtrl
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: The desired CEC power control status (0 or 1)
+    responses:
+      "200":
+        description: Successful response
+/getCxdishPrecent:
+  get:
+    tags:
+      - Device control
+    summary: Get CXDISH percentage
+    description: |-
+      ...
+
+      Returns: {"status":"0","progress":"0"}
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getCxdishPrecent
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  description: Status of the CXDISH operation
+                  example: "0"
+                progress:
+                  type: string
+                  description: Progress percentage of the CXDISH operation
+                  example: "0"
+/getFeatureCapbility:
+  get:
+    tags:
+      - Device control
+    summary: Get feature capability
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getFeatureCapability
+    responses:
+      "200":
+        description: Successful response
