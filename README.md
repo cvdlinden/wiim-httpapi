@@ -59,24 +59,27 @@ Yes, please!
 
 Linkplay and WiiM frequently introduce new or undocumented endpoints across firmware updates. If you discover a missing command:
 
-1. Test it locally by adding it to `openapi.yaml` (see the OpenAPI Specification or Swagger Editor).
-2. Submit a [Pull request](https://github.com/cvdlinden/wiim-httpapi/pulls) — fork the repo, commit your changes to `openapi.yaml`, and describe what the command does and where you found it.
+1. Test it locally by adding the endpoint definition to the matching tag file in `spec/` (e.g., `spec/paths-network.yaml`) and adding its `$ref` entry to `openapi.yaml` (see the OpenAPI Specification).
+2. Submit a [Pull request](https://github.com/cvdlinden/wiim-httpapi/pulls) — fork the repo, commit your changes in `spec/` and `openapi.yaml`, and describe what the command does and where you found it.
 3. Or open an [Issue](https://github.com/cvdlinden/wiim-httpapi/issues) — share the command name, expected parameters/output, and source in a new GitHub Issue.
 
 ## Development & Build Workflow
 
-- Live YAML editing: Run `nodemon` while editing `openapi.yaml` so you only need to refresh your browser instead of restarting Node manually.
-- Generate JSON & PDF: Run `npm run generate` to rebuild `openapi.json` and the offline PDF from `openapi.yaml` (this also runs automatically during npm run docs:dev and npm run docs:build).
+- Live YAML editing: Run `nodemon` while editing `openapi.yaml` or files in `spec/` so you only need to refresh your browser instead of restarting Node manually.
+- Generate JSON & PDF: Run `npm run generate` to bundle `openapi.yaml` (including `spec/`) into `openapi.json` and rebuild the offline PDF (this also runs automatically during `npm run docs:dev` and `npm run docs:build`).
 
 ### OpenAPI/Swagger sources
 
-[What Is OpenAPI?](https://swagger.io/docs/specification/v3_0/about/)
+- [What Is OpenAPI? (Swagger.io)](https://swagger.io/docs/specification/v3_0/about/)
+- [What is OpenAPI? (The Linux Foundation)](https://openapis.org/)
+
+> **Note for online editors:** Because `openapi.yaml` splits path definitions across multiple files in `spec/` using relative `$ref`s, online browser editors cannot load `openapi.yaml` directly. Import the bundled `openapi.json` file instead when using these tools.
 
 Swagger Editor, an online editor for OpenAPI:
 
 - <https://editor-next.swagger.io/>
 
-File > Import File > edit to your liking  
+File > Import File (`openapi.json`) > edit to your liking  
 Then Save as YAML and JSON  
 Or Generate Server/Client (if you want to use the API in your own project)
 
@@ -87,17 +90,17 @@ OpenAPI GUI, an online editor for OpenAPI:
 
 ### Reviewing changes to the YAML doc
 
-If you're actively changing the openapi.yaml file locally it is best to use `nodemon`. If you've changed the documentation you will only need to refresh the browser, instead of restarting nodejs again. Run:
+If you're actively changing `openapi.yaml` or any of the files in `spec/` locally, it is best to use `nodemon`. Whenever you save a change, `nodemon` automatically restarts the server and re-bundles the spec so you only need to refresh your browser. Run:
 
 ```shell
 nodemon
 ```
 
-Note: You'll find an `openapi.json` file as well in this source. This is derived from the `openapi.yaml` file. And as such can be used in your own projects. It is used to create the VitePress documentation.
+Note: You'll find an `openapi.json` file as well in this source. This is derived from the `openapi.yaml` and `spec/` via Redocly CLI. As a single self-contained file, it can be used directly in your own projects and is used to generate the VitePress documentation.
 
 ### Generate OpenAPI JSON and PDF
 
-Run the following command to generate the JSON and PDF file in one go from the `openapi.yaml`:
+Run the following command to generate the JSON and PDF file in one go from the `openapi.yaml` and `spec/` files:
 
 ```shell
 npm run generate
