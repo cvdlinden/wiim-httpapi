@@ -1,0 +1,1278 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Audio output control
+# --------------------------------------------------------------------
+
+/getNewAudioOutputHardwareMode:
+  get:
+    summary: Get audio output mode
+    description: |-
+      JSON Response:
+      {"hardware":"2","source":"0","audiocast":"0"}
+
+      Description:
+      Field Description
+      hardware Hardware Interface output mode:
+      1: AUDIO_OUTPUT_SPDIF_MODE
+      2: AUDIO_OUTPUT_AUX_MODE
+      3: AUDIO_OUTPUT_COAX_MODE
+      source BT source output mode:
+      0: disable
+      1: active
+      audiocast Audio cast output mode:
+      0: disable
+      1: active
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters: []
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: object
+              properties:
+                hardware:
+                  type: string
+                  description: |-
+                    Hardware Interface output mode:
+                    1: AUDIO_OUTPUT_SPDIF_MODE
+                    2: AUDIO_OUTPUT_AUX_MODE
+                    3: AUDIO_OUTPUT_COAX_MODE
+                  example: "2"
+                source:
+                  type: string
+                  description: |-
+                    BT source output mode:
+                    0: disable
+                    1: active
+                  example: "0"
+                audiocast:
+                  type: string
+                  description: |-
+                    Audio cast output mode:
+                    0: disable
+                    1: active
+                  example: "0"
+    tags:
+      - Audio output control
+    operationId: getNewAudioOutputHardwareMode
+/setAudioOutputHardwareMode:{n}:
+  get:
+    summary: Set audio output mode
+    description: |-
+      Field Description
+      Hardware Interface output mode:
+      1: AUDIO_OUTPUT_SPDIF_MODE
+      2: AUDIO_OUTPUT_AUX_MODE
+      3: AUDIO_OUTPUT_COAX_MODE
+      Response is 'OK'
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+          enum:
+            - 1
+            - 2
+            - 3
+        description: |-
+          Hardware Interface output mode:
+          1: AUDIO_OUTPUT_SPDIF_MODE
+          2: AUDIO_OUTPUT_AUX_MODE
+          3: AUDIO_OUTPUT_COAX_MODE
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+    tags:
+      - Audio output control
+    operationId: setAudioOutputHardwareMode
+/getSpdifOutSwitchDelayMs:
+  get:
+    summary: Get SPDIF sample rate switch latency
+    description: |-
+      Example: https://10.10.10.254/httpapi.asp?command=getSpdifOutSwitchDelayMs
+
+      Observations:
+      - This value only makes sense if the output interface is SPDIF (optical out).
+      - Value can be retrieved even if output is not SPDIF
+    tags:
+      - Audio output control
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getSpdifOutSwitchDelayMs
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: integer
+              description: milliseconds
+              example: 800
+/setSpdifOutSwitchDelayMs:{Delay}:
+  get:
+    summary: Set SPDIF sample rate switch latency
+    description: |-
+      Example: https://10.10.10.254/httpapi.asp?command=setSpdifOutSwitchDelayMs:800
+
+      Observations:
+      - Delay is in milliseconds
+      - Value can be set even if output is not SPDIF
+      - Delay is upper bound to 3000 milliseconds
+    tags:
+      - Audio output control
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: setSpdifOutSwitchDelayMs
+    parameters:
+      - name: Delay
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: The delay in milliseconds
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+/getChannelBalance:
+  get:
+    summary: Get left/right channel balance
+    description: |-
+      Example: https://10.10.10.254/httpapi.asp?command=getChannelBalance
+
+      Observations:
+      - The value will be a number ranging from -1.0 (fully panned left) to 1.0 (fully panned right).
+    tags:
+      - Audio output control
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getChannelBalance
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: string
+              description: -1.0 to 1.0, where 0.0 is centered
+              example: "0.0"
+/setChannelBalance:{n}:
+  get:
+    summary: Set left/right channel balance
+    description: |-
+      Example: https://10.10.10.254/httpapi.asp?command=setChannelBalance:0
+
+      Observations:
+      - The value must be a number ranging from -1.0 (fully panned left) to 1.0 (fully panned right).
+    tags:
+      - Audio output control
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: setChannelBalance
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: number
+        description: Balance from -1.0 (left) to 1.0 (right)
+        example: 0
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: string
+            examples:
+              OK:
+                summary: Response OK
+                value: OK
+              Failed:
+                summary: Response Failed
+                value: Failed
+/GetFadeFeature:
+  get:
+    tags:
+      - Audio output control
+    summary: Get fade in/out feature status
+    description: |-
+      Makes a call to https://10.10.10.254/httpapi.asp?command=GetFadeFeature
+
+      Returns {"FadeFeature": 1}
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getFadeFeature
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: object
+              properties:
+                FadeFeature:
+                  type: integer
+                  description: 0 or 1
+                  example: 1
+/SetFadeFeature:{n}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set fade in/out feature
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=SetFadeFeature:0
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setFadeFeature
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Fade feature value (0 or 1)
+    responses:
+      "200":
+        description: Successful response
+/get_remote_volume_step:
+  get:
+    tags:
+      - Audio output control
+    summary: Get the remote volume step
+    description: |-
+      Makes a call to https://10.10.10.254/httpapi.asp?command=get_remote_volume_step
+
+      Returns: {"status":"OK","remote_volume_step":1}
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getRemoteVolumeStep
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  description: The status of the response, typically "OK"
+                remote_volume_step:
+                  type: integer
+                  description: The current remote volume step value
+            example:
+              status: OK
+              remote_volume_step: 1
+/set_remote_volume_step:{n}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set the remote volume step
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=set_remote_volume_step:{n}
+    operationId: setRemoteVolumeStep
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 100
+        description: The volume step value
+    responses:
+      "200":
+        description: Successful response
+/getSpdifOutMaxCap:
+  get:
+    tags:
+      - Audio output control
+    summary: Get SPDIF output maximum capabilities
+    description: ...
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getSpdifOutMaxCap
+    responses:
+      "200":
+        description: Successful response
+/getCoaxOutMaxCap:
+  get:
+    tags:
+      - Audio output control
+    summary: Get the maximum capabilities of the coaxial output
+    description: |-
+      ...
+
+      Returns: 48000:16:0
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getCoaxOutMaxCap
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: 48000:16:0
+/getAudioOutputModeSupportList:
+  get:
+    tags:
+      - Audio output control
+    summary: Get audio output mode support list
+    description: |-
+      Lists the hardware output modes this firmware can switch among.
+      The official WiiM HTTP API PDF (v1.2, section 2.10) does not document
+      this command. That section only covers getNewAudioOutputHardwareMode
+      and setAudioOutputHardwareMode.
+
+      The body is a JSON array. Each object has an integer `index` and a
+      `mode` string, and no `soundCard` object. `getSoundCardModeSupportList`
+      is the companion call: where both commands are supported, it repeats
+      these modes and adds the sound-card details. On a WiiM Pro running
+      Linkplay.4.8.833748 the two lists use the same `index` and `mode`.
+
+      `index` is a row number, not the integer `setAudioOutputHardwareMode`
+      accepts. On that Pro the numbers happen to match (1 optical, 2 line,
+      3 coax). On a WiiM Amp (`WiiM_Amp_4layer`, Linkplay.5.2.834734) and an
+      Audio Pro A10 MkII W (Linkplay.5.2.818333) the only row is `index` 1,
+      `AUDIO_OUTPUT_SPEAKER_MODE`, while `getNewAudioOutputHardwareMode`
+      reports hardware 7.
+
+      Bluetooth Out and DLNA Out are not rows here. The current selection
+      still comes from `getNewAudioOutputHardwareMode` (`source` and
+      `audiocast`).
+
+      Mode strings seen on this command: `AUDIO_OUTPUT_SPDIF_MODE`,
+      `AUDIO_OUTPUT_AUX_MODE`, `AUDIO_OUTPUT_COAX_MODE`,
+      `AUDIO_OUTPUT_SPEAKER_MODE`.
+
+      Devices:
+      - WiiM Pro, Linkplay.4.8.833748: the three jack rows in the example. Several units, same firmware, same body.
+      - WiiM Amp and Audio Pro A10 MkII W, Linkplay.5.2: one `AUDIO_OUTPUT_SPEAKER_MODE` row.
+      - Arylic H50, Linkplay.4.6.529755: plain text `unknown command`. `getNewAudioOutputHardwareMode` still answers on that H50.
+      - Arylic UP2STREAM Amp V4, firmware 4.6.415145: plain text `unknown command`.
+    externalDocs:
+      description: Amp and Audio Pro A10 payloads
+      url: https://github.com/mjcumming/wiim/issues/270
+    operationId: getAudioOutputModeSupportList
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                required:
+                  - mode
+                properties:
+                  index:
+                    type: integer
+                    description: Row number. Not the setAudioOutputHardwareMode integer.
+                  mode:
+                    type: string
+                    description: Hardware output mode name.
+            example:
+              - index: 1
+                mode: AUDIO_OUTPUT_SPDIF_MODE
+              - index: 2
+                mode: AUDIO_OUTPUT_AUX_MODE
+              - index: 3
+                mode: AUDIO_OUTPUT_COAX_MODE
+/getSoundCardModeSupportList:
+  get:
+    tags:
+      - Audio output control
+    summary: Get sound card mode support list
+    description: |-
+      Lists the hardware outputs the firmware currently knows about. Each
+      row is an output mode plus the sound card behind it.
+
+      The official WiiM HTTP API PDF (v1.2, section 2.10) does not document
+      this command. That section only covers getNewAudioOutputHardwareMode
+      and setAudioOutputHardwareMode.
+
+      The body is a JSON array. `mode` identifies the output. `index` is a
+      row number, not the integer `setAudioOutputHardwareMode` accepts. On
+      a WiiM Pro running Linkplay.4.8.833748 the numbers happen to match
+      (1 optical, 2 line, 3 coax). On a WiiM Ultra, Line Out was `index` 1
+      while the hardware mode is 2, and a USB DAC was `index` 5 while USB
+      Out is hardware 8.         On a WiiM Amp (`WiiM_Amp_4layer`,
+      Linkplay.5.2.834734) and an Audio Pro A10 MkII W
+      (`AudioPro_A10MkII_W`, Linkplay.5.2.818333) the only row is `index`
+      1, `AUDIO_OUTPUT_SPEAKER_MODE`, while the hardware mode is 7. An
+      earlier Amp (`WiiM_AMP`, Linkplay.5.0.814734) also labels that row
+      "Speaker Out", but the mode string is `AUDIO_OUTPUT_AUX_MODE` and
+      the hardware mode is 2. Amp Ultra (`WiiM_Amp_Ultra`,
+      Linkplay.5.2.820839) matches the newer Amp: one speaker row,
+      hardware 7, and no line, USB, or HDMI row in that capture.
+
+      `soundCard.devName` is a label. On the Pro it is "Optical Out",
+      "Line Out", or "COAX Out". On an Ultra the coax label was "COAX Out"
+      and the USB label was the DAC's product string. `cardName` and
+      `cardId` name the ALSA card. A Pro row has those three fields. A USB
+      DAC row can also include channel, bit-depth, and sample-rate fields.
+
+      An empty array does not mean the device has no outputs. A WiiM Pro
+      on Linkplay.4.8.814756 returned `[]` while the jacks were present.
+      The same model on Linkplay.4.8.833748 returns the three jacks.
+
+      Bluetooth Out and DLNA Out are not rows, and the list does not
+      change when Bluetooth Out is selected. The current selection still
+      comes from `getNewAudioOutputHardwareMode` (`hardware`, `source`,
+      `audiocast`).
+
+      `getAudioOutputModeSupportList` returns the same `index` and `mode`
+      rows without `soundCard`, on firmware that answers it. Where both
+      were tried they succeeded or failed together.
+
+      Mode strings seen: `AUDIO_OUTPUT_SPDIF_MODE`,
+      `AUDIO_OUTPUT_AUX_MODE`, `AUDIO_OUTPUT_COAX_MODE`,
+      `AUDIO_OUTPUT_PHONE_JACK_MODE`, `AUDIO_OUTPUT_UAC_CARD_MODE`,
+      `AUDIO_OUTPUT_SPEAKER_MODE`. `AUDIO_OUTPUT_HDMI_MODE` has not been
+      captured in this list.
+
+      Devices:
+      - WiiM Pro, Linkplay.4.8.833748: the three jack rows in the example. Several units, same firmware, same body.
+      - WiiM Pro, Linkplay.4.8.814756: empty array.
+      - WiiM Ultra: line, optical, coax, headphone, and a USB DAC row.
+      - WiiM Amp, project `WiiM_AMP`, Linkplay.5.0.814734: one `AUDIO_OUTPUT_AUX_MODE` row, `devName` "Speaker Out", hardware mode 2.
+      - WiiM Amp Ultra, project `WiiM_Amp_Ultra`, Linkplay.5.2.820839: one `AUDIO_OUTPUT_SPEAKER_MODE` row, `devName` "Speaker Out", hardware mode 7.
+      - WiiM Sound Lite, WiiM Amp (`WiiM_Amp_4layer`), and Audio Pro A10 MkII W, Linkplay.5.2: one `AUDIO_OUTPUT_SPEAKER_MODE` row, `devName` "Speaker Out".
+      - Arylic H50, Linkplay.4.6.529755, and Arylic UP2STREAM Amp V4, firmware 4.6.415145: plain text `unknown command`.
+    externalDocs:
+      description: Amp and Audio Pro A10 payloads
+      url: https://github.com/mjcumming/wiim/issues/270
+    operationId: getSoundCardModeSupportList
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                required:
+                  - mode
+                properties:
+                  index:
+                    type: integer
+                    description: Row number. Not the setAudioOutputHardwareMode integer.
+                  mode:
+                    type: string
+                    description: Hardware output mode name.
+                  soundCard:
+                    type: object
+                    properties:
+                      cardName:
+                        type: string
+                        description: ALSA card name.
+                      devName:
+                        type: string
+                        description: Label for this output. Not a stable identifier.
+                      cardId:
+                        type: string
+                        description: ALSA card id, such as hw:0,1.
+            example:
+              - index: 1
+                mode: AUDIO_OUTPUT_SPDIF_MODE
+                soundCard:
+                  cardName: AMLAUGESOUND
+                  devName: Optical Out
+                  cardId: hw:0,4
+              - index: 2
+                mode: AUDIO_OUTPUT_AUX_MODE
+                soundCard:
+                  cardName: AMLAUGESOUND
+                  devName: Line Out
+                  cardId: hw:0,1
+              - index: 3
+                mode: AUDIO_OUTPUT_COAX_MODE
+                soundCard:
+                  cardName: AMLAUGESOUND
+                  devName: COAX Out
+                  cardId: hw:0,4
+/getActiveSoundCardOutputMode:
+  get:
+    tags:
+      - Audio output control
+    summary: Get the active sound card output mode
+    description: |-
+      ...
+
+      Returns: {"index":"1","mode":"AUDIO_OUTPUT_AUX_MODE","cardId":"hw:0,1","devName":"Speaker Out","btSource":"0","audioCast":"0"}
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getActiveSoundCardOutputMode
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                index:
+                  type: string
+                  description: The index of the active sound card output mode
+                mode:
+                  type: string
+                  description: The name of the active sound card output mode
+                cardId:
+                  type: string
+                  description: The card ID of the active sound card output mode
+                devName:
+                  type: string
+                  description: The device name of the active sound card output mode
+                btSource:
+                  type: string
+                  description: Unknown
+                audioCast:
+                  type: string
+                  description: Unknown
+            example:
+              index: "1"
+              mode: AUDIO_OUTPUT_AUX_MODE
+              cardId: hw:0,1
+              devName: Speaker Out
+              btSource: "0"
+              audioCast: "0"
+/SetSyncPlayExtraDelay:{n}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set sync play extra delay
+    description: ...
+    operationId: setSyncPlayExtraDelay
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setMRMSubLPF:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set multiroom subwoofer LPF
+    description: ...
+    operationId: setMRMSubLPF
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getSubLPF:
+  get:
+    tags:
+      - Audio output control
+    summary: Get subwoofer LPF
+    description: ...
+    operationId: getSubLPF
+    responses:
+      "200":
+        description: Successful response
+/setPlayModeVolumeEnable:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set play mode volume enable
+    description: ...
+    operationId: setPlayModeVolumeEnable
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setPlayModeVolumeValue:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set play mode volume value
+    description: ...
+    operationId: setPlayModeVolumeValue
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/get_button_volume_step:
+  get:
+    tags:
+      - Audio output control
+    summary: Get the volume step of the buttons
+    description: |-
+      Makes a call to https://10.10.10.254/httpapi.asp?command=get_button_volume_step
+
+      Returns: {"status":"OK","button_volume_step":2}
+    operationId: getButtonVolumeStep
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: OK
+                button_volume_step:
+                  type: integer
+                  example: 2
+/set_button_volume_step:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set the volume step of the buttons
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=set_button_volume_step:{str}
+    operationId: setButtonVolumeStep
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setSubLPF:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set subwoofer LPF
+    description: ...
+    operationId: setSubLPF
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getMQAReceiverCap:
+  get:
+    tags:
+      - Audio output control
+    summary: Get MQA receiver capacity
+    description: |-
+      ...
+
+      Returns: 0 or 1, where 0 means MQA is not supported and 1 means MQA is supported
+    operationId: getMQAReceiverCap
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: integer
+              enum:
+                - 0
+                - 1
+            example: "1"
+/getSoftMute:
+  get:
+    tags:
+      - Audio output control
+    summary: Get soft mute status
+    description: ...
+    operationId: getSoftMute
+    responses:
+      "200":
+        description: Successful response
+/getUacOutMaxCap:
+  get:
+    tags:
+      - Audio output control
+    summary: Get UAC output maximum capacity
+    description: ...
+    operationId: getUacOutMaxCap
+    responses:
+      "200":
+        description: Successful response
+/GetSyncPlayExtraDelay:
+  get:
+    tags:
+      - Audio output control
+    summary: Get sync play extra delay
+    description: ...
+    operationId: getSyncPlayExtraDelay
+    responses:
+      "200":
+        description: Successful response
+/getMRMSubLPF:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Get multi-room sub LPF
+    description: ...
+    operationId: getMRMSubLPF
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getMainSubExtraDelay:
+  get:
+    tags:
+      - Audio output control
+    summary: Get main/sub extra delay
+    description: |-
+      ...
+
+      Returns, without Subwoofer attached: {"category": "mainsubdelay", "body": {"errorType": "-1000", "mainSubExtraDelay": "-1000.000", "mainDelay": "-1000.000", "subDelay": "-1000.000", "errorDescribe": "unknow error"}}
+    operationId: getMainSubExtraDelay
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                category:
+                  type: string
+                  example: mainsubdelay
+                body:
+                  type: object
+                  properties:
+                    errorType:
+                      type: string
+                      example: "-1000"
+                    mainSubExtraDelay:
+                      type: string
+                      example: "-1000.000"
+                    mainDelay:
+                      type: string
+                      example: "-1000.000"
+                    subDelay:
+                      type: string
+                      example: "-1000.000"
+                    errorDescribe:
+                      type: string
+                      example: unknow error
+/getPlayModeVolumeEnable:
+  get:
+    tags:
+      - Audio output control
+    summary: Get play mode volume enable
+    description: ...
+    operationId: getPlayModeVolumeEnable
+    responses:
+      "200":
+        description: Successful response
+/setVolumeControl:{n}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set volume control
+    description: ...
+    operationId: setVolumeControl
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getPlayModeVolumeValue:
+  get:
+    tags:
+      - Audio output control
+    summary: Get play mode volume value
+    description: ...
+    operationId: getPlayModeVolumeValue
+    responses:
+      "200":
+        description: Successful response
+/setMQAReceiverCap:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set MQA receiver capacity
+    description: ...
+    operationId: setMQAReceiverCap
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setMaxVolume:{n}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set max volume
+    description: ...
+    operationId: setMaxVolume
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setSoftMute:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set soft mute
+    description: ...
+    operationId: setSoftMute
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setSpdifOutMaxCap:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set SPDIF output max capacity
+    description: ...
+    operationId: setSpdifOutMaxCap
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setCoaxOutMaxCap:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set coaxial output max capacity
+    description: ...
+    operationId: setCoaxOutMaxCap
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setUacOutMaxCap:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set UAC out max cap
+    description: ...
+    operationId: setUacOutMaxCap
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/GetAirplayExtraDelay:
+  get:
+    tags:
+      - Audio output control
+    summary: Get AirPlay extra delay
+    description: |-
+      Makes a call to https://10.10.10.254/httpapi?command=GetAirplayExtraDelay
+
+      Returns: {"AirplayExtraDelay":-10}
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getAirplayExtraDelay
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                AirplayExtraDelay:
+                  type: integer
+                  description: AirPlay extra delay in milliseconds
+                  example: -10
+/getAudioOutMax32bit:
+  get:
+    tags:
+      - Audio output control
+    summary: Get audio output maximum 32-bit support
+    description: |-
+      ...
+
+      Returns: 0 or 1
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getAudioOutMax32bit
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                audioOutMax32bit:
+                  type: integer
+                  description: Indicates if 32-bit audio output is supported (0 or 1)
+                  example: 1
+/setAudioOutMax32bit:{n}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set audio output maximum 32-bit support
+    description: |-
+      ...
+
+      n: 0 or 1
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setAudioOutMax32bit
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: The desired audio output maximum 32-bit support (0 or 1)
+    responses:
+      "200":
+        description: Successful response
+/getAudioOutputVrms:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Get audio output VRMS for a specific output
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getAudioOutputVrms
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown (possibly the output type or identifier)
+    responses:
+      "200":
+        description: Successful response
+/getAudioOutputVrmsSupportList:
+  get:
+    tags:
+      - Audio output control
+    summary: Get list of audio outputs that support VRMS
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getAudioOutputVrmsSupportList
+    responses:
+      "200":
+        description: Successful response
+/setAudioOutputVrms:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set audio output VRMS for a specific output
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setAudioOutputVrms
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown (possibly the output type or identifier)
+    responses:
+      "200":
+        description: Successful response
+/getDigitalFilterTypeSupportList:
+  get:
+    tags:
+      - Audio output control
+    summary: Get list of supported digital filter types
+    description: |-
+      ...
+
+      Returns: [ { "index": 1, "args": [ "amixer cset name='ES9018 DigiFilt' 0" ], "value": "Fast Roll-Off" }, { "index": 2, "args": [ "amixer cset name='ES9018 DigiFilt' 1" ], "value": "Slow Roll-Off" }, { "index": 3, "args": [ "amixer cset name='ES9018 DigiFilt' 2" ], "value": "Minimum Phase" } ]
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getDigitalFilterTypeSupportList
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                digitalFilterTypes:
+                  type: array
+                  description: List of supported digital filter types
+                  items:
+                    type: object
+                    properties:
+                      index:
+                        type: integer
+                        description: Index of the digital filter type
+                        example: 1
+                      args:
+                        type: array
+                        description: List of arguments to set this filter type
+                        items:
+                          type: string
+                          example: amixer cset name='ES9018 DigiFilt' 0
+                      value:
+                        type: string
+                        description: Name of the digital filter type
+                        example: Fast Roll-Off
+/getDigitalFilterType:
+  get:
+    tags:
+      - Audio output control
+    summary: Get current digital filter type
+    description: |-
+      ...
+
+      Returns: 1, 2, or 3 corresponding to the supported digital filter types
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getDigitalFilterType
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: integer
+              description: Current digital filter type (1, 2, or 3)
+              example: 1
+/setDigitalFilterType:{n}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set digital filter type
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setDigitalFilterType
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: The digital filter type to set (1, 2, or 3)
+    responses:
+      "200":
+        description: Successful response
+/getOutputDigitalFilterType:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Get current output digital filter type
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getOutputDigitalFilterType
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown (possibly the output type or identifier)
+    responses:
+      "200":
+        description: Successful response
+/getOutputDigitalFilterTypeSupportList:
+  get:
+    tags:
+      - Audio output control
+    summary: Get list of supported output digital filter types
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getOutputDigitalFilterTypeSupportList
+    responses:
+      "200":
+        description: Successful response
+/setOutputDigitalFilterType:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set output digital filter type
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setOutputDigitalFilterType
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown (possibly the output type or identifier)
+    responses:
+      "200":
+        description: Successful response
+/getOutputVoltage:
+  get:
+    tags:
+      - Audio output control
+    summary: Get output voltage
+    description: |-
+      ...
+
+      Returns an integer
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getOutputVoltage
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: integer
+              description: Current output voltage
+              example: 2
+/setOutputVoltage:{n}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set output voltage
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setOutputVoltage
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: The desired output voltage
+    responses:
+      "200":
+        description: Successful response
+/getPlayModeGainConfig:
+  get:
+    tags:
+      - Audio output control
+    summary: Get play mode gain configuration
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getPlayModeGainConfig
+    responses:
+      "200":
+        description: Successful response
+/setPlayModeGainConfig:{str}:
+  get:
+    tags:
+      - Audio output control
+    summary: Set play mode gain configuration
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setPlayModeGainConfig
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response

@@ -1,0 +1,767 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Network
+# --------------------------------------------------------------------
+
+/getStaticIpInfo:
+  get:
+    tags:
+      - Network
+    summary: Get the static IP information
+    description: |-
+      Makes a call to https://10.10.10.254/httpapi.asp?command=getStaticIpInfo
+
+      If the WiiM device is configured to use DHCP, the above string values will be empty (see the ethernet related keys).
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getStaticIpInfo
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/StaticIpInfo
+/getStaticIP:
+  get:
+    tags:
+      - Network
+    deprecated: true
+    summary: Query networking status
+    description: Query current networking status
+    externalDocs:
+      description: Arylic Developers
+      url: https://developer.arylic.com/httpapi/#http-api
+    operationId: getStaticIP
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: string
+    parameters: []
+/wlanGetConnectState:
+  get:
+    tags:
+      - Network
+    summary: Get the connection status
+    description: |-
+      Makes a call to
+      https://10.10.10.254/httpapi.asp?command=wlanGetConnectState
+
+
+      Note the return result is not in json.
+
+
+      Return string:
+
+      Return string Description
+
+      PROCESS In progress
+
+      PAIRFAIL Wrong password
+
+      FAIL Connect fail
+
+      OK connected
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    operationId: wlanGetConnectState
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: string
+            examples:
+              PROCESS:
+                summary: In progress
+                value: PROCESS
+              PAIRFAIL:
+                summary: Wrong password
+                value: PAIRFAIL
+              FAIL:
+                summary: Connect fail
+                value: FAIL
+              OK:
+                summary: Connected
+                value: OK
+    parameters: []
+/setWlanStaticIp:{IpAddress}:{GatewayIp}:{DnsServerIp}:
+  get:
+    tags:
+      - Network
+    summary: Set static WLAN network config
+    description: |-
+      Example: https://10.10.10.254/httpapi.asp?command=setWlanStaticIp:ipAddr=192.168.1.100/24:gateWay=192.168.1.1:dnsServer=8.8.8.8
+
+      Keyword args:
+      - ipAddr: Static IP address to set + netmask
+      - gateWay: Gateway
+      - dnsServer: The DNS Server (default: 8.8.8.8)
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: setWlanStaticIp
+    parameters:
+      - name: IpAddress
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Static IP address to set + netmask
+        example: 192.168.0.123/24
+      - name: GatewayIp
+        in: path
+        required: true
+        schema:
+          type: string
+        example: 192.168.0.1
+        description: Gateway IP address
+      - name: DnsServerIp
+        in: path
+        required: true
+        schema:
+          type: string
+        description: "The DNS Server (default: 8.8.8.8)"
+        example: 8.8.8.8
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+/setEthStaticIp:{IpAddress}:{GatewayIp}:{DnsServerIp}:
+  get:
+    tags:
+      - Network
+    summary: Set static Ethernet network config
+    description: |-
+      Example: https://10.10.10.254/httpapi.asp?command=setEthStaticIp:ipAddr=192.168.1.100/24:gateWay=192.168.1.1:dnsServer=8.8.8.8
+
+      Keyword args:
+      - ipAddr: Static IP address to set + netmask
+      - gateWay: Gateway
+      - dnsServer: The DNS Server (default: 8.8.8.8)
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: setEthStaticIp
+    parameters:
+      - name: IpAddress
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Static IP address to set + netmask
+        example: 192.168.0.123/24
+      - name: GatewayIp
+        in: path
+        required: true
+        schema:
+          type: string
+        example: 192.168.0.1
+        description: Gateway IP address
+      - name: DnsServerIp
+        in: path
+        required: true
+        schema:
+          type: string
+        description: "The DNS Server (default: 8.8.8.8)"
+        example: 8.8.8.8
+    responses:
+      "200":
+        $ref: ../openapi.yaml#/components/responses/StringOK
+/setSSID:{value}:
+  get:
+    tags:
+      - Network
+    summary: Change the SSID name of the device
+    description: |-
+      Example: http://10.10.10.254/httpapi.asp?command=setSSID:value
+
+      Sets a new network name (SSID) of the device in hexadecimal format
+    externalDocs:
+      description: LinkPlayAPI by n4archive
+      url: https://github.com/n4archive/LinkPlayAPI/blob/master/api.md
+    operationId: setSSID
+    parameters:
+      - name: value
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The new SSID name to set for the device, in hexadecimal format.
+    responses:
+      "200":
+        description: Successful response
+/setNetwork:{n}:{password}:
+  get:
+    tags:
+      - Network
+    summary: Setting the password WIFI
+    description: |-
+      Example: http://10.10.10.254/httpapi.asp?command=setNetwork:1:password
+
+      Setting a new password using letters and / or numbers and crossing of setnetwork setting: 1 (Securing WIFI network (WPAPSK) in contrast, setnetwork: 0 (OPEN) makes the network open WIFI.
+
+      No response The system restarts after the validation of the new password.
+    externalDocs:
+      description: LinkPlayAPI by n4archive
+      url: https://github.com/n4archive/LinkPlayAPI/blob/master/api.md
+    operationId: setNetwork
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+          enum:
+            - 0
+            - 1
+        description: Network security type, where 1 secures the WIFI network with WPAPSK and 0 makes the network open.
+      - name: password
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The new password to set for the WIFI network, using letters and/or numbers.
+    responses:
+      "200":
+        description: Successful response
+/getNetworkPreferDNS:
+  get:
+    tags:
+      - Network
+    summary: Get the preferred DNS server
+    description: ...
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getNetworkPreferDNS
+    responses:
+      "200":
+        description: Successful response
+/getWlanBandConfig:
+  get:
+    tags:
+      - Network
+    summary: Get the WLAN band configuration
+    description: ...
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getWlanBandConfig
+    responses:
+      "200":
+        description: Successful response
+/getWlanRoamConfig:
+  get:
+    tags:
+      - Network
+    summary: Get the WLAN roaming configuration
+    description: ...
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getWlanRoamConfig
+    responses:
+      "200":
+        description: Successful response
+/getIPV6Enable:
+  get:
+    tags:
+      - Network
+    summary: Get IPV6 enable status
+    description: ...
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getIPV6Enable
+    responses:
+      "200":
+        description: Successful response
+/setPowerWifiDown:
+  get:
+    tags:
+      - Network
+    summary: Stop WIFI signal
+    description: |-
+      Example: http://10.10.10.254/httpapi.asp?command=setPowerWifiDown
+
+      Turns off the wifi
+    externalDocs:
+      description: LinkPlayAPI by n4archive
+      url: https://github.com/n4archive/LinkPlayAPI/blob/master/api.md
+    operationId: setPowerWifiDown
+    responses:
+      "200":
+        description: Successful response
+/wlanConnectHideAp:{str}:
+  get:
+    tags:
+      - Network
+    summary: WLAN connect to hidden AP
+    description: ...
+    operationId: wlanConnectHideAp
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/wlanConnectHideApEx:{str1}:{str2}:{str3}:
+  get:
+    tags:
+      - Network
+    summary: WLAN connect to hidden AP with extra parameters
+    description: ...
+    operationId: wlanConnectHideApEx
+    parameters:
+      - name: str1
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+      - name: str2
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+      - name: str3
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getNetwork:
+  get:
+    tags:
+      - Network
+    summary: Get the network configuration
+    description: ...
+    operationId: getNetwork
+    responses:
+      "200":
+        description: Successful response
+/wlanGetApListEx:
+  get:
+    tags:
+      - Network
+    summary: Get WLAN AP list
+    description: |-
+      ...
+
+      Returns: {"res":"0"}
+    operationId: wlanGetApListEx
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: object
+              properties:
+                res:
+                  type: string
+            examples:
+              example1:
+                summary: Example response
+                value:
+                  res: "0"
+/setHideSSID:{str}:
+  get:
+    tags:
+      - Network
+    summary: Set hide SSID
+    description: ...
+    operationId: setHideSSID
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setNetworkExAES:{n}:{password}:
+  get:
+    tags:
+      - Network
+    summary: Set network with AES encryption
+    description: ...
+    operationId: setNetworkExAES
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+          enum:
+            - 0
+            - 1
+        description: Unknown
+      - name: password
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setWlanBandConfig:{str}:
+  get:
+    tags:
+      - Network
+    summary: Set WLAN band configuration
+    description: ...
+    operationId: setWlanBandConfig
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setWlanConnectDisable:{str}:
+  get:
+    tags:
+      - Network
+    summary: Set WLAN connect disable
+    description: ...
+    operationId: setWlanConnectDisable
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setWlanRoamConfig:{str}:
+  get:
+    tags:
+      - Network
+    summary: Set WLAN roam configuration
+    description: ...
+    operationId: setWlanRoamConfig
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setNetworkPreferDNS:{str}:
+  get:
+    tags:
+      - Network
+    summary: Set network preferred DNS
+    description: ...
+    operationId: setNetworkPreferDNS
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/wlanGetApFullList:
+  get:
+    tags:
+      - Network
+    summary: Get WLAN AP list
+    description: ...
+    operationId: wlanGetApFullList
+    responses:
+      "200":
+        description: Successful response
+/wlanSwitchConnectedAp:ssid={ssid}:bssid={bssid}:
+  get:
+    tags:
+      - Network
+    summary: Wlan switch connected AP
+    description: ...
+    operationId: wlanSwitchConnectedAp
+    parameters:
+      - name: ssid
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+      - name: bssid
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setIPV6Enable:{str}:
+  get:
+    tags:
+      - Network
+    summary: Set IPv6 enable
+    description: ...
+    operationId: setIPV6Enable
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getWlanConnectDisableStatus:
+  get:
+    tags:
+      - Network
+    summary: Get WLAN connect disable status
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getWlanConnectDisableStatus
+    responses:
+      "200":
+        description: Successful response
+/getNetworkHealth:
+  get:
+    tags:
+      - Network
+    summary: Get network health status
+    description: |-
+      ...
+
+      Returns: {"wlanDhcpTime":0, "ethDhcpTime":1, "wlanIpChanged":0, "wlanRoamingOn":0, "wlanBand":0, "wlanHistoryNum":0, "disconnectedCount":1, "lastDisconnectedTime":1, "ethDisconnectedCount":0, "lastDisconnectedMsg":"",  "ethNotReady":0, "pingCheckFailedCount":0, "wlanConnectTime":0, "wlanAbnormalRebootTimes":0, "wlanIsStaticIp":0, "ethIsStaticIp":0}
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getNetworkHealth
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: object
+              properties:
+                wlanDhcpTime:
+                  type: integer
+                ethDhcpTime:
+                  type: integer
+                wlanIpChanged:
+                  type: integer
+                wlanRoamingOn:
+                  type: integer
+                wlanBand:
+                  type: integer
+                wlanHistoryNum:
+                  type: integer
+                disconnectedCount:
+                  type: integer
+                lastDisconnectedTime:
+                  type: integer
+                ethDisconnectedCount:
+                  type: integer
+                lastDisconnectedMsg:
+                  type: string
+                ethNotReady:
+                  type: integer
+                pingCheckFailedCount:
+                  type: integer
+                wlanConnectTime:
+                  type: integer
+                wlanAbnormalRebootTimes:
+                  type: integer
+                wlanIsStaticIp:
+                  type: integer
+                ethIsStaticIp:
+                  type: integer
+/wpscannel:
+  get:
+    tags:
+      - Network
+    summary: WPS Channel
+    description: "Example: http://10.10.10.254/httpapi.asp?command=wpscannel"
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: wpscannel
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: string
+            examples:
+              example1:
+                summary: Example response
+                value: OK
+/wpsclientmode:
+  get:
+    tags:
+      - Network
+    summary: WPS Client Mode
+    description: "Example: http://10.10.10.254/httpapi.asp?command=wpsclientmode"
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: wpsclientmode
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: string
+            examples:
+              example1:
+                summary: Example response
+                value: OK
+/wpsservermode:
+  get:
+    tags:
+      - Network
+    summary: WPS Server Mode
+    description: "Example: http://10.10.10.254/httpapi.asp?command=wpsservermode"
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: wpsservermode
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              type: string
+            examples:
+              example1:
+                summary: Example response
+                value: OK
+/EasyLinkResponseStop:
+  get:
+    tags:
+      - Network
+    summary: EasyLink response stop
+    description: ...
+    operationId: easyLinkResponseStop
+    responses:
+      "200":
+        description: Successful response
+/setHandshakeCode:{str}:
+  get:
+    tags:
+      - Network
+    summary: Set handshake code
+    description: ...
+    operationId: setHandshakeCode
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setHexGroupName:{str}:
+  get:
+    tags:
+      - Network
+    summary: Set hex group name
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setHexGroupName
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/GetCurrentWirelessConnect:
+  get:
+    deprecated: true
+    tags:
+      - Network
+    summary: Get current wireless connection information
+    description: Makes a call to https://10.10.10.254/httpapi?command=GetCurrentWirelessConnect
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getCurrentWirelessConnect
+    responses:
+      "200":
+        description: Successful response
+/getSetupRouterInfo:
+  get:
+    deprecated: true
+    tags:
+      - Network
+    summary: Get setup router information
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getSetupRouterInfo
+    responses:
+      "200":
+        description: Successful response
+/setSetupRouterInfo:{str}:
+  get:
+    tags:
+      - Network
+    summary: Set setup router information
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setSetupRouterInfo
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response

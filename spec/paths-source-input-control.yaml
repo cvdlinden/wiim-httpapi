@@ -1,0 +1,438 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Source input control
+# --------------------------------------------------------------------
+
+/setPlayerCmd:switchmode:{mode}:
+  get:
+    summary: Switch the source input
+    description: |
+      http://10.10.10.254/httpapi.asp?command=setPlayerCmd:switchmode:%s
+
+      the mode can be the text as below:
+      - line-in (it refers to aux-in too)
+      - bluetooth
+      - optical
+      - udisk
+      - wifi
+      - HDMI
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters:
+      - name: mode
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+            - line-in
+            - bluetooth
+            - optical
+            - udisk
+            - wifi
+            - HDMI
+    operationId: setPlayerCmdSwitchMode
+    responses:
+      "200":
+        description: Default response
+        content:
+          text/html:
+            schema: {}
+    tags:
+      - Source input control
+/getAuxVoltageSupportList:
+  get:
+    tags:
+      - Source input control
+    summary: Get auxiliary voltage support list
+    description: ...
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getAuxVoltageSupportList
+    responses:
+      "200":
+        description: Successful response
+/getSpdifAutoSenseEnable:
+  get:
+    tags:
+      - Source input control
+    summary: Get SPDIF auto-sense enable status
+    description: ...
+    operationId: getSpdifAutoSenseEnable
+    responses:
+      "200":
+        description: Successful response
+/getSpdifInNoiseRemove:
+  get:
+    tags:
+      - Source input control
+    summary: Get SPDIF input noise removal status
+    description: ...
+    operationId: getSpdifInNoiseRemove
+    responses:
+      "200":
+        description: Successful response
+/PHONO_MODE_SWITCH_SET:{str}:
+  get:
+    tags:
+      - Source input control
+    summary: Phono mode switch set
+    description: ...
+    operationId: phonoModeSwitchSet
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getAuxAutoSenseEnable:
+  get:
+    tags:
+      - Source input control
+    summary: Get AUX auto-sense enable status
+    description: |-
+      ...
+
+      Returns: 0 or 1, where 0 means AUX auto-sense is disabled and 1 means AUX auto-sense is enabled
+    operationId: getAuxAutoSenseEnable
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: integer
+              enum:
+                - 0
+                - 1
+            example: "1"
+/setSpdifAutoSenseEnable:{n}:
+  get:
+    tags:
+      - Source input control
+    summary: Set SPDIF auto-sense enable
+    description: ...
+    operationId: setSpdifAutoSenseEnable
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setSpdifInNoiseRemove:{str}:
+  get:
+    tags:
+      - Source input control
+    summary: Set SPDIF input noise removal
+    description: ...
+    operationId: setSpdifInNoiseRemove
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getAutoSenseEnable:
+  get:
+    tags:
+      - Source input control
+    summary: Get auto-sense enable status
+    description: |-
+      ...
+
+      Returns: 0 or 1, where 0 means auto-sense is disabled and 1 means auto-sense is enabled
+    operationId: getAutoSenseEnable
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: integer
+              enum:
+                - 0
+                - 1
+            example: "1"
+/setAuxAutoSenseEnable:{n}:
+  get:
+    tags:
+      - Source input control
+    summary: Set AUX auto-sense enable
+    description: ...
+    operationId: setAuxAutoSenseEnable
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getLineInMaxCap:
+  get:
+    tags:
+      - Source input control
+    summary: Get LINE IN maximum capacity
+    description: |-
+      ...
+
+      Returns: 48000:16:0, which means a maximum sampling rate of 48000 Hz, a maximum bit depth of 16 bits, and a maximum channel count of 0 (unknown)
+    operationId: getLineInMaxCap
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: 48000:16:0
+/getAuxInMaxCap:
+  get:
+    tags:
+      - Source input control
+    summary: Get AUX input maximum capacity
+    description: |-
+      ...
+
+      Returns: 48000:16:0, which means a maximum sampling rate of 48000 Hz, a maximum bit depth of 16 bits, and a maximum channel count of 0 (unknown)
+    operationId: getAuxInMaxCap
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: 48000:16:0
+/getHDMIAutoSenseEnable:
+  get:
+    tags:
+      - Source input control
+    summary: Get HDMI auto-sense enable
+    description: |-
+      ...
+
+      Returns: 0 or 1, where 0 means HDMI auto-sense is disabled and 1 means HDMI auto-sense is enabled
+    operationId: getHDMIAutoSenseEnable
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: integer
+              enum:
+                - 0
+                - 1
+            example: "1"
+/setAutoSenseEnable:{str}:
+  get:
+    tags:
+      - Source input control
+    summary: Set auto-sense enable
+    description: ...
+    operationId: setAutoSenseEnable
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/PHONO_MODE_SWITCH_GET:
+  get:
+    tags:
+      - Source input control
+    summary: Get phono mode switch state
+    description: ...
+    operationId: phonoModeSwitchGet
+    responses:
+      "200":
+        description: Successful response
+/setHDMIAutoSenseEnable:{n}:
+  get:
+    tags:
+      - Source input control
+    summary: Set HDMI auto-sense enable
+    description: ...
+    operationId: setHDMIAutoSenseEnable
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setLineInMaxCap:{str}:
+  get:
+    tags:
+      - Source input control
+    summary: Set line input max capacity
+    description: ...
+    operationId: setLineInMaxCap
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setAuxInMaxCap:{str}:
+  get:
+    tags:
+      - Source input control
+    summary: Set auxiliary input max capacity
+    description: ...
+    operationId: setAuxInMaxCap
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/getAudioInputCapbility:
+  get:
+    tags:
+      - Source input control
+    summary: Get audio input capability
+    description: |-
+      ...
+
+      Returns: { "ver": "1.0", "audioInput": [ { "mode": "wifi" }, { "mode": "line-in" }, { "mode": "bluetooth" }, { "mode": "optical" }, { "mode": "HDMI" } ] }
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getAudioInputCapability
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ver:
+                  type: string
+                  description: Audio input capability version
+                  example: "1.0"
+                audioInput:
+                  type: array
+                  description: List of supported audio input modes
+                  items:
+                    type: object
+                    properties:
+                      mode:
+                        type: string
+                        description: Audio input mode
+                        example: wifi
+/getDigitalInputAudioTypeSupport:
+  get:
+    tags:
+      - Source input control
+    summary: Get supported digital input audio types
+    description: |-
+      ...
+
+      Returns: 0x1
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getDigitalInputAudioTypeSupport
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: string
+              description: Supported digital input audio types (bitmask)
+              example: "0x1"
+/getInputModeSupportList:
+  get:
+    tags:
+      - Source input control
+    summary: Get list of supported input modes
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getInputModeSupportList
+    responses:
+      "200":
+        description: Successful response
+/getModeRename:
+  get:
+    tags:
+      - Source input control
+    summary: Get input mode rename information
+    description: |-
+      ...
+
+      Returns: {"Line-In" : "", "SPDIF-In" : "PC"}
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getModeRename
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties:
+                type: string
+              description: Mapping of input modes to their renamed values
+              example:
+                Line-In: ""
+                SPDIF-In: PC
+/setModeRename:{str}:
+  get:
+    tags:
+      - Source input control
+    summary: Set input mode rename information
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setModeRename
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response

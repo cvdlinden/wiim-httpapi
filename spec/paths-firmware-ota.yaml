@@ -1,0 +1,419 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Firmware & OTA
+# --------------------------------------------------------------------
+
+/getMvRemoteSilenceUpdateTime:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Get the MV remote silence update time
+    description: |-
+      ...
+
+      Returns: {"start":"0:1", "end":"23:59"}
+    externalDocs:
+      description: WiiM Extended HTTP API by DanBrezeanu
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api
+    operationId: getMvRemoteSilenceUpdateTime
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                start:
+                  type: string
+                  description: The start time of the MV remote silence period in "HH:mm" format
+                end:
+                  type: string
+                  description: The end time of the MV remote silence period in "HH:mm" format
+            example:
+              start: 0:1
+              end: 23:59
+/getMvRemoteUpdateStartCheck:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Search for firmware updates available (check for updates)
+    description: |-
+      Example: http://10.10.10.254/httpapi.asp?command=getMvRemoteUpdateStartCheck
+
+      Search for the firmware updates available
+
+      Returns: OK
+    externalDocs:
+      description: LinkPlayAPI by n4archive
+      url: https://github.com/n4archive/LinkPlayAPI/blob/master/api.md
+    operationId: getMvRemoteUpdateStartCheck
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: OK
+/getMvRemoteUpdateStart:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Start firmware update
+    description: |-
+      Example: http://10.10.10.254/httpapi.asp?command=getMvRemoteUpdateStart
+
+      After calling the interface, if a new version is available, the device starts to download updates. At the end of the download, the update process starts.
+
+      WARNING: DO NOT POWER OFF DURING THIS PROCESS!!
+
+      Returns: OK
+    externalDocs:
+      description: LinkPlayAPI by n4archive
+      url: https://github.com/n4archive/LinkPlayAPI/blob/master/api.md
+    operationId: getMvRemoteUpdateStart
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: OK
+/getMvRemoteUpdateStatus:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Status of the update process
+    description: |-
+      Example: http://10.10.10.254/httpapi.asp?command=getMvRemoteUpdateStatus
+
+      Get the download progress.
+
+      Value	Meaning
+      - 10	Under review
+      - 20  OK
+      - 21	The verification of the downloaded update file failed
+      - 22	Downloading the update file failed
+      - 23	The verification of the downloaded update file failed
+      - 25	Start downloading
+      - 27	Download complete
+      - 30	Downloading and verification completed
+    externalDocs:
+      description: LinkPlayAPI by n4archive
+      url: https://github.com/n4archive/LinkPlayAPI/blob/master/api.md
+    operationId: getMvRemoteUpdateStatus
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/plain:
+            schema:
+              type: string
+              enum:
+                - "10"
+                - "20"
+                - "21"
+                - "22"
+                - "23"
+                - "25"
+                - "27"
+                - "30"
+            example: "20"
+/getMvRomBurnPrecent:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Status of the update process
+    description: |-
+      Example: http://10.10.10.254/httpapi.asp?command=getMvRomBurnPrecent
+
+      Status of updating
+
+      Returns: { "status" : "0", "progress" : "50"}
+
+      | Fields	 | Meaning |
+      | ---------|---------|
+      | status	 | State   |
+      | progress | Progress between 0 to 100% |
+    externalDocs:
+      description: LinkPlayAPI by n4archive
+      url: https://github.com/n4archive/LinkPlayAPI/blob/master/api.md
+    operationId: getMvRomBurnPrecent
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  description: The current state of the update process, where "0" typically indicates that the update is in progress and "1" indicates that the update is complete.
+                progress:
+                  type: string
+                  description: The progress of the update process as a percentage, ranging from "0" to "100".
+            example:
+              status: "0"
+              progress: "50"
+/NotifyUpgradeType:firmware:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Notify upgrade type firmware
+    description: ...
+    operationId: notifyUpgradeTypeFirmware
+    responses:
+      "200":
+        description: Successful response
+/GetUpdateServer:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Get update server
+    description: ...
+    operationId: getUpdateServer
+    responses:
+      "200":
+        description: Successful response
+/getMvRomDownloadStatus:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Get MV ROM download status
+    description: |-
+      ...
+
+      Returns: {"status":"0","count":"0","dcount":"0","wcount":"0","tsize":"0","dsize":"0","wsize":"0","csize":"0", "cdsize":"0", "cwsize":"0", "progress":"0","name":"","ver":"0","new_ver":"0"}
+    operationId: getMvRomDownloadStatus
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  description: The current status of the MV ROM download process, where "0" typically indicates that the download is in progress and "1" indicates that the download is complete.
+                count:
+                  type: string
+                  description: The total number of items to be downloaded
+                dcount:
+                  type: string
+                  description: The number of items that have been downloaded so far
+                wcount:
+                  type: string
+                  description: The number of items that are currently being downloaded
+                tsize:
+                  type: string
+                  description: The total size of the items to be downloaded, in bytes
+                dsize:
+                  type: string
+                  description: The size of the items that have been downloaded so far, in bytes
+                wsize:
+                  type: string
+                  description: The size of the items that are currently being downloaded, in bytes
+                csize:
+                  type: string
+                  description: The size of the items that have been downloaded and verified, in bytes
+                cdsize:
+                  type: string
+                  description: The size of the items that have been downloaded but not yet verified, in bytes
+                cwsize:
+                  type: string
+                  description: The size of the items that are currently being downloaded but not yet verified, in bytes
+                progress:
+                  type: string
+                  description: The overall progress of the MV ROM download process as a percentage, ranging from "0" to "100"
+                name:
+                  type: string
+                  description: The name of the item currently being downloaded or processed
+                ver:
+                  type: string
+                  description: The current version of the firmware or software being updated
+                new_ver:
+                  type: string
+                  description: The new version of the firmware or software being updated to after the download is complete and successful verification is done.
+            example:
+              status: "0"
+              count: "0"
+              dcount: "0"
+              wcount: "0"
+              tsize: "0"
+              dsize: "0"
+              wsize: "0"
+              csize: "0"
+              cdsize: "0"
+              cwsize: "0"
+              progress: "0"
+              name: ""
+              ver: "0"
+              new_ver: "0"
+/getMvRomDownloadV2Status:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Get MV ROM download status V2
+    description: |-
+      ...
+
+      Returns: {"status":"0","progress":"0","name":"","ver":"0","new_ver":"0"}
+    operationId: getMvRomDownloadV2Status
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  description: The current status of the MV ROM download process, where "0" typically indicates that the download is in progress and "1" indicates that the download is complete.
+                progress:
+                  type: string
+                  description: The overall progress of the MV ROM download process as a percentage, ranging from "0" to "100"
+                name:
+                  type: string
+                  description: The name of the item currently being downloaded or processed
+                ver:
+                  type: string
+                  description: The current version of the firmware or software being updated
+                new_ver:
+                  type: string
+                  description: The new version of the firmware or software being updated to after the download is complete and successful verification is done.
+            example:
+              status: "0"
+              progress: "0"
+              name: ""
+              ver: "0"
+              new_ver: "0"
+/setMvRemoteSilenceOTATime:{str}:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Set MV remote silence OTA time
+    description: ...
+    operationId: setMvRemoteSilenceOTATime
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/setMvRemoteSilenceUpdateTime:{str}:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Set MV remote silence update time
+    description: ...
+    operationId: setMvRemoteSilenceUpdateTime
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/SetUpdateServer:{str}:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Set update server
+    description: ...
+    operationId: setUpdateServer
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/StartCheck:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Start check
+    description: ...
+    operationId: startCheck
+    responses:
+      "200":
+        description: Successful response
+/getMvRemoteUpdateDeviceOtaInfo:
+  get:
+    tags:
+      - Firmware & OTA
+    summary: Get MV remote update device OTA information
+    description: |-
+      ...
+
+      Returns: {"language":"en_us","projectId":"0fb639765679eb9a7cf7d68761e2d71b6a2d62ea47cc049db3c7df61d6816fc9","fwVersion":"Linkplay.5.0.739659","version":"1.0","macAddr":"E8:2D:29:7C:45:40","serialNumber":"","deviceUid":"FA98F353DDFE707499E52529","imgList":[{"imgName":"hdmi","imgVersion":"71"},{"imgName":"moduleMulti","imgVersion":"Linkplay.5.0.739659"},{"imgName":"gc4a_zip","imgVersion":"Linkplay.5.0.739659"}]}
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getMvRemoteUpdateDeviceOtaInfo
+    responses:
+      "200":
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                language:
+                  type: string
+                  description: Device language
+                  example: en_us
+                projectId:
+                  type: string
+                  description: Project identifier
+                  example: 0fb639765679eb9a7cf7d68761e2d71b6a2d62ea47cc049db3c7df61d6816fc9
+                fwVersion:
+                  type: string
+                  description: Firmware version
+                  example: Linkplay.5.0.739659
+                version:
+                  type: string
+                  description: Version
+                  example: "1.0"
+                macAddr:
+                  type: string
+                  description: MAC address
+                  example: E8:2D:29:7C:45:40
+                serialNumber:
+                  type: string
+                  description: Serial number
+                  example: ""
+                deviceUid:
+                  type: string
+                  description: Device UID
+                  example: FA98F353DDFE707499E52529
+                imgList:
+                  type: array
+                  description: List of images
+                  items:
+                    type: object
+                    properties:
+                      imgName:
+                        type: string
+                        description: Image name
+                        example: hdmi
+                      imgVersion:
+                        type: string
+                        description: Image version
+                        example: "71"

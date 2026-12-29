@@ -1,0 +1,26 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Track metadata
+# --------------------------------------------------------------------
+
+/getMetaInfo:
+  get:
+    summary: Get Current Track Metadata
+    description: |-
+      Gets the current track metadata from the device. 
+      This includes information such as the track title, artist, album, and other relevant details.
+    externalDocs:
+      description: HTTP API for WiiM PRODUCTS Version 1.2
+      url: https://www.wiimhome.com/pdf/HTTP%20API%20for%20WiiM%20Products.pdf
+    parameters: []
+    responses:
+      "200":
+        description: Successful response
+        content:
+          text/html:
+            schema:
+              $ref: ../openapi.yaml#/components/schemas/TrackMetadata
+    tags:
+      - Track metadata
+    operationId: getMetaInfo

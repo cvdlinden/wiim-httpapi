@@ -8,6 +8,7 @@ on:
     paths:
       - 'docs/**'
       - 'scripts/**'
+      - 'spec/**'
       - 'README.md'
       - 'openapi.yaml'
       - 'openapi.json'

@@ -1,0 +1,124 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - TuneIn
+# --------------------------------------------------------------------
+
+/setTuneinFavoriteState:songId={songId}:statu={status}:
+  get:
+    tags:
+      - TuneIn
+    summary: Set TuneIn favorite state for a song
+    description: |-
+      ...
+
+      songId: The ID of the song
+      status: 0 for not favorite, 1 for favorite
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setTuneinFavoriteState
+    parameters:
+      - name: songId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the song
+      - name: status
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: 0 for not favorite, 1 for favorite
+    responses:
+      "200":
+        description: Successful response
+/setTuneinLocation:latitude={latitude}:longitude={longitude}:serial={serial}:
+  get:
+    tags:
+      - TuneIn
+    summary: Set TuneIn location information
+    description: |-
+      ...
+
+      latitude: Latitude of the location
+      longitude: Longitude of the location
+      serial: Device serial number
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setTuneinLocation
+    parameters:
+      - name: latitude
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Latitude of the location
+      - name: longitude
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Longitude of the location
+      - name: serial
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Device serial number
+    responses:
+      "200":
+        description: Successful response
+/setTuneinToken:username={username}:token={token}:refreshToken={refreshToken}:expires_in={expires_in}:userid={userid}:
+  get:
+    tags:
+      - TuneIn
+    summary: Set TuneIn authentication token information
+    description: |-
+      ...
+
+      username: TuneIn account username
+      token: Authentication token
+      refreshToken: Token used to refresh the authentication token
+      expires_in: Time in seconds until the token expires
+      userid: TuneIn user ID
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setTuneinToken
+    parameters:
+      - name: username
+        in: path
+        required: true
+        schema:
+          type: string
+        description: TuneIn account username
+      - name: token
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Authentication token
+      - name: refreshToken
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Token used to refresh the authentication token
+      - name: expires_in
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Time in seconds until the token expires
+      - name: userid
+        in: path
+        required: true
+        schema:
+          type: string
+        description: TuneIn user ID
+    responses:
+      "200":
+        description: Successful response

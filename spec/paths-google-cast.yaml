@@ -1,0 +1,46 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Google Cast
+# --------------------------------------------------------------------
+
+/Cast:Disable:
+  get:
+    tags:
+      - Google Cast
+    summary: Disable Cast
+    description: ...
+    operationId: castDisable
+    responses:
+      "200":
+        description: Successful response
+/Cast:DisableUsageReport:
+  get:
+    tags:
+      - Google Cast
+    summary: Disable usage report for Cast
+    description: ...
+    operationId: castDisableUsageReport
+    responses:
+      "200":
+        description: Successful response
+/Cast:EnableCast:
+  get:
+    tags:
+      - Google Cast
+    summary: Enable Cast
+    description: ...
+    operationId: enableCast
+    responses:
+      "200":
+        description: Successful response
+/Cast:EnableUsageReport:
+  get:
+    tags:
+      - Google Cast
+    summary: Enable usage report for Cast
+    description: ...
+    operationId: enableCastUsageReport
+    responses:
+      "200":
+        description: Successful response

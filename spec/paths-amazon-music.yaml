@@ -1,0 +1,173 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Amazon Music
+# --------------------------------------------------------------------
+
+/setAmazonAccessToken:{str}:{str2}:
+  get:
+    tags:
+      - Amazon Music
+    summary: Set Amazon access token
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=setAmazonAccessToken:{str}:{str2}
+    operationId: setAmazonAccessToken
+    parameters:
+      - name: str
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+      - name: str2
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/EnableAmazonAtmos:{n}:
+  get:
+    tags:
+      - Amazon Music
+    summary: Enable Amazon Atmos
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=EnableAmazonAtmos:%d
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: enableAmazonAtmos
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: 1 to enable, 0 to disable Amazon Atmos
+    responses:
+      "200":
+        description: Successful response
+/EnableAmazonHD:{n}:
+  get:
+    tags:
+      - Amazon Music
+    summary: Enable Amazon HD
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=EnableAmazonHD:%d
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: enableAmazonHD
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: 1 to enable, 0 to disable Amazon HD
+    responses:
+      "200":
+        description: Successful response
+/GetAmazonHD:
+  get:
+    tags:
+      - Amazon Music
+    summary: Get Amazon HD status
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=GetAmazonHD
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getAmazonHD
+    responses:
+      "200":
+        description: Successful response
+/getAmazonConfig:
+  get:
+    tags:
+      - Amazon Music
+    summary: Get Amazon Music configuration
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=getAmazonConfig
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: getAmazonConfig
+    responses:
+      "200":
+        description: Successful response
+/setAmazonMusicParams:code={str1}:redirect_uri={str2}:client_id={str3}:code_verifier={str4}:
+  get:
+    tags:
+      - Amazon Music
+    summary: Set Amazon Music parameters
+    description: |-
+      Makes a call to https://10.10.10.254/httpapi.asp?command=setAmazonMusicParams:code=%@:redirect_uri=%@:client_id=%@:code_verifier=%@
+      Note: The parameters in the command should be replaced with actual values when making the request.
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setAmazonMusicParams
+    parameters:
+      - name: str1
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The code parameter for Amazon Music
+      - name: str2
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The redirect URI for Amazon Music
+      - name: str3
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The client ID for Amazon Music
+      - name: str4
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The code verifier for Amazon Music
+    responses:
+      "200":
+        description: Successful response
+/setPrimeToken:username={str1}:token={str2}:refreshToken={str3}:expires_in={n}:
+  get:
+    tags:
+      - Amazon Music
+    summary: Set Amazon Prime token
+    description: Makes a call to https://10.10.10.254/httpapi.asp?command=setPrimeToken:username=%@:token=%@:refreshToken=%@:expires_in=%ld
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: setPrimeToken
+    parameters:
+      - name: str1
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The username for Amazon Prime
+      - name: str2
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The access token for Amazon Prime
+      - name: str3
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The refresh token for Amazon Prime
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: The expiration time in seconds for the access token
+    responses:
+      "200":
+        description: Successful response

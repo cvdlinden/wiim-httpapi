@@ -1,0 +1,72 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Squeezelite
+# --------------------------------------------------------------------
+
+/Squeezelite:autoConnectEnable:{n}:
+  get:
+    tags:
+      - Squeezelite
+    summary: Squeezelite auto connect enable
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: squeezeliteAutoConnectEnable
+    parameters:
+      - name: n
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/Squeezelite:connectServer:{ip}:
+  get:
+    tags:
+      - Squeezelite
+    summary: Squeezelite connect server
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: squeezeliteConnectServer
+    parameters:
+      - name: ip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Unknown
+    responses:
+      "200":
+        description: Successful response
+/Squeezelite:discover:
+  get:
+    tags:
+      - Squeezelite
+    summary: Squeezelite discover
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: squeezeliteDiscover
+    responses:
+      "200":
+        description: Successful response
+/Squeezelite:getState:
+  get:
+    tags:
+      - Squeezelite
+    summary: Squeezelite get state
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: squeezeliteGetState
+    responses:
+      "200":
+        description: Successful response

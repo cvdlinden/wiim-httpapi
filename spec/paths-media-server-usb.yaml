@@ -1,0 +1,32 @@
+# ====================================================================
+# Openapi.yaml references this file and its endpoints in the paths section, using the $ref directive. 
+# This file contains all endpoints related to following tags.
+# tags: - Media server & USB
+# --------------------------------------------------------------------
+
+/mediaserver:scan:
+  get:
+    tags:
+      - Media server & USB
+    summary: Media server scan
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: mediaserverScan
+    responses:
+      "200":
+        description: Successful response
+/mediaserver:udiskumount:
+  get:
+    tags:
+      - Media server & USB
+    summary: Media server USB disk unmount
+    description: ...
+    externalDocs:
+      description: More (undocumented) API calls
+      url: https://github.com/DanBrezeanu/wiim-extended-http-api/issues/3
+    operationId: mediaserverUdiskumount
+    responses:
+      "200":
+        description: Successful response
