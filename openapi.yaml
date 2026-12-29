@@ -155,68 +155,330 @@ paths:
     $ref: ./spec/paths-playback-control.yaml#/~1getPlayerStatusEx
 
   # ====================================================================
-  # tags: - Network
+  # tags: - Alarm clock
   # --------------------------------------------------------------------
-  /getStaticIpInfo:
-    $ref: ./spec/paths-network.yaml#/~1getStaticIpInfo
-  /getStaticIP:
-    $ref: ./spec/paths-network.yaml#/~1getStaticIP
-  /wlanGetConnectState:
-    $ref: ./spec/paths-network.yaml#/~1wlanGetConnectState
-  /setWlanStaticIp:{IpAddress}:{GatewayIp}:{DnsServerIp}:
-    $ref: ./spec/paths-network.yaml#/~1setWlanStaticIp:%7BIpAddress%7D:%7BGatewayIp%7D:%7BDnsServerIp%7D
-  /setEthStaticIp:{IpAddress}:{GatewayIp}:{DnsServerIp}:
-    $ref: ./spec/paths-network.yaml#/~1setEthStaticIp:%7BIpAddress%7D:%7BGatewayIp%7D:%7BDnsServerIp%7D
-  /setSSID:{value}:
-    $ref: ./spec/paths-network.yaml#/~1setSSID:%7Bvalue%7D
-  /setNetwork:{n}:{password}:
-    $ref: ./spec/paths-network.yaml#/~1setNetwork:%7Bn%7D:%7Bpassword%7D
-  /getNetworkPreferDNS:
-    $ref: ./spec/paths-network.yaml#/~1getNetworkPreferDNS
-  /getWlanBandConfig:
-    $ref: ./spec/paths-network.yaml#/~1getWlanBandConfig
-  /getWlanRoamConfig:
-    $ref: ./spec/paths-network.yaml#/~1getWlanRoamConfig
-  /getIPV6Enable:
-    $ref: ./spec/paths-network.yaml#/~1getIPV6Enable
-  /setPowerWifiDown:
-    $ref: ./spec/paths-network.yaml#/~1setPowerWifiDown
-  /wlanConnectHideAp:{str}:
-    $ref: ./spec/paths-network.yaml#/~1wlanConnectHideAp:%7Bstr%7D
-  /wlanConnectHideApEx:{str1}:{str2}:{str3}:
-    $ref: ./spec/paths-network.yaml#/~1wlanConnectHideApEx:%7Bstr1%7D:%7Bstr2%7D:%7Bstr3%7D
-  /getNetwork:
-    $ref: ./spec/paths-network.yaml#/~1getNetwork
-  /wlanGetApListEx:
-    $ref: ./spec/paths-network.yaml#/~1wlanGetApListEx
-  /setHideSSID:{str}:
-    $ref: ./spec/paths-network.yaml#/~1setHideSSID:%7Bstr%7D
-  /setNetworkExAES:{n}:{password}:
-    $ref: ./spec/paths-network.yaml#/~1setNetworkExAES:%7Bn%7D:%7Bpassword%7D
-  /setWlanBandConfig:{str}:
-    $ref: ./spec/paths-network.yaml#/~1setWlanBandConfig:%7Bstr%7D
-  /setWlanConnectDisable:{str}:
-    $ref: ./spec/paths-network.yaml#/~1setWlanConnectDisable:%7Bstr%7D
-  /setWlanRoamConfig:{str}:
-    $ref: ./spec/paths-network.yaml#/~1setWlanRoamConfig:%7Bstr%7D
-  /setNetworkPreferDNS:{str}:
-    $ref: ./spec/paths-network.yaml#/~1setNetworkPreferDNS:%7Bstr%7D
-  /wlanGetApFullList:
-    $ref: ./spec/paths-network.yaml#/~1wlanGetApFullList
-  /wlanSwitchConnectedAp:ssid={ssid}:bssid={bssid}:
-    $ref: ./spec/paths-network.yaml#/~1wlanSwitchConnectedAp:ssid=%7Bssid%7D:bssid=%7Bbssid%7D
-  /setIPV6Enable:{str}:
-    $ref: ./spec/paths-network.yaml#/~1setIPV6Enable:%7Bstr%7D
-  /getWlanConnectDisableStatus:
-    $ref: ./spec/paths-network.yaml#/~1getWlanConnectDisableStatus
-  /getNetworkHealth:
-    $ref: ./spec/paths-network.yaml#/~1getNetworkHealth
-  /wpscannel:
-    $ref: ./spec/paths-network.yaml#/~1wpscannel
-  /wpsclientmode:
-    $ref: ./spec/paths-network.yaml#/~1wpsclientmode
-  /wpsservermode:
-    $ref: ./spec/paths-network.yaml#/~1wpsservermode
+  /timeSync:{YYYYMMDDHHMMSS}:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1timeSync:%7BYYYYMMDDHHMMSS%7D
+  /setAlarmClock:{n}:{trig}:{op}:{time}:{day}:{url}:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1setAlarmClock:%7Bn%7D:%7Btrig%7D:%7Bop%7D:%7Btime%7D:%7Bday%7D:%7Burl%7D
+  /getAlarmClock:{n}:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1getAlarmClock:%7Bn%7D
+  /alarmStop:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1alarmStop
+  /talksetPrompt:{n}:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetPrompt:%7Bn%7D
+  /talksetAlarmPreWake:{str}:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetAlarmPreWake:%7Bstr%7D
+  /talksetAlarmTone:{n}:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetAlarmTone:%7Bn%7D
+  /talksetAlarmTonePreview:{n}:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetAlarmTonePreview:%7Bn%7D
+  /talksetAlarmVolume:{n}:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetAlarmVolume:%7Bn%7D
+  /talksetAlarmcommon:prewake:{str}:vol:{n1}:tone:{n2}:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetAlarmcommon:prewake:%7Bstr%7D:vol:%7Bn1%7D:tone:%7Bn2%7D
+  /alertget:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1alertget
+  /createRoutine:{str}:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1createRoutine:%7Bstr%7D
+  /getAllRoutines:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1getAllRoutines
+  /getRoutineCapability:
+    $ref: ./spec/paths-alarm-clock.yaml#/~1getRoutineCapability
+
+  # ====================================================================
+  # tags: - Alexa
+  # --------------------------------------------------------------------
+  /alexaEnableBetaId:{n}:
+    $ref: ./spec/paths-alexa.yaml#/~1alexaEnableBetaId:%7Bn%7D
+  /getAlexaProfile:
+    $ref: ./spec/paths-alexa.yaml#/~1getAlexaProfile
+  /alexaLogOut:
+    $ref: ./spec/paths-alexa.yaml#/~1alexaLogOut
+  /getAlexaCountry:
+    $ref: ./spec/paths-alexa.yaml#/~1getAlexaCountry
+  /alexaLanguageListGet:
+    $ref: ./spec/paths-alexa.yaml#/~1alexaLanguageListGet
+  /alexaGetLanguage:
+    $ref: ./spec/paths-alexa.yaml#/~1alexaGetLanguage
+  /setAlexaCountry:{str}:
+    $ref: ./spec/paths-alexa.yaml#/~1setAlexaCountry:%7Bstr%7D
+  /alexaSetLanguage:{str}:
+    $ref: ./spec/paths-alexa.yaml#/~1alexaSetLanguage:%7Bstr%7D
+  /getAvsDevInfo:
+    $ref: ./spec/paths-alexa.yaml#/~1getAvsDevInfo
+  /getAvsMusicHDEnable:
+    $ref: ./spec/paths-alexa.yaml#/~1getAvsMusicHDEnable
+  /setAvsMusicHDEnable:{str}:
+    $ref: ./spec/paths-alexa.yaml#/~1setAvsMusicHDEnable:%7Bstr%7D
+
+  # ====================================================================
+  # tags: - Amazon Music
+  # --------------------------------------------------------------------
+  /setAmazonAccessToken:{str}:{str2}:
+    $ref: ./spec/paths-amazon-music.yaml#/~1setAmazonAccessToken:%7Bstr%7D:%7Bstr2%7D
+  /EnableAmazonAtmos:{n}:
+    $ref: ./spec/paths-amazon-music.yaml#/~1EnableAmazonAtmos:%7Bn%7D
+  /EnableAmazonHD:{n}:
+    $ref: ./spec/paths-amazon-music.yaml#/~1EnableAmazonHD:%7Bn%7D
+  /GetAmazonHD:
+    $ref: ./spec/paths-amazon-music.yaml#/~1GetAmazonHD
+  /getAmazonConfig:
+    $ref: ./spec/paths-amazon-music.yaml#/~1getAmazonConfig
+  /setAmazonMusicParams:code={str1}:redirect_uri={str2}:client_id={str3}:code_verifier={str4}:
+    $ref: ./spec/paths-amazon-music.yaml#/~1setAmazonMusicParams:code=%7Bstr1%7D:redirect_uri=%7Bstr2%7D:client_id=%7Bstr3%7D:code_verifier=%7Bstr4%7D
+  /setPrimeToken:username={str1}:token={str2}:refreshToken={str3}:expires_in={n}:
+    $ref: ./spec/paths-amazon-music.yaml#/~1setPrimeToken:username=%7Bstr1%7D:token=%7Bstr2%7D:refreshToken=%7Bstr3%7D:expires_in=%7Bn%7D
+
+  # ====================================================================
+  # tags: - Audio output control
+  # --------------------------------------------------------------------
+  /getNewAudioOutputHardwareMode:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getNewAudioOutputHardwareMode
+  /setAudioOutputHardwareMode:{n}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setAudioOutputHardwareMode:%7Bn%7D
+  /getSpdifOutSwitchDelayMs:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getSpdifOutSwitchDelayMs
+  /setSpdifOutSwitchDelayMs:{Delay}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setSpdifOutSwitchDelayMs:%7BDelay%7D
+  /getChannelBalance:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getChannelBalance
+  /setChannelBalance:{n}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setChannelBalance:%7Bn%7D
+  /GetFadeFeature:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1GetFadeFeature
+  /SetFadeFeature:{n}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1SetFadeFeature:%7Bn%7D
+  /get_remote_volume_step:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1get_remote_volume_step
+  /set_remote_volume_step:{n}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1set_remote_volume_step:%7Bn%7D
+  /getSpdifOutMaxCap:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getSpdifOutMaxCap
+  /getCoaxOutMaxCap:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getCoaxOutMaxCap
+  /getAudioOutputModeSupportList:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getAudioOutputModeSupportList
+  /getSoundCardModeSupportList:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getSoundCardModeSupportList
+  /getActiveSoundCardOutputMode:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getActiveSoundCardOutputMode
+  /SetSyncPlayExtraDelay:{n}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1SetSyncPlayExtraDelay:%7Bn%7D
+  /setMRMSubLPF:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setMRMSubLPF:%7Bstr%7D
+  /getSubLPF:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getSubLPF
+  /setPlayModeVolumeEnable:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setPlayModeVolumeEnable:%7Bstr%7D
+  /setPlayModeVolumeValue:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setPlayModeVolumeValue:%7Bstr%7D
+  /get_button_volume_step:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1get_button_volume_step
+  /set_button_volume_step:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1set_button_volume_step:%7Bstr%7D
+  /setSubLPF:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setSubLPF:%7Bstr%7D
+  /getMQAReceiverCap:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getMQAReceiverCap
+  /getSoftMute:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getSoftMute
+  /getUacOutMaxCap:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getUacOutMaxCap
+  /GetSyncPlayExtraDelay:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1GetSyncPlayExtraDelay
+  /getMRMSubLPF:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getMRMSubLPF:%7Bstr%7D
+  /getMainSubExtraDelay:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getMainSubExtraDelay
+  /getPlayModeVolumeEnable:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getPlayModeVolumeEnable
+  /setVolumeControl:{n}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setVolumeControl:%7Bn%7D
+  /getPlayModeVolumeValue:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getPlayModeVolumeValue
+  /setMQAReceiverCap:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setMQAReceiverCap:%7Bstr%7D
+  /setMaxVolume:{n}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setMaxVolume:%7Bn%7D
+  /setSoftMute:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setSoftMute:%7Bstr%7D
+  /setSpdifOutMaxCap:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setSpdifOutMaxCap:%7Bstr%7D
+  /setCoaxOutMaxCap:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setCoaxOutMaxCap:%7Bstr%7D
+  /setUacOutMaxCap:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setUacOutMaxCap:%7Bstr%7D
+  /GetAirplayExtraDelay:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1GetAirplayExtraDelay
+  /getAudioOutMax32bit:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getAudioOutMax32bit
+  /setAudioOutMax32bit:{n}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setAudioOutMax32bit:%7Bn%7D
+  /getAudioOutputVrms:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getAudioOutputVrms:%7Bstr%7D
+  /getAudioOutputVrmsSupportList:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getAudioOutputVrmsSupportList
+  /setAudioOutputVrms:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setAudioOutputVrms:%7Bstr%7D
+  /getDigitalFilterTypeSupportList:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getDigitalFilterTypeSupportList
+  /getDigitalFilterType:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getDigitalFilterType
+  /setDigitalFilterType:{n}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setDigitalFilterType:%7Bn%7D
+  /getOutputDigitalFilterType:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getOutputDigitalFilterType:%7Bstr%7D
+  /getOutputDigitalFilterTypeSupportList:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getOutputDigitalFilterTypeSupportList
+  /setOutputDigitalFilterType:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setOutputDigitalFilterType:%7Bstr%7D
+  /getOutputVoltage:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getOutputVoltage
+  /setOutputVoltage:{n}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setOutputVoltage:%7Bn%7D
+  /getPlayModeGainConfig:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1getPlayModeGainConfig
+  /setPlayModeGainConfig:{str}:
+    $ref: ./spec/paths-audio-output-control.yaml#/~1setPlayModeGainConfig:%7Bstr%7D
+
+  # ====================================================================
+  # tags: - Bluetooth
+  # --------------------------------------------------------------------
+  /startbtdiscovery:{n}:
+    $ref: ./spec/paths-bluetooth.yaml#/~1startbtdiscovery:%7Bn%7D
+  /getbtdiscoveryresult:
+    $ref: ./spec/paths-bluetooth.yaml#/~1getbtdiscoveryresult
+  /clearbtdiscoveryresult:
+    $ref: ./spec/paths-bluetooth.yaml#/~1clearbtdiscoveryresult
+  /getbthistory:
+    $ref: ./spec/paths-bluetooth.yaml#/~1getbthistory
+  /connectbta2dpsynk:{BT_MAC_ADDRESS}:
+    $ref: ./spec/paths-bluetooth.yaml#/~1connectbta2dpsynk:%7BBT_MAC_ADDRESS%7D
+  /disconnectbta2dpsynk:{BT_MAC_ADDRESS}:
+    $ref: ./spec/paths-bluetooth.yaml#/~1disconnectbta2dpsynk:%7BBT_MAC_ADDRESS%7D
+  /getbtpairstatus:
+    $ref: ./spec/paths-bluetooth.yaml#/~1getbtpairstatus
+  /connectbta2dpsource:{str}:
+    $ref: ./spec/paths-bluetooth.yaml#/~1connectbta2dpsource:%7Bstr%7D
+  /delbthistory:{str}:
+    $ref: ./spec/paths-bluetooth.yaml#/~1delbthistory:%7Bstr%7D
+  /btdisconnectall:
+    $ref: ./spec/paths-bluetooth.yaml#/~1btdisconnectall
+  /getbtPairDevStat:
+    $ref: ./spec/paths-bluetooth.yaml#/~1getbtPairDevStat
+  /getbtstatus:
+    $ref: ./spec/paths-bluetooth.yaml#/~1getbtstatus
+  /startbtserver:
+    $ref: ./spec/paths-bluetooth.yaml#/~1startbtserver
+  /startgetbtPairDevStat:
+    $ref: ./spec/paths-bluetooth.yaml#/~1startgetbtPairDevStat
+  /stopbtdiscovery:
+    $ref: ./spec/paths-bluetooth.yaml#/~1stopbtdiscovery
+  /stopbtserver:{n}:
+    $ref: ./spec/paths-bluetooth.yaml#/~1stopbtserver:%7Bn%7D
+  /btavkenterpair:
+    $ref: ./spec/paths-bluetooth.yaml#/~1btavkenterpair
+  /blehidpair:{str}:
+    $ref: ./spec/paths-bluetooth.yaml#/~1blehidpair:%7Bstr%7D
+  /blehidremoveall:
+    $ref: ./spec/paths-bluetooth.yaml#/~1blehidremoveall
+  /btrecovery:
+    $ref: ./spec/paths-bluetooth.yaml#/~1btrecovery
+  /getblehidstatus:
+    $ref: ./spec/paths-bluetooth.yaml#/~1getblehidstatus
+  /startblescan:{n}:
+    $ref: ./spec/paths-bluetooth.yaml#/~1startblescan:%7Bn%7D
+  /getblediscoveryresult:
+    $ref: ./spec/paths-bluetooth.yaml#/~1getblediscoveryresult
+
+  # ====================================================================
+  # tags: - Device control
+  # --------------------------------------------------------------------
+  /reboot:
+    $ref: ./spec/paths-device-control.yaml#/~1reboot
+  /setShutdown:{sec}:
+    $ref: ./spec/paths-device-control.yaml#/~1setShutdown:%7Bsec%7D
+  /getShutdown:
+    $ref: ./spec/paths-device-control.yaml#/~1getShutdown
+  /LED_SWITCH_SET:{n}:
+    $ref: ./spec/paths-device-control.yaml#/~1LED_SWITCH_SET:%7Bn%7D
+  /Button_Enable_SET:{n}:
+    $ref: ./spec/paths-device-control.yaml#/~1Button_Enable_SET:%7Bn%7D
+  /Button_Enable_GET:
+    $ref: ./spec/paths-device-control.yaml#/~1Button_Enable_GET
+  /getFirmwareVersion:
+    $ref: ./spec/paths-device-control.yaml#/~1getFirmwareVersion
+  /getDeviceNameChangeable:
+    $ref: ./spec/paths-device-control.yaml#/~1getDeviceNameChangeable
+  /restoreToDefault:
+    $ref: ./spec/paths-device-control.yaml#/~1restoreToDefault
+  /setDeviceName:{name}:
+    $ref: ./spec/paths-device-control.yaml#/~1setDeviceName:%7Bname%7D
+  /getsyslog:
+    $ref: ./spec/paths-device-control.yaml#/~1getsyslog
+  /setHexDeviceName:{str}:
+    $ref: ./spec/paths-device-control.yaml#/~1setHexDeviceName:%7Bstr%7D
+  /noSendMoreDeviceEvent:1:
+    $ref: ./spec/paths-device-control.yaml#/~1noSendMoreDeviceEvent:1
+  /getHwErrorInfo:
+    $ref: ./spec/paths-device-control.yaml#/~1getHwErrorInfo
+  /setLightOperationBrightConfig:%7B%22auto_sense_enable%22:{s},%22default_bright%22:{b},%22disable%22:{d}%7D:
+    $ref: ./spec/paths-device-control.yaml#/~1setLightOperationBrightConfig:%257B%2522auto_sense_enable%2522:%7Bs%7D,%2522default_bright%2522:%7Bb%7D,%2522disable%2522:%7Bd%7D%257D
+  /getLMPFilterCapability:
+    $ref: ./spec/paths-device-control.yaml#/~1getLMPFilterCapability
+  /getsyslog:ip:{str}:
+    $ref: ./spec/paths-device-control.yaml#/~1getsyslog:ip:%7Bstr%7D
+  /getWeatherInfo:
+    $ref: ./spec/paths-device-control.yaml#/~1getWeatherInfo
+  /getStatus:ip:{str}:
+    $ref: ./spec/paths-device-control.yaml#/~1getStatus:ip:%7Bstr%7D
+  /setAccessPIN:%7B%22PIN%22:%22{str}%22%7D:
+    $ref: ./spec/paths-device-control.yaml#/~1setAccessPIN:%257B%2522PIN%2522:%2522%7Bstr%7D%2522%257D
+  /setLanguage:{str}:
+    $ref: ./spec/paths-device-control.yaml#/~1setLanguage:%7Bstr%7D
+  /setTimezone:{str}:
+    $ref: ./spec/paths-device-control.yaml#/~1setTimezone:%7Bstr%7D
+  /checkAccessPIN:
+    $ref: ./spec/paths-device-control.yaml#/~1checkAccessPIN
+  /setWeatherLocation:{str}:
+    $ref: ./spec/paths-device-control.yaml#/~1setWeatherLocation:%7Bstr%7D
+  /getbatteryval:
+    $ref: ./spec/paths-device-control.yaml#/~1getbatteryval
+  /get_ui_config:
+    $ref: ./spec/paths-device-control.yaml#/~1get_ui_config
+  /get_ui_wallpaper_list:
+    $ref: ./spec/paths-device-control.yaml#/~1get_ui_wallpaper_list
+  /setPowerModeTime:%7B%22idleInterval%22:%22{str}%22%7D:
+    $ref: ./spec/paths-device-control.yaml#/~1setPowerModeTime:%257B%2522idleInterval%2522:%2522%7Bstr%7D%2522%257D
+  /set_ui_config:{str}:
+    $ref: ./spec/paths-device-control.yaml#/~1set_ui_config:%7Bstr%7D
+  /StartRebootTime:1:
+    $ref: ./spec/paths-device-control.yaml#/~1StartRebootTime:1
+  /LED_SWITCH_GET:
+    $ref: ./spec/paths-device-control.yaml#/~1LED_SWITCH_GET
+  /Reload_Button_GET:
+    $ref: ./spec/paths-device-control.yaml#/~1Reload_Button_GET
+  /getLightOperationBrightConfig:
+    $ref: ./spec/paths-device-control.yaml#/~1getLightOperationBrightConfig
+  /set_ui_wallpaper_list:{str}:
+    $ref: ./spec/paths-device-control.yaml#/~1set_ui_wallpaper_list:%7Bstr%7D
+  /getPowerModeTime:
+    $ref: ./spec/paths-device-control.yaml#/~1getPowerModeTime
+  /Reload_Button_UPDATE:{str}:
+    $ref: ./spec/paths-device-control.yaml#/~1Reload_Button_UPDATE:%7Bstr%7D
+  /EnableSysInfo:{n}:
+    $ref: ./spec/paths-device-control.yaml#/~1EnableSysInfo:%7Bn%7D
+  /getCBLStatus:
+    $ref: ./spec/paths-device-control.yaml#/~1getCBLStatus
+  /getCecPowerCtrl:
+    $ref: ./spec/paths-device-control.yaml#/~1getCecPowerCtrl
+  /setCecPowerCtrl:{n}:
+    $ref: ./spec/paths-device-control.yaml#/~1setCecPowerCtrl:%7Bn%7D
+  /getCxdishPrecent:
+    $ref: ./spec/paths-device-control.yaml#/~1getCxdishPrecent
+  /getFeatureCapbility:
+    $ref: ./spec/paths-device-control.yaml#/~1getFeatureCapbility
 
   # ====================================================================
   # tags: - Equalizer
@@ -285,194 +547,86 @@ paths:
     $ref: ./spec/paths-equalizer.yaml#/~1EQSave:Custom
 
   # ====================================================================
-  # tags: - Device control
+  # tags: - Firmware & OTA
   # --------------------------------------------------------------------
-  /reboot:
-    $ref: ./spec/paths-device-control.yaml#/~1reboot
-  /setShutdown:{sec}:
-    $ref: ./spec/paths-device-control.yaml#/~1setShutdown:%7Bsec%7D
-  /getShutdown:
-    $ref: ./spec/paths-device-control.yaml#/~1getShutdown
-  /LED_SWITCH_SET:{n}:
-    $ref: ./spec/paths-device-control.yaml#/~1LED_SWITCH_SET:%7Bn%7D
-  /Button_Enable_SET:{n}:
-    $ref: ./spec/paths-device-control.yaml#/~1Button_Enable_SET:%7Bn%7D
-  /Button_Enable_GET:
-    $ref: ./spec/paths-device-control.yaml#/~1Button_Enable_GET
-  /getFirmwareVersion:
-    $ref: ./spec/paths-device-control.yaml#/~1getFirmwareVersion
-  /getDeviceNameChangeable:
-    $ref: ./spec/paths-device-control.yaml#/~1getDeviceNameChangeable
-  /restoreToDefault:
-    $ref: ./spec/paths-device-control.yaml#/~1restoreToDefault
-  /setDeviceName:{name}:
-    $ref: ./spec/paths-device-control.yaml#/~1setDeviceName:%7Bname%7D
-  /getsyslog:
-    $ref: ./spec/paths-device-control.yaml#/~1getsyslog
-  /setHexDeviceName:{str}:
-    $ref: ./spec/paths-device-control.yaml#/~1setHexDeviceName:%7Bstr%7D
-  /noSendMoreDeviceEvent:1:
-    $ref: ./spec/paths-device-control.yaml#/~1noSendMoreDeviceEvent:1
-  /getHwErrorInfo:
-    $ref: ./spec/paths-device-control.yaml#/~1getHwErrorInfo
+  /getMvRemoteSilenceUpdateTime:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRemoteSilenceUpdateTime
+  /getMvRemoteUpdateStartCheck:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRemoteUpdateStartCheck
+  /getMvRemoteUpdateStart:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRemoteUpdateStart
+  /getMvRemoteUpdateStatus:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRemoteUpdateStatus
+  /getMvRomBurnPrecent:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRomBurnPrecent
+  /NotifyUpgradeType:firmware:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1NotifyUpgradeType:firmware
+  /GetUpdateServer:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1GetUpdateServer
+  /getMvRomDownloadStatus:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRomDownloadStatus
+  /getMvRomDownloadV2Status:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRomDownloadV2Status
+  /setMvRemoteSilenceOTATime:{str}:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1setMvRemoteSilenceOTATime:%7Bstr%7D
+  /setMvRemoteSilenceUpdateTime:{str}:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1setMvRemoteSilenceUpdateTime:%7Bstr%7D
+  /SetUpdateServer:{str}:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1SetUpdateServer:%7Bstr%7D
+  /StartCheck:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1StartCheck
+  /getMvRemoteUpdateDeviceOtaInfo:
+    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRemoteUpdateDeviceOtaInfo
 
   # ====================================================================
-  # tags: - Alarm clock
+  # tags: - Google Cast
   # --------------------------------------------------------------------
-  /timeSync:{YYYYMMDDHHMMSS}:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1timeSync:%7BYYYYMMDDHHMMSS%7D
-  /setAlarmClock:{n}:{trig}:{op}:{time}:{day}:{url}:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1setAlarmClock:%7Bn%7D:%7Btrig%7D:%7Bop%7D:%7Btime%7D:%7Bday%7D:%7Burl%7D
-  /getAlarmClock:{n}:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1getAlarmClock:%7Bn%7D
-  /alarmStop:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1alarmStop
+  /Cast:Disable:
+    $ref: ./spec/paths-google-cast.yaml#/~1Cast:Disable
+  /Cast:DisableUsageReport:
+    $ref: ./spec/paths-google-cast.yaml#/~1Cast:DisableUsageReport
+  /Cast:EnableCast:
+    $ref: ./spec/paths-google-cast.yaml#/~1Cast:EnableCast
+  /Cast:EnableUsageReport:
+    $ref: ./spec/paths-google-cast.yaml#/~1Cast:EnableUsageReport
+  /setHDMIAutoSenseEnable:{n}:
+    $ref: ./spec/paths-source-input-control.yaml#/~1setHDMIAutoSenseEnable:%7Bn%7D
 
   # ====================================================================
-  # tags: - Source input control
+  # tags: - Linkplay & TVS
   # --------------------------------------------------------------------
-  /setPlayerCmd:switchmode:{mode}:
-    $ref: ./spec/paths-source-input-control.yaml#/~1setPlayerCmd:switchmode:%7Bmode%7D
+  /getStreamServiceConfig:{source}:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1getStreamServiceConfig:%7Bsource%7D
+  /getAsrStatus:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1getAsrStatus
+  /getLPAuthCode:hostId={str}:clientId={str2}:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1getLPAuthCode:hostId=%7Bstr%7D:clientId=%7Bstr2%7D
+  /setTokenParams:code={str}:redirect_uri={str2}:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1setTokenParams:code=%7Bstr%7D:redirect_uri=%7Bstr2%7D
+  /TvsLogout:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1TvsLogout
+  /TvsState:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1TvsState
+  /getTvsDevInfo:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1getTvsDevInfo
+  /setTVSAccessToken:{str}:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1setTVSAccessToken:%7Bstr%7D
+  /setTVSDebugMode:{str}:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1setTVSDebugMode:%7Bstr%7D
+  /setTvsClientID:{str}:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1setTvsClientID:%7Bstr%7D
+  /setMusicExplicit:{n}:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1setMusicExplicit:%7Bn%7D
+  /streamServicesCapability:
+    $ref: ./spec/paths-linkplay-tvs.yaml#/~1streamServicesCapability
 
   # ====================================================================
-  # tags: - Presets
+  # tags: - Media Server & USB
   # --------------------------------------------------------------------
-  /MCUKeyShortClick:{n}:
-    $ref: ./spec/paths-presets.yaml#/~1MCUKeyShortClick:%7Bn%7D
-  /MCUKeyShortClick:{n}:{t}:
-    $ref: ./spec/paths-presets.yaml#/~1MCUKeyShortClick:%7Bn%7D:%7Bt%7D
-  /getPresetInfo:
-    $ref: ./spec/paths-presets.yaml#/~1getPresetInfo
-
-  # ====================================================================
-  # tags: - Audio output control
-  # --------------------------------------------------------------------
-  /getNewAudioOutputHardwareMode:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getNewAudioOutputHardwareMode
-  /setAudioOutputHardwareMode:{n}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setAudioOutputHardwareMode:%7Bn%7D
-  /getSpdifOutSwitchDelayMs:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getSpdifOutSwitchDelayMs
-  /setSpdifOutSwitchDelayMs:{Delay}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setSpdifOutSwitchDelayMs:%7BDelay%7D
-  /getChannelBalance:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getChannelBalance
-  /setChannelBalance:{n}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setChannelBalance:%7Bn%7D
-  /GetFadeFeature:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1GetFadeFeature
-  /SetFadeFeature:{n}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1SetFadeFeature:%7Bn%7D
-
-  # ====================================================================
-  # tags: - Bluetooth
-  # --------------------------------------------------------------------
-  /startbtdiscovery:{n}:
-    $ref: ./spec/paths-bluetooth.yaml#/~1startbtdiscovery:%7Bn%7D
-  /getbtdiscoveryresult:
-    $ref: ./spec/paths-bluetooth.yaml#/~1getbtdiscoveryresult
-  /clearbtdiscoveryresult:
-    $ref: ./spec/paths-bluetooth.yaml#/~1clearbtdiscoveryresult
-  /getbthistory:
-    $ref: ./spec/paths-bluetooth.yaml#/~1getbthistory
-  /connectbta2dpsynk:{BT_MAC_ADDRESS}:
-    $ref: ./spec/paths-bluetooth.yaml#/~1connectbta2dpsynk:%7BBT_MAC_ADDRESS%7D
-  /disconnectbta2dpsynk:{BT_MAC_ADDRESS}:
-    $ref: ./spec/paths-bluetooth.yaml#/~1disconnectbta2dpsynk:%7BBT_MAC_ADDRESS%7D
-  /getbtpairstatus:
-    $ref: ./spec/paths-bluetooth.yaml#/~1getbtpairstatus
-  /connectbta2dpsource:{str}:
-    $ref: ./spec/paths-bluetooth.yaml#/~1connectbta2dpsource:%7Bstr%7D
-  /delbthistory:{str}:
-    $ref: ./spec/paths-bluetooth.yaml#/~1delbthistory:%7Bstr%7D
-  /btdisconnectall:
-    $ref: ./spec/paths-bluetooth.yaml#/~1btdisconnectall
-  /getbtPairDevStat:
-    $ref: ./spec/paths-bluetooth.yaml#/~1getbtPairDevStat
-  /getbtstatus:
-    $ref: ./spec/paths-bluetooth.yaml#/~1getbtstatus
-  /startbtserver:
-    $ref: ./spec/paths-bluetooth.yaml#/~1startbtserver
-  /startgetbtPairDevStat:
-    $ref: ./spec/paths-bluetooth.yaml#/~1startgetbtPairDevStat
-  /stopbtdiscovery:
-    $ref: ./spec/paths-bluetooth.yaml#/~1stopbtdiscovery
-  /stopbtserver:{n}:
-    $ref: ./spec/paths-bluetooth.yaml#/~1stopbtserver:%7Bn%7D
-  /btavkenterpair:
-    $ref: ./spec/paths-bluetooth.yaml#/~1btavkenterpair
-  /blehidpair:{str}:
-    $ref: ./spec/paths-bluetooth.yaml#/~1blehidpair:%7Bstr%7D
-  /blehidremoveall:
-    $ref: ./spec/paths-bluetooth.yaml#/~1blehidremoveall
-  /btrecovery:
-    $ref: ./spec/paths-bluetooth.yaml#/~1btrecovery
-  /getblehidstatus:
-    $ref: ./spec/paths-bluetooth.yaml#/~1getblehidstatus
-  /startblescan:{n}:
-    $ref: ./spec/paths-bluetooth.yaml#/~1startblescan:%7Bn%7D
-  /getblediscoveryresult:
-    $ref: ./spec/paths-bluetooth.yaml#/~1getblediscoveryresult
-
-  # ====================================================================
-  # tags: - Room correction
-  # --------------------------------------------------------------------
-  /RoomCorrGet:
-    $ref: ./spec/paths-room-correction.yaml#/~1RoomCorrGet
-  /RoomCorrGetMode:
-    $ref: ./spec/paths-room-correction.yaml#/~1RoomCorrGetMode
-  /RoomCorrSet:{str}:
-    $ref: ./spec/paths-room-correction.yaml#/~1RoomCorrSet:%7Bstr%7D
-  /RoomCorrSetLR:{str}:
-    $ref: ./spec/paths-room-correction.yaml#/~1RoomCorrSetLR:%7Bstr%7D
-  /RoomCorrSetMode:%7B%22Mode%22:%22{str}%22%7D:
-    $ref: ./spec/paths-room-correction.yaml#/~1RoomCorrSetMode:%257B%2522Mode%2522:%2522%7Bstr%7D%2522%257D
-  /setRoomCorrection:%7B%22RC_Version%22:%22{str}%22,%22Time%22:%22{time}%22%7D:
-    $ref: ./spec/paths-room-correction.yaml#/~1setRoomCorrection:%257B%2522RC_Version%2522:%2522%7Bstr%7D%2522,%2522Time%2522:%2522%7Btime%7D%2522%257D
-
-  # ====================================================================
-  # tags: - Alexa
-  # --------------------------------------------------------------------
-  /alexaEnableBetaId:{n}:
-    $ref: ./spec/paths-alexa.yaml#/~1alexaEnableBetaId:%7Bn%7D
-  /getAlexaProfile:
-    $ref: ./spec/paths-alexa.yaml#/~1getAlexaProfile
-  /alexaLogOut:
-    $ref: ./spec/paths-alexa.yaml#/~1alexaLogOut
-  /getAlexaCountry:
-    $ref: ./spec/paths-alexa.yaml#/~1getAlexaCountry
-  /alexaLanguageListGet:
-    $ref: ./spec/paths-alexa.yaml#/~1alexaLanguageListGet
-  /alexaGetLanguage:
-    $ref: ./spec/paths-alexa.yaml#/~1alexaGetLanguage
-  /setAlexaCountry:{str}:
-    $ref: ./spec/paths-alexa.yaml#/~1setAlexaCountry:%7Bstr%7D
-  /alexaSetLanguage:{str}:
-    $ref: ./spec/paths-alexa.yaml#/~1alexaSetLanguage:%7Bstr%7D
-  /getAvsDevInfo:
-    $ref: ./spec/paths-alexa.yaml#/~1getAvsDevInfo
-  /getAvsMusicHDEnable:
-    $ref: ./spec/paths-alexa.yaml#/~1getAvsMusicHDEnable
-  /setAvsMusicHDEnable:{str}:
-    $ref: ./spec/paths-alexa.yaml#/~1setAvsMusicHDEnable:%7Bstr%7D
-
-  # ====================================================================
-  # tags: - Amazon Music
-  # --------------------------------------------------------------------
-  /setAmazonAccessToken:{str}:{str2}:
-    $ref: ./spec/paths-amazon-music.yaml#/~1setAmazonAccessToken:%7Bstr%7D:%7Bstr2%7D
-  /EnableAmazonAtmos:{n}:
-    $ref: ./spec/paths-amazon-music.yaml#/~1EnableAmazonAtmos:%7Bn%7D
-  /EnableAmazonHD:{n}:
-    $ref: ./spec/paths-amazon-music.yaml#/~1EnableAmazonHD:%7Bn%7D
-  /GetAmazonHD:
-    $ref: ./spec/paths-amazon-music.yaml#/~1GetAmazonHD
-  /getAmazonConfig:
-    $ref: ./spec/paths-amazon-music.yaml#/~1getAmazonConfig
-  /setAmazonMusicParams:code={str1}:redirect_uri={str2}:client_id={str3}:code_verifier={str4}:
-    $ref: ./spec/paths-amazon-music.yaml#/~1setAmazonMusicParams:code=%7Bstr1%7D:redirect_uri=%7Bstr2%7D:client_id=%7Bstr3%7D:code_verifier=%7Bstr4%7D
-  /setPrimeToken:username={str1}:token={str2}:refreshToken={str3}:expires_in={n}:
-    $ref: ./spec/paths-amazon-music.yaml#/~1setPrimeToken:username=%7Bstr1%7D:token=%7Bstr2%7D:refreshToken=%7Bstr3%7D:expires_in=%7Bn%7D
+  /mediaserver:scan:
+    $ref: ./spec/paths-media-server-usb.yaml#/~1mediaserver:scan
+  /mediaserver:udiskumount:
+    $ref: ./spec/paths-media-server-usb.yaml#/~1mediaserver:udiskumount
 
   # ====================================================================
   # tags: - Multiroom
@@ -527,22 +681,6 @@ paths:
     $ref: ./spec/paths-multiroom.yaml#/~1multiroom:subwooferPair:%7Bstr%7D
   /multiroom:ConfigSet:leadtime:{str}:
     $ref: ./spec/paths-multiroom.yaml#/~1multiroom:ConfigSet:leadtime:%7Bstr%7D
-
-  # ====================================================================
-  # tags: - Unknown or Other
-  # --------------------------------------------------------------------
-  /get_remote_volume_step:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1get_remote_volume_step
-  /set_remote_volume_step:{n}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1set_remote_volume_step:%7Bn%7D
-  /getMvRemoteSilenceUpdateTime:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRemoteSilenceUpdateTime
-  /getSpdifOutMaxCap:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getSpdifOutMaxCap
-  /getCoaxOutMaxCap:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getCoaxOutMaxCap
-  /getAuxVoltageSupportList:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getAuxVoltageSupportList
   /audio_cast:get_speaker_list:
     $ref: ./spec/paths-multiroom.yaml#/~1audio_cast:get_speaker_list
   /audio_cast:scan_speaker:
@@ -555,214 +693,164 @@ paths:
     $ref: ./spec/paths-multiroom.yaml#/~1audio_cast:speaker_set_password:%7Bstr1%7D:%7Bstr2%7D
   /audio_cast:speaker_set_volume:{str}:{volume}:
     $ref: ./spec/paths-multiroom.yaml#/~1audio_cast:speaker_set_volume:%7Bstr%7D:%7Bvolume%7D
-  /getAudioOutputModeSupportList:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getAudioOutputModeSupportList
-  /getSoundCardModeSupportList:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getSoundCardModeSupportList
-  /getActiveSoundCardOutputMode:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getActiveSoundCardOutputMode
-  /setLightOperationBrightConfig:%7B%22auto_sense_enable%22:{s},%22default_bright%22:{b},%22disable%22:{d}%7D:
-    $ref: ./spec/paths-device-control.yaml#/~1setLightOperationBrightConfig:%257B%2522auto_sense_enable%2522:%7Bs%7D,%2522default_bright%2522:%7Bb%7D,%2522disable%2522:%7Bd%7D%257D
-  /getMvRemoteUpdateStartCheck:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRemoteUpdateStartCheck
-  /getMvRemoteUpdateStart:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRemoteUpdateStart
-  /getMvRemoteUpdateStatus:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRemoteUpdateStatus
-  /getMvRomBurnPrecent:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRomBurnPrecent
-  /EasyLinkResponseStop:
-    $ref: ./spec/paths-network.yaml#/~1EasyLinkResponseStop
-  /NotifyUpgradeType:firmware:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1NotifyUpgradeType:firmware
-  /getLMPFilterCapability:
-    $ref: ./spec/paths-device-control.yaml#/~1getLMPFilterCapability
-  /getStreamServiceConfig:{source}:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1getStreamServiceConfig:%7Bsource%7D
-  /setHandshakeCode:{str}:
-    $ref: ./spec/paths-network.yaml#/~1setHandshakeCode:%7Bstr%7D
-  /getsyslog:ip:{str}:
-    $ref: ./spec/paths-device-control.yaml#/~1getsyslog:ip:%7Bstr%7D
-  /getStatus:ip:{str}:
-    $ref: ./spec/paths-device-control.yaml#/~1getStatus:ip:%7Bstr%7D
-  /GetUpdateServer:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1GetUpdateServer
-  /getWeatherInfo:
-    $ref: ./spec/paths-device-control.yaml#/~1getWeatherInfo
-  /setAccessPIN:%7B%22PIN%22:%22{str}%22%7D:
-    $ref: ./spec/paths-device-control.yaml#/~1setAccessPIN:%257B%2522PIN%2522:%2522%7Bstr%7D%2522%257D
-  /setLanguage:{str}:
-    $ref: ./spec/paths-device-control.yaml#/~1setLanguage:%7Bstr%7D
-  /AutoPlaySet:
-    $ref: ./spec/paths-unknown-or-other.yaml#/~1AutoPlaySet
-  /getMvRomDownloadStatus:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRomDownloadStatus
-  /getMvRomDownloadV2Status:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRomDownloadV2Status
-  /setHexGroupName:{str}:
-    $ref: ./spec/paths-network.yaml#/~1setHexGroupName:%7Bstr%7D
-  /setMvRemoteSilenceOTATime:{str}:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1setMvRemoteSilenceOTATime:%7Bstr%7D
-  /setMvRemoteSilenceUpdateTime:{str}:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1setMvRemoteSilenceUpdateTime:%7Bstr%7D
-  /setTimezone:{str}:
-    $ref: ./spec/paths-device-control.yaml#/~1setTimezone:%7Bstr%7D
-  /checkAccessPIN:
-    $ref: ./spec/paths-device-control.yaml#/~1checkAccessPIN
-  /SetUpdateServer:{str}:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1SetUpdateServer:%7Bstr%7D
-  /setWeatherLocation:{str}:
-    $ref: ./spec/paths-device-control.yaml#/~1setWeatherLocation:%7Bstr%7D
-  /StartCheck:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1StartCheck
-  /getbatteryval:
-    $ref: ./spec/paths-device-control.yaml#/~1getbatteryval
-  /getAsrStatus:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1getAsrStatus
-  /getLPAuthCode:hostId={str}:clientId={str2}:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1getLPAuthCode:hostId=%7Bstr%7D:clientId=%7Bstr2%7D
-  /setTokenParams:code={str}:redirect_uri={str2}:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1setTokenParams:code=%7Bstr%7D:redirect_uri=%7Bstr2%7D
-  /talksetPrompt:{n}:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetPrompt:%7Bn%7D
-  /talksetAlarmPreWake:{str}:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetAlarmPreWake:%7Bstr%7D
-  /talksetAlarmTone:{n}:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetAlarmTone:%7Bn%7D
-  /talksetAlarmTonePreview:{n}:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetAlarmTonePreview:%7Bn%7D
-  /talksetAlarmVolume:{n}:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetAlarmVolume:%7Bn%7D
-  /talksetAlarmcommon:prewake:{str}:vol:{n1}:tone:{n2}:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1talksetAlarmcommon:prewake:%7Bstr%7D:vol:%7Bn1%7D:tone:%7Bn2%7D
-  /SetSyncPlayExtraDelay:{n}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1SetSyncPlayExtraDelay:%7Bn%7D
-  /setInitialConfiguration:{n}:
-    $ref: ./spec/paths-unknown-or-other.yaml#/~1setInitialConfiguration:%7Bn%7D
-  /get_ui_config:
-    $ref: ./spec/paths-device-control.yaml#/~1get_ui_config
-  /getSpdifAutoSenseEnable:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getSpdifAutoSenseEnable
-  /setMRMSubLPF:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setMRMSubLPF:%7Bstr%7D
-  /getSpdifInNoiseRemove:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getSpdifInNoiseRemove
-  /PHONO_MODE_SWITCH_SET:{str}:
-    $ref: ./spec/paths-source-input-control.yaml#/~1PHONO_MODE_SWITCH_SET:%7Bstr%7D
-  /getSubLPF:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getSubLPF
-  /setPlayModeVolumeEnable:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setPlayModeVolumeEnable:%7Bstr%7D
-  /get_ui_wallpaper_list:
-    $ref: ./spec/paths-device-control.yaml#/~1get_ui_wallpaper_list
-  /setPlayModeVolumeValue:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setPlayModeVolumeValue:%7Bstr%7D
-  /setPowerModeTime:%7B%22idleInterval%22:%22{str}%22%7D:
-    $ref: ./spec/paths-device-control.yaml#/~1setPowerModeTime:%257B%2522idleInterval%2522:%2522%7Bstr%7D%2522%257D
-  /get_button_volume_step:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1get_button_volume_step
-  /set_button_volume_step:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1set_button_volume_step:%7Bstr%7D
-  /getAuxAutoSenseEnable:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getAuxAutoSenseEnable
-  /set_ui_config:{str}:
-    $ref: ./spec/paths-device-control.yaml#/~1set_ui_config:%7Bstr%7D
-  /setSpdifAutoSenseEnable:{n}:
-    $ref: ./spec/paths-source-input-control.yaml#/~1setSpdifAutoSenseEnable:%7Bn%7D
-  /setSpdifInNoiseRemove:{str}:
-    $ref: ./spec/paths-source-input-control.yaml#/~1setSpdifInNoiseRemove:%7Bstr%7D
-  /getChannelMode:
-    $ref: ./spec/paths-unknown-or-other.yaml#/~1getChannelMode
-  /setSubLPF:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setSubLPF:%7Bstr%7D
-  /getAutoSenseEnable:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getAutoSenseEnable
-  /StartRebootTime:1:
-    $ref: ./spec/paths-device-control.yaml#/~1StartRebootTime:1
-  /LED_SWITCH_GET:
-    $ref: ./spec/paths-device-control.yaml#/~1LED_SWITCH_GET
-  /getMQAReceiverCap:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getMQAReceiverCap
-  /Reload_Button_GET:
-    $ref: ./spec/paths-device-control.yaml#/~1Reload_Button_GET
-  /setAuxAutoSenseEnable:{n}:
-    $ref: ./spec/paths-source-input-control.yaml#/~1setAuxAutoSenseEnable:%7Bn%7D
-  /getLowPriorityPromptDisable:
-    $ref: ./spec/paths-unknown-or-other.yaml#/~1getLowPriorityPromptDisable
-  /getSoftMute:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getSoftMute
-  /getLineInMaxCap:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getLineInMaxCap
-  /getAuxInMaxCap:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getAuxInMaxCap
-  /getUacOutMaxCap:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getUacOutMaxCap
-  /getHDMIAutoSenseEnable:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getHDMIAutoSenseEnable
-  /setChannelMode:{n}:
-    $ref: ./spec/paths-unknown-or-other.yaml#/~1setChannelMode:%7Bn%7D
-  /GetSyncPlayExtraDelay:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1GetSyncPlayExtraDelay
-  /getLightOperationBrightConfig:
-    $ref: ./spec/paths-device-control.yaml#/~1getLightOperationBrightConfig
-  /set_ui_wallpaper_list:{str}:
-    $ref: ./spec/paths-device-control.yaml#/~1set_ui_wallpaper_list:%7Bstr%7D
-  /getMRMSubLPF:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getMRMSubLPF:%7Bstr%7D
-  /getMainSubExtraDelay:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getMainSubExtraDelay
-  /Cast:Disable:
-    $ref: ./spec/paths-google-cast.yaml#/~1Cast:Disable
-  /Cast:DisableUsageReport:
-    $ref: ./spec/paths-google-cast.yaml#/~1Cast:DisableUsageReport
-  /setAutoSenseEnable:{str}:
-    $ref: ./spec/paths-source-input-control.yaml#/~1setAutoSenseEnable:%7Bstr%7D
-  /PHONO_MODE_SWITCH_GET:
-    $ref: ./spec/paths-source-input-control.yaml#/~1PHONO_MODE_SWITCH_GET
-  /getPlayModeVolumeEnable:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getPlayModeVolumeEnable
-  /setVolumeControl:{n}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setVolumeControl:%7Bn%7D
-  /getPlayModeVolumeValue:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getPlayModeVolumeValue
-  /setMQAReceiverCap:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setMQAReceiverCap:%7Bstr%7D
-  /getPowerModeTime:
-    $ref: ./spec/paths-device-control.yaml#/~1getPowerModeTime
-  /setMaxVolume:{n}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setMaxVolume:%7Bn%7D
-  /Cast:EnableCast:
-    $ref: ./spec/paths-google-cast.yaml#/~1Cast:EnableCast
-  /Reload_Button_UPDATE:{str}:
-    $ref: ./spec/paths-device-control.yaml#/~1Reload_Button_UPDATE:%7Bstr%7D
-  /Cast:EnableUsageReport:
-    $ref: ./spec/paths-google-cast.yaml#/~1Cast:EnableUsageReport
-  /disableLowPriorityPrompt:{str}:
-    $ref: ./spec/paths-unknown-or-other.yaml#/~1disableLowPriorityPrompt:%7Bstr%7D
-  /setSoftMute:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setSoftMute:%7Bstr%7D
-  /setHDMIAutoSenseEnable:{n}:
-    $ref: ./spec/paths-source-input-control.yaml#/~1setHDMIAutoSenseEnable:%7Bn%7D
-  /setSpdifOutMaxCap:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setSpdifOutMaxCap:%7Bstr%7D
-  /setCoaxOutMaxCap:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setCoaxOutMaxCap:%7Bstr%7D
-  /setLineInMaxCap:{str}:
-    $ref: ./spec/paths-source-input-control.yaml#/~1setLineInMaxCap:%7Bstr%7D
-  /setAuxInMaxCap:{str}:
-    $ref: ./spec/paths-source-input-control.yaml#/~1setAuxInMaxCap:%7Bstr%7D
-  /setUacOutMaxCap:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setUacOutMaxCap:%7Bstr%7D
-  /EnableSysInfo:{n}:
-    $ref: ./spec/paths-device-control.yaml#/~1EnableSysInfo:%7Bn%7D
-  /GetAirplayExtraDelay:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1GetAirplayExtraDelay
-  /GetCurrentWirelessConnect:
-    $ref: ./spec/paths-network.yaml#/~1GetCurrentWirelessConnect
   /SlaveIP:{ip}:alertget:
     $ref: ./spec/paths-multiroom.yaml#/~1SlaveIP:%7Bip%7D:alertget
   /SlaveIP:{ip}:talksetAlarmVolume:{n}:
     $ref: ./spec/paths-multiroom.yaml#/~1SlaveIP:%7Bip%7D:talksetAlarmVolume:%7Bn%7D
+
+  # ====================================================================
+  # tags: - Network
+  # --------------------------------------------------------------------
+  /getStaticIpInfo:
+    $ref: ./spec/paths-network.yaml#/~1getStaticIpInfo
+  /getStaticIP:
+    $ref: ./spec/paths-network.yaml#/~1getStaticIP
+  /wlanGetConnectState:
+    $ref: ./spec/paths-network.yaml#/~1wlanGetConnectState
+  /setWlanStaticIp:{IpAddress}:{GatewayIp}:{DnsServerIp}:
+    $ref: ./spec/paths-network.yaml#/~1setWlanStaticIp:%7BIpAddress%7D:%7BGatewayIp%7D:%7BDnsServerIp%7D
+  /setEthStaticIp:{IpAddress}:{GatewayIp}:{DnsServerIp}:
+    $ref: ./spec/paths-network.yaml#/~1setEthStaticIp:%7BIpAddress%7D:%7BGatewayIp%7D:%7BDnsServerIp%7D
+  /setSSID:{value}:
+    $ref: ./spec/paths-network.yaml#/~1setSSID:%7Bvalue%7D
+  /setNetwork:{n}:{password}:
+    $ref: ./spec/paths-network.yaml#/~1setNetwork:%7Bn%7D:%7Bpassword%7D
+  /getNetworkPreferDNS:
+    $ref: ./spec/paths-network.yaml#/~1getNetworkPreferDNS
+  /getWlanBandConfig:
+    $ref: ./spec/paths-network.yaml#/~1getWlanBandConfig
+  /getWlanRoamConfig:
+    $ref: ./spec/paths-network.yaml#/~1getWlanRoamConfig
+  /getIPV6Enable:
+    $ref: ./spec/paths-network.yaml#/~1getIPV6Enable
+  /setPowerWifiDown:
+    $ref: ./spec/paths-network.yaml#/~1setPowerWifiDown
+  /wlanConnectHideAp:{str}:
+    $ref: ./spec/paths-network.yaml#/~1wlanConnectHideAp:%7Bstr%7D
+  /wlanConnectHideApEx:{str1}:{str2}:{str3}:
+    $ref: ./spec/paths-network.yaml#/~1wlanConnectHideApEx:%7Bstr1%7D:%7Bstr2%7D:%7Bstr3%7D
+  /getNetwork:
+    $ref: ./spec/paths-network.yaml#/~1getNetwork
+  /wlanGetApListEx:
+    $ref: ./spec/paths-network.yaml#/~1wlanGetApListEx
+  /setHideSSID:{str}:
+    $ref: ./spec/paths-network.yaml#/~1setHideSSID:%7Bstr%7D
+  /setNetworkExAES:{n}:{password}:
+    $ref: ./spec/paths-network.yaml#/~1setNetworkExAES:%7Bn%7D:%7Bpassword%7D
+  /setWlanBandConfig:{str}:
+    $ref: ./spec/paths-network.yaml#/~1setWlanBandConfig:%7Bstr%7D
+  /setWlanConnectDisable:{str}:
+    $ref: ./spec/paths-network.yaml#/~1setWlanConnectDisable:%7Bstr%7D
+  /setWlanRoamConfig:{str}:
+    $ref: ./spec/paths-network.yaml#/~1setWlanRoamConfig:%7Bstr%7D
+  /setNetworkPreferDNS:{str}:
+    $ref: ./spec/paths-network.yaml#/~1setNetworkPreferDNS:%7Bstr%7D
+  /wlanGetApFullList:
+    $ref: ./spec/paths-network.yaml#/~1wlanGetApFullList
+  /wlanSwitchConnectedAp:ssid={ssid}:bssid={bssid}:
+    $ref: ./spec/paths-network.yaml#/~1wlanSwitchConnectedAp:ssid=%7Bssid%7D:bssid=%7Bbssid%7D
+  /setIPV6Enable:{str}:
+    $ref: ./spec/paths-network.yaml#/~1setIPV6Enable:%7Bstr%7D
+  /getWlanConnectDisableStatus:
+    $ref: ./spec/paths-network.yaml#/~1getWlanConnectDisableStatus
+  /getNetworkHealth:
+    $ref: ./spec/paths-network.yaml#/~1getNetworkHealth
+  /wpscannel:
+    $ref: ./spec/paths-network.yaml#/~1wpscannel
+  /wpsclientmode:
+    $ref: ./spec/paths-network.yaml#/~1wpsclientmode
+  /wpsservermode:
+    $ref: ./spec/paths-network.yaml#/~1wpsservermode
+  /EasyLinkResponseStop:
+    $ref: ./spec/paths-network.yaml#/~1EasyLinkResponseStop
+  /setHexGroupName:{str}:
+    $ref: ./spec/paths-network.yaml#/~1setHexGroupName:%7Bstr%7D
+  /setHandshakeCode:{str}:
+    $ref: ./spec/paths-network.yaml#/~1setHandshakeCode:%7Bstr%7D
+  /GetCurrentWirelessConnect:
+    $ref: ./spec/paths-network.yaml#/~1GetCurrentWirelessConnect
+  /getSetupRouterInfo:
+    $ref: ./spec/paths-network.yaml#/~1getSetupRouterInfo
+  /setSetupRouterInfo:{str}:
+    $ref: ./spec/paths-network.yaml#/~1setSetupRouterInfo:%7Bstr%7D
+
+  # ====================================================================
+  # tags: - Presets
+  # --------------------------------------------------------------------
+  /MCUKeyShortClick:{n}:
+    $ref: ./spec/paths-presets.yaml#/~1MCUKeyShortClick:%7Bn%7D
+  /MCUKeyShortClick:{n}:{t}:
+    $ref: ./spec/paths-presets.yaml#/~1MCUKeyShortClick:%7Bn%7D:%7Bt%7D
+  /getPresetInfo:
+    $ref: ./spec/paths-presets.yaml#/~1getPresetInfo
+
+  # ====================================================================
+  # tags: - Room correction
+  # --------------------------------------------------------------------
+  /RoomCorrGet:
+    $ref: ./spec/paths-room-correction.yaml#/~1RoomCorrGet
+  /RoomCorrGetMode:
+    $ref: ./spec/paths-room-correction.yaml#/~1RoomCorrGetMode
+  /RoomCorrSet:{str}:
+    $ref: ./spec/paths-room-correction.yaml#/~1RoomCorrSet:%7Bstr%7D
+  /RoomCorrSetLR:{str}:
+    $ref: ./spec/paths-room-correction.yaml#/~1RoomCorrSetLR:%7Bstr%7D
+  /RoomCorrSetMode:%7B%22Mode%22:%22{str}%22%7D:
+    $ref: ./spec/paths-room-correction.yaml#/~1RoomCorrSetMode:%257B%2522Mode%2522:%2522%7Bstr%7D%2522%257D
+  /setRoomCorrection:%7B%22RC_Version%22:%22{str}%22,%22Time%22:%22{time}%22%7D:
+    $ref: ./spec/paths-room-correction.yaml#/~1setRoomCorrection:%257B%2522RC_Version%2522:%2522%7Bstr%7D%2522,%2522Time%2522:%2522%7Btime%7D%2522%257D
+
+  # ====================================================================
+  # tags: - Source input control
+  # --------------------------------------------------------------------
+  /setPlayerCmd:switchmode:{mode}:
+    $ref: ./spec/paths-source-input-control.yaml#/~1setPlayerCmd:switchmode:%7Bmode%7D
+  /getAuxAutoSenseEnable:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getAuxAutoSenseEnable
+  /setSpdifAutoSenseEnable:{n}:
+    $ref: ./spec/paths-source-input-control.yaml#/~1setSpdifAutoSenseEnable:%7Bn%7D
+  /getAuxVoltageSupportList:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getAuxVoltageSupportList
+  /getSpdifAutoSenseEnable:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getSpdifAutoSenseEnable
+  /PHONO_MODE_SWITCH_SET:{str}:
+    $ref: ./spec/paths-source-input-control.yaml#/~1PHONO_MODE_SWITCH_SET:%7Bstr%7D
+  /setSpdifInNoiseRemove:{str}:
+    $ref: ./spec/paths-source-input-control.yaml#/~1setSpdifInNoiseRemove:%7Bstr%7D
+  /getAutoSenseEnable:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getAutoSenseEnable
+  /setAuxAutoSenseEnable:{n}:
+    $ref: ./spec/paths-source-input-control.yaml#/~1setAuxAutoSenseEnable:%7Bn%7D
+  /getLineInMaxCap:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getLineInMaxCap
+  /getAuxInMaxCap:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getAuxInMaxCap
+  /getHDMIAutoSenseEnable:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getHDMIAutoSenseEnable
+  /setAutoSenseEnable:{str}:
+    $ref: ./spec/paths-source-input-control.yaml#/~1setAutoSenseEnable:%7Bstr%7D
+  /PHONO_MODE_SWITCH_GET:
+    $ref: ./spec/paths-source-input-control.yaml#/~1PHONO_MODE_SWITCH_GET
+  /setLineInMaxCap:{str}:
+    $ref: ./spec/paths-source-input-control.yaml#/~1setLineInMaxCap:%7Bstr%7D
+  /setAuxInMaxCap:{str}:
+    $ref: ./spec/paths-source-input-control.yaml#/~1setAuxInMaxCap:%7Bstr%7D
+  /getSpdifInNoiseRemove:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getSpdifInNoiseRemove
+  /getAudioInputCapbility:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getAudioInputCapbility
+  /getDigitalInputAudioTypeSupport:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getDigitalInputAudioTypeSupport
+  /getInputModeSupportList:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getInputModeSupportList
+  /getModeRename:
+    $ref: ./spec/paths-source-input-control.yaml#/~1getModeRename
+  /setModeRename:{str}:
+    $ref: ./spec/paths-source-input-control.yaml#/~1setModeRename:%7Bstr%7D
+
+  # ====================================================================
+  # tags: - Squeezelite
+  # --------------------------------------------------------------------
   /Squeezelite:autoConnectEnable:{n}:
     $ref: ./spec/paths-squeezelite.yaml#/~1Squeezelite:autoConnectEnable:%7Bn%7D
   /Squeezelite:connectServer:{ip}:
@@ -771,102 +859,38 @@ paths:
     $ref: ./spec/paths-squeezelite.yaml#/~1Squeezelite:discover
   /Squeezelite:getState:
     $ref: ./spec/paths-squeezelite.yaml#/~1Squeezelite:getState
-  /getSetupRouterInfo:
-    $ref: ./spec/paths-network.yaml#/~1getSetupRouterInfo
-  /setSetupRouterInfo:{str}:
-    $ref: ./spec/paths-network.yaml#/~1setSetupRouterInfo:%7Bstr%7D
-  /alertget:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1alertget
-  /TvsLogout:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1TvsLogout
-  /TvsState:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1TvsState
-  /getTvsDevInfo:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1getTvsDevInfo
-  /setTVSAccessToken:{str}:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1setTVSAccessToken:%7Bstr%7D
-  /setTVSDebugMode:{str}:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1setTVSDebugMode:%7Bstr%7D
-  /setTvsClientID:{str}:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1setTvsClientID:%7Bstr%7D
-  /createRoutine:{str}:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1createRoutine:%7Bstr%7D
-  /getAllRoutines:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1getAllRoutines
-  /getRoutineCapability:
-    $ref: ./spec/paths-alarm-clock.yaml#/~1getRoutineCapability
-  /getAudioInputCapbility:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getAudioInputCapbility
-  /getAudioOutMax32bit:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getAudioOutMax32bit
-  /setAudioOutMax32bit:{n}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setAudioOutMax32bit:%7Bn%7D
-  /getAudioOutputVrms:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getAudioOutputVrms:%7Bstr%7D
-  /getAudioOutputVrmsSupportList:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getAudioOutputVrmsSupportList
-  /setAudioOutputVrms:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setAudioOutputVrms:%7Bstr%7D
-  /getCBLStatus:
-    $ref: ./spec/paths-device-control.yaml#/~1getCBLStatus
-  /getCecPowerCtrl:
-    $ref: ./spec/paths-device-control.yaml#/~1getCecPowerCtrl
-  /setCecPowerCtrl:{n}:
-    $ref: ./spec/paths-device-control.yaml#/~1setCecPowerCtrl:%7Bn%7D
-  /getCxdishPrecent:
-    $ref: ./spec/paths-device-control.yaml#/~1getCxdishPrecent
-  /getDigitalFilterTypeSupportList:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getDigitalFilterTypeSupportList
-  /getDigitalFilterType:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getDigitalFilterType
-  /setDigitalFilterType:{n}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setDigitalFilterType:%7Bn%7D
-  /getOutputDigitalFilterType:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getOutputDigitalFilterType:%7Bstr%7D
-  /getOutputDigitalFilterTypeSupportList:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getOutputDigitalFilterTypeSupportList
-  /setOutputDigitalFilterType:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setOutputDigitalFilterType:%7Bstr%7D
-  /getDigitalInputAudioTypeSupport:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getDigitalInputAudioTypeSupport
-  /getOutputVoltage:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getOutputVoltage
-  /setOutputVoltage:{n}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setOutputVoltage:%7Bn%7D
-  /getFeatureCapbility:
-    $ref: ./spec/paths-device-control.yaml#/~1getFeatureCapbility
-  /getPlayModeGainConfig:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1getPlayModeGainConfig
-  /setPlayModeGainConfig:{str}:
-    $ref: ./spec/paths-audio-output-control.yaml#/~1setPlayModeGainConfig:%7Bstr%7D
-  /mediaserver:scan:
-    $ref: ./spec/paths-media-server-usb.yaml#/~1mediaserver:scan
-  /mediaserver:udiskumount:
-    $ref: ./spec/paths-media-server-usb.yaml#/~1mediaserver:udiskumount
-  /getInputModeSupportList:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getInputModeSupportList
-  /getModeRename:
-    $ref: ./spec/paths-source-input-control.yaml#/~1getModeRename
-  /setModeRename:{str}:
-    $ref: ./spec/paths-source-input-control.yaml#/~1setModeRename:%7Bstr%7D
-  /setMusicExplicit:{n}:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1setMusicExplicit:%7Bn%7D
-  /getMvRemoteUpdateDeviceOtaInfo:
-    $ref: ./spec/paths-firmware-ota.yaml#/~1getMvRemoteUpdateDeviceOtaInfo
-  /setTuneinFavoriteState:songId={songId}:statu={status}:
-    $ref: ./spec/paths-tunein.yaml#/~1setTuneinFavoriteState:songId=%7BsongId%7D:statu=%7Bstatus%7D
-  /setTuneinLocation:latitude={latitude}:longitude={longitude}:serial={serial}:
-    $ref: ./spec/paths-tunein.yaml#/~1setTuneinLocation:latitude=%7Blatitude%7D:longitude=%7Blongitude%7D:serial=%7Bserial%7D
-  /setTuneinToken:username={username}:token={token}:refreshToken={refreshToken}:expires_in={expires_in}:userid={userid}:
-    $ref: ./spec/paths-tunein.yaml#/~1setTuneinToken:username=%7Busername%7D:token=%7Btoken%7D:refreshToken=%7BrefreshToken%7D:expires_in=%7Bexpires_in%7D:userid=%7Buserid%7D
-  /streamServicesCapability:
-    $ref: ./spec/paths-linkplay-tvs.yaml#/~1streamServicesCapability
 
   # ====================================================================
   # tags: - Tidal
   # --------------------------------------------------------------------
   /tidallogin:oauthcode={str}:
     $ref: ./spec/paths-tidal.yaml#/~1tidallogin:oauthcode={str}
+
+  # ====================================================================
+  # tags: - TuneIn
+  # --------------------------------------------------------------------
+  /setTuneinFavoriteState:songId={songId}:statu={status}:
+    $ref: ./spec/paths-tunein.yaml#/~1setTuneinFavoriteState:songId=%7BsongId%7D:statu=%7Bstatus%7D
+  /setTuneinLocation:latitude={latitude}:longitude={longitude}:serial={serial}:
+    $ref: ./spec/paths-tunein.yaml#/~1setTuneinLocation:latitude=%7Blatitude%7D:longitude=%7Blongitude%7D:serial=%7Bserial%7D
+  /setTuneinToken:username={username}:token={token}:refreshToken={refreshToken}:expires_in={expires_in}:userid={userid}:
+    $ref: ./spec/paths-tunein.yaml#/~1setTuneinToken:username=%7Busername%7D:token=%7Btoken%7D:refreshToken=%7BrefreshToken%7D:expires_in=%7Bexpires_in%7D:userid=%7Buserid%7D
+
+  # ====================================================================
+  # tags: - Unknown or Other
+  # --------------------------------------------------------------------
+  /AutoPlaySet:
+    $ref: ./spec/paths-unknown-or-other.yaml#/~1AutoPlaySet
+  /disableLowPriorityPrompt:{str}:
+    $ref: ./spec/paths-unknown-or-other.yaml#/~1disableLowPriorityPrompt:%7Bstr%7D
+  /getChannelMode:
+    $ref: ./spec/paths-unknown-or-other.yaml#/~1getChannelMode
+  /getLowPriorityPromptDisable:
+    $ref: ./spec/paths-unknown-or-other.yaml#/~1getLowPriorityPromptDisable
+  /setChannelMode:{n}:
+    $ref: ./spec/paths-unknown-or-other.yaml#/~1setChannelMode:%7Bn%7D
+  /setInitialConfiguration:{n}:
+    $ref: ./spec/paths-unknown-or-other.yaml#/~1setInitialConfiguration:%7Bn%7D
 
 externalDocs:
   url: https://github.com/cvdlinden/wiim-httpapi
